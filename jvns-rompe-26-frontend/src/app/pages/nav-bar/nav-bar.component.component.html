@@ -1,0 +1,38 @@
+<mat-toolbar
+  class="navbar"
+  [class.navbar--scrolled]="scrolled()"
+>
+  <div class="navbar__logo">
+    <img [src]="logoSrc" alt="Logo" width="96" height="96" />
+  </div>
+
+  <nav
+    id="navbar-menu"
+    class="navbar__links"
+    [class.navbar__links--open]="menuOpen()"
+    aria-label="Navegación principal"
+  >
+    @for (link of navLinks; track link.href) {
+      <a
+        mat-button
+        class="navbar__link"
+        [href]="link.href"
+        (click)="closeMenu()"
+      >
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+
+  <button
+    mat-icon-button
+    class="navbar__menu-btn"
+    type="button"
+    [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+    aria-controls="navbar-menu"
+    [attr.aria-expanded]="menuOpen()"
+    (click)="toggleMenu()"
+  >
+    <mat-icon>{{ menuOpen() ? 'close' : 'menu' }}</mat-icon>
+  </button>
+</mat-toolbar>

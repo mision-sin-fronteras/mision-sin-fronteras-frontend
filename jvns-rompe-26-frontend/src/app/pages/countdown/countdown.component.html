@@ -1,0 +1,21 @@
+<div class="countdown">
+  <div class="countdown__item">
+    <span class="countdown__value">{{ timeLeft().days }}</span>
+    <span class="countdown__label">Días</span>
+  </div>
+
+  <div class="countdown__item">
+    <span class="countdown__value">{{ pad(timeLeft().hours) }}</span>
+    <span class="countdown__label">Horas</span>
+  </div>
+
+  <div class="countdown__item">
+    <span class="countdown__value">{{ pad(timeLeft().minutes) }}</span>
+    <span class="countdown__label">Minutos</span>
+  </div>
+
+  <div class="countdown__item">
+    <span class="countdown__value">{{ pad(timeLeft().seconds) }}</span>
+    <span class="countdown__label">Segundos</span>
+  </div>
+</div>
