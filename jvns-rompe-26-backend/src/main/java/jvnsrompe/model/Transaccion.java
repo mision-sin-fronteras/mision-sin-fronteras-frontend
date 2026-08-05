@@ -16,5 +16,4 @@ public class Transaccion {
     @Id
     @Column(name ="ID_TRANSACCION")
     private Long idTransaccion;
-    @JoinColumn(name =)
 }
