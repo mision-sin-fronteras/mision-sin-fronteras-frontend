@@ -1,0 +1,26 @@
+<div class="ubicacion">
+  <p class="ubicacion__address">{{ address() }}</p>
+
+  <div class="ubicacion__map">
+    <iframe
+      class="ubicacion__iframe"
+      [src]="mapUrl()"
+      width="100%"
+      height="100%"
+      style="border:0"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Mapa de ubicación del evento"
+    ></iframe>
+  </div>
+
+  <a
+    class="ubicacion__cta"
+    [href]="directionsUrl()"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Cómo llegar
+  </a>
+</div>

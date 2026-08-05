@@ -1,0 +1,62 @@
+.footer {
+  background-color: #000;
+  color: #fff;
+  padding: 40px 24px 32px;
+  text-align: center;
+}
+
+.footer__label-img {
+  display: block;
+  max-width: min(90%, 480px);
+  width: 100%;
+  height: auto;
+  margin: 0 0 12px; /* sin auto: queda a la izquierda, igual que el resto de los carteles */
+}
+
+.footer__contact-buttons {
+  display: inline-flex;
+  gap: 2px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.footer__contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #040369; /* mismo azul de los carteles de sección */
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.footer__contact-btn:hover,
+.footer__contact-btn:focus-visible {
+  opacity: 0.85;
+}
+
+.footer__contact-btn svg {
+  flex-shrink: 0;
+}
+
+.footer__copyright {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 480px) {
+  .footer__contact-buttons {
+    flex-direction: column;
+    border-radius: 12px;
+  }
+
+  .footer__contact-btn {
+    justify-content: center;
+  }
+}
