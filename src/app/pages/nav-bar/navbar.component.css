@@ -1,0 +1,93 @@
+:host {
+  display: contents;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  background-color: rgba(0, 0, 0, 0.35) !important;
+  color: #fff;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 24px;
+  height: 64px;
+}
+
+.navbar__logo {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.navbar__logo img {
+  display: block;
+  object-fit: contain;
+}
+
+/* --- Links: desktop --- */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.navbar__link {
+  color: #fff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* --- Botón hamburguesa (oculto en desktop) --- */
+.navbar__menu-btn {
+  display: none;
+  color: #fff !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .navbar__menu-btn {
+    display: inline-flex;
+  }
+
+  .navbar__links {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    background-color: rgba(0, 0, 0, 0.95);
+    padding: 12px 16px;
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .navbar__links--open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .navbar__link {
+    justify-content: flex-start;
+    padding: 16px 8px !important;
+    font-size: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0 !important;
+  }
+}

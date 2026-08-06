@@ -1,0 +1,145 @@
+.inscripcion {
+  min-height: 100vh;
+  background-color: #000;
+  color: #fff;
+  padding: 96px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inscripcion__header {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.inscripcion__eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 8px;
+}
+
+.inscripcion__title {
+  margin: 0 0 20px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.inscripcion__ticket {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+}
+
+.inscripcion__ticket-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.inscripcion__ticket-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #2ecc71; /* precio en verde */
+}
+
+.inscripcion__form {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.field__input {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 1rem;
+  font-family: inherit; /* respeta la tipografía general del sitio */
+  padding: 8px 4px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.field__input:focus {
+  border-color: #fff;
+}
+
+.field__input:disabled {
+  color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.15);
+  cursor: not-allowed;
+}
+
+/* Los <option> de un <select> heredan mal los colores oscuros en algunos
+   navegadores; forzamos fondo oscuro y texto claro para que se lean */
+.field__input option {
+  background-color: #111;
+  color: #fff;
+}
+
+.field__textarea {
+  resize: vertical;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.inscripcion__submit {
+  margin-top: 8px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 999px;
+  background-color: #fff;
+  color: #000;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.inscripcion__submit:hover {
+  opacity: 0.85;
+}
+
+.inscripcion__submit:disabled {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: rgba(0, 0, 0, 0.4);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.inscripcion__error {
+  margin: 0;
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  text-align: center;
+}

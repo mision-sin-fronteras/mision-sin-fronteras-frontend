@@ -1,0 +1,121 @@
+<section class="inscripcion">
+  <div class="inscripcion__header">
+    <span class="inscripcion__eyebrow">Regístrate</span>
+    <h1 class="inscripcion__title">
+      Dejanos tus datos para ser parte del evento
+    </h1>
+
+    <div class="inscripcion__ticket">
+      <span class="inscripcion__ticket-name">{{ ticketName() }}</span>
+      <span class="inscripcion__ticket-price">{{ ticketPrice() }}</span>
+    </div>
+  </div>
+
+  <form
+    class="inscripcion__form"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+    novalidate
+  >
+    <label class="field">
+      <span class="field__label">Nombre y apellido *</span>
+      <input
+        class="field__input"
+        type="text"
+        formControlName="nombreCompleto"
+      />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Teléfono (para WhatsApp) *</span>
+      <input class="field__input" type="tel" formControlName="telefono" />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Email *</span>
+      <input class="field__input" type="email" formControlName="email" />
+    </label>
+
+    <label class="field">
+      <span class="field__label">DNI *</span>
+      <input class="field__input" type="text" formControlName="dni" />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Iglesia</span>
+      <input class="field__input" type="text" formControlName="iglesia" />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Pastor</span>
+      <input class="field__input" type="text" formControlName="pastor" />
+    </label>
+
+    <label class="field">
+      <span class="field__label">Provincia *</span>
+      <select
+        class="field__input"
+        formControlName="provincia"
+        (change)="onProvinciaChange($any($event.target).value)"
+      >
+        <option value="" disabled>
+          {{ loadingProvincias() ? 'Cargando...' : 'Seleccioná una provincia' }}
+        </option>
+        @for (provincia of provincias(); track provincia.id) {
+          <option [value]="provincia.nombre">{{ provincia.nombre }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="field__label">Localidad *</span>
+      <select class="field__input" formControlName="localidad">
+        <option value="" disabled>
+          @if (loadingLocalidades()) {
+            Cargando...
+          } @else if (form.controls.localidad.disabled) {
+            Elegí primero una provincia
+          } @else {
+            Seleccioná una localidad
+          }
+        </option>
+        @for (localidad of localidades(); track localidad.id) {
+          <option [value]="localidad.nombre">{{ localidad.nombre }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field">
+      <span class="field__label">¿Tenés alguna condición alimenticia? *</span>
+      <select class="field__input" formControlName="condicionAlimenticia">
+        <option value="No">No</option>
+        <option value="Sí">Sí</option>
+      </select>
+    </label>
+
+    <label class="field field--full">
+      <span class="field__label">Observaciones</span>
+      <textarea
+        class="field__input field__textarea"
+        formControlName="observaciones"
+        rows="4"
+      ></textarea>
+    </label>
+
+    <button
+      class="inscripcion__submit"
+      type="submit"
+      [disabled]="form.invalid || submitting()"
+    >
+      {{ submitting() ? 'Enviando...' : 'Enviar' }}
+    </button>
+
+    @if (errorMessage()) {
+      <p class="inscripcion__error">{{ errorMessage() }}</p>
+    } @else if (submitted() && form.invalid) {
+      <p class="inscripcion__error">
+        Revisá los campos marcados con * antes de enviar.
+      </p>
+    }
+  </form>
+</section>

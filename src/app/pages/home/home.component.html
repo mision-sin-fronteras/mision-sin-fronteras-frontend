@@ -1,0 +1,73 @@
+<main>
+  <app-hero
+    id="inicio"
+    backgroundImageSrc="/fondo_rompe_2026.png"
+    wordmarkSrc="/rompe_2026.png"
+    wordmarkAlt="Rompe '2026"
+  />
+
+  <app-highlight
+    scriptImgSrc="/crecer-y-multiplicar.png"
+  />
+
+  <section id="oradores" class="section">
+    <img
+      class="section__title-img"
+      src="/1-predicadores.png"
+      alt="Predicadores"
+    />
+    <!-- TODO: contenido de oradores -->
+  </section>
+
+  <section id="registro" class="section">
+    <img
+      class="section__title-img"
+      src="/2-inscripciones.png"
+      alt="Inscripciones"
+    />
+
+    <div class="section__text">
+      <p>Sumate a Rompe 2026 — anotate y asegurá tu lugar.</p>
+    </div>
+
+    <a class="section__cta" routerLink="/inscripcion">Quiero inscribirme</a>
+  </section>
+
+  <section id="sobre-nosotros" class="section">
+    <img
+      class="section__title-img"
+      src="/3-quienes-somos.png"
+      alt="¿Quiénes somos?"
+    />
+
+    <div class="section__text">
+      <p>
+        <strong>JVNS</strong> es el ministerio juvenil de la
+        <strong>Iglesia Vida con Propósito</strong> en la ciudad de San
+        Francisco, Córdoba, Argentina.
+      </p>
+
+      <p>
+        Nuestro propósito y visión está basado en Esdras 10:4:
+        "<strong>LEVÁNTATE</strong>. Porque esto es algo que a ti te toca
+        hacer; nosotros te apoyaremos. Anímate, y manos a la obra."
+      </p>
+
+      <p>
+        Bajo esta dirección, Dios nos guía a <strong>SERVIR</strong> a las
+        nuevas generaciones para que puedan ser restaurados, guiados e
+        impulsados a cumplir el <strong>PROPÓSITO</strong> que Dios tiene
+        para sus vidas en particular.
+      </p>
+    </div>
+  </section>
+
+  <section id="ubicacion" class="section section--ubicacion">
+    <img
+      class="section__title-img"
+      src="/4-donde-nos-encontras.png"
+      alt="¿Dónde nos encontrás?"
+    />
+    <app-ubicacion />
+  </section>
+</main>

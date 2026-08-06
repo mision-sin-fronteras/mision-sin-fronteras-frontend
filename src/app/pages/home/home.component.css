@@ -1,0 +1,61 @@
+.section {
+  padding: 64px 24px;
+  scroll-margin-top: 64px; /* compensa el navbar fijo al hacer scroll a la ancla */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* carteles y contenido alineados a la izquierda */
+}
+
+.section--hero {
+  padding: 0; /* el propio <app-hero> maneja su altura y padding interno */
+  scroll-margin-top: 0;
+}
+
+.section--highlight {
+  padding: 0; /* el propio <app-highlight> maneja su padding interno */
+}
+
+.section--ubicacion {
+  padding: 0; /* el propio <app-ubicacion> maneja su padding interno */
+}
+
+.section__title-img {
+  display: block;
+  max-width: min(90%, 480px);
+  width: 100%;
+  height: auto;
+  margin: 0 0 32px; /* sin auto: queda pegado a la izquierda */
+}
+
+.section__text {
+  max-width: 780px;
+}
+
+.section__text p {
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+
+.section__text p:last-child {
+  margin-bottom: 0;
+}
+
+.section__cta {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background-color: #040369;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+}
+
+.section__cta:hover,
+.section__cta:focus-visible {
+  opacity: 0.85;
+}
