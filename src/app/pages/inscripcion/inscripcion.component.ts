@@ -50,7 +50,7 @@ export class InscripcionComponent {
     iglesia: [''],
     provincia: ['', Validators.required],
     localidad: [{ value: '', disabled: true }, Validators.required],
-    condicionAlimenticia: ['No', Validators.required],
+    condicionAlimenticia: ['No'],
     observaciones: [''],
   });
 
