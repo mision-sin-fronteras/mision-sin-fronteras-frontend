@@ -48,7 +48,6 @@ export class InscripcionComponent {
     email: ['', [Validators.required, Validators.email]],
     dni: ['', Validators.required],
     iglesia: [''],
-    pastor: [''],
     provincia: ['', Validators.required],
     localidad: [{ value: '', disabled: true }, Validators.required],
     condicionAlimenticia: ['No', Validators.required],

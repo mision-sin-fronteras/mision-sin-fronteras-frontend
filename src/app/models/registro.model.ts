@@ -4,7 +4,6 @@ export interface RegistroUsuarioRequest {
   email: string;
   dni: string;
   iglesia: string;
-  pastor: string;
   provincia: string;
   localidad: string;
   condicionAlimenticia: string;
