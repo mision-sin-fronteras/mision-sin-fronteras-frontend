@@ -6,7 +6,7 @@ export interface RegistroUsuarioRequest {
   iglesia: string;
   provincia: string;
   localidad: string;
-  condicionAlimenticia: string;
+  condicionAlimenticia: boolean;
   observaciones: string;
 }
 

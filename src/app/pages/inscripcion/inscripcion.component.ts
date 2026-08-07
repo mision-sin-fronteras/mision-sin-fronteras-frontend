@@ -103,7 +103,12 @@ export class InscripcionComponent {
 
     this.submitting.set(true);
 
-    const payload: RegistroUsuarioRequest = this.form.getRawValue();
+    const formValues = this.form.getRawValue(); 
+
+    const payload: RegistroUsuarioRequest = {
+      ...formValues,
+      condicionAlimenticia: formValues.condicionAlimenticia === 'Sí'
+    };
 
     this.registroService
       .registrarUsuario(payload)
