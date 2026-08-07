@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../enviroments/environment';
 import { MercadoPagoPreferenceResponse } from '../models/mercadopago.model';
+import { CrearPreferenciaRequestMP } from '../models/mercadopagoReq';
 
 declare var MercadoPago: any;
 
@@ -20,11 +21,7 @@ export class MercadoPagoService {
   }
 
 
-crearPreferencia(uuid: string): Observable<MercadoPagoPreferenceResponse> {
-    const payload = {
-      external_reference: uuid
-    };
-
+crearPreferencia(payload: CrearPreferenciaRequestMP): Observable<MercadoPagoPreferenceResponse> {
     // 3. Tipamos el método post<> también
     return this.http.post<MercadoPagoPreferenceResponse>(`${environment.vcpPaymentURL}/mercado-pago/preferencias`, payload);
   }

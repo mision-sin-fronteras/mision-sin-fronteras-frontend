@@ -16,6 +16,6 @@ export class RegistroService {
   registrarUsuario(
     payload: RegistroUsuarioRequest,
   ): Observable<RegistroUsuarioResponse> {
-    return this.http.post<RegistroUsuarioResponse>(this.baseUrl, payload);
+    return this.http.post<RegistroUsuarioResponse>(this.baseUrl + '/usuarios', payload);
   }
 }

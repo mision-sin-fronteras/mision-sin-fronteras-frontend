@@ -12,6 +12,7 @@ import { Localidad, LocalidadesService } from '../../services/localidades.servic
 import { RegistroService } from '../../services/registro.service';
 import { MercadoPagoService } from '../../services/mercadopago.service';
 import { RegistroUsuarioRequest } from '../../models/registro.model';
+import { CrearPreferenciaRequestMP } from '../../models/mercadopagoReq';
 
 @Component({
   selector: 'app-inscripcion',
@@ -120,7 +121,15 @@ export class InscripcionComponent {
             );
           }
           // Con el uuid de la transacción, armamos la preferencia de pago
-          return this.mercadoPagoService.crearPreferencia(registro.uuid);
+          let payload : CrearPreferenciaRequestMP = {
+              uuid: registro.uuid,
+              origin: 'vcp-register',
+              title: 'Rompe 2026 - JVNS-Vida con Propósito',
+              quantity: 1, // PARAMETRIZAR CON EL PRECIO DEL EVENTO
+              unitPrice: 40000,
+              currencyId: 'ARS'
+          };
+          return this.mercadoPagoService.crearPreferencia(payload);
         }),
       )
       .subscribe({
@@ -135,7 +144,7 @@ export class InscripcionComponent {
           }
           // Redirige al checkout de Mercado Pago (deja submitting en true:
           // la página está a punto de cambiar)
-          this.mercadoPagoService.abrirCheckout(preferencia.redirectUrl);
+           this.mercadoPagoService.abrirCheckout(preferencia.preferenceId);
         },
         error: (err) => {
           console.error('Error en el flujo de inscripción:', err);
