@@ -45,7 +45,7 @@ export class InscripcionComponent {
 
   readonly form = this.fb.nonNullable.group({
     nombreCompleto: ['', Validators.required],
-    telefono: ['', Validators.required],
+    telefono: [null, Validators.required],
     email: ['', [Validators.required, Validators.email]],
     dni: ['', Validators.required],
     iglesia: [''],
@@ -126,7 +126,7 @@ export class InscripcionComponent {
               origin: 'vcp-register',
               title: 'Rompe 2026 - JVNS-Vida con Propósito',
               quantity: 1, // PARAMETRIZAR CON EL PRECIO DEL EVENTO
-              unitPrice: 40000,
+              unitPrice: 40,
               currencyId: 'ARS'
           };
           return this.mercadoPagoService.crearPreferencia(payload);

@@ -1,6 +1,6 @@
 export interface RegistroUsuarioRequest {
   nombreCompleto: string;
-  telefono: string;
+  telefono: number | null;
   email: string;
   dni: string;
   iglesia: string;
