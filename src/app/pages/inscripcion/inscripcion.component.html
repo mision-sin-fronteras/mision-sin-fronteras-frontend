@@ -24,39 +24,21 @@
         type="text"
         formControlName="nombreCompleto"
       />
-      @if (form.controls.nombreCompleto.invalid && (form.controls.nombreCompleto.touched || form.controls.nombreCompleto.dirty)) {
-        <span class="field__error">Este campo es requerido.</span>
-      }
     </label>
 
     <label class="field">
       <span class="field__label">Teléfono (para WhatsApp) *</span>
       <input class="field__input" type="tel" formControlName="telefono" />
-      @if (form.controls.nombreCompleto.invalid && (form.controls.nombreCompleto.touched || form.controls.nombreCompleto.dirty)) {
-        <span class="field__error">Este campo es requerido.</span>
-      }
     </label>
 
     <label class="field">
       <span class="field__label">Email *</span>
       <input class="field__input" type="email" formControlName="email" />
-      @if (form.controls.email.invalid && (form.controls.email.touched || form.controls.email.dirty)) {
-        <span class="field__error">
-          @if (form.controls.email.errors?.['required']) {
-            Este campo es requerido.
-          } @else if (form.controls.email.errors?.['email']) {
-            Ingresá un correo electrónico válido.
-          }
-        </span>
-      }
     </label>
 
     <label class="field">
       <span class="field__label">DNI *</span>
       <input class="field__input" type="text" formControlName="dni" />
-      @if (form.controls.dni.invalid && (form.controls.dni.touched || form.controls.dni.dirty)) {
-        <span class="field__error">Este campo es requerido.</span>
-      }
     </label>
 
     <label class="field">
@@ -78,9 +60,6 @@
           <option [value]="provincia.nombre">{{ provincia.nombre }}</option>
         }
       </select>
-      @if (form.controls.provincia.invalid && (form.controls.provincia.touched || form.controls.provincia.dirty)) {
-        <span class="field__error">Seleccioná una provincia.</span>
-      }
     </label>
 
     <label class="field">
@@ -99,9 +78,6 @@
           <option [value]="localidad.nombre">{{ localidad.nombre }}</option>
         }
       </select>
-      @if (form.controls.localidad.invalid && (form.controls.localidad.touched || form.controls.localidad.dirty)) {
-        <span class="field__error">Seleccioná una localidad.</span>
-      }
     </label>
 
     <label class="field">
@@ -124,17 +100,20 @@
     <button
       class="inscripcion__submit"
       type="submit"
-      [disabled]="form.invalid || submitting()"
+      [disabled]="form.invalid || isSubmitting()"
     >
-      {{ submitting() ? 'Enviando...' : 'Enviar' }}
+      {{ submitLabel() }}
     </button>
 
-    @if (errorMessage()) {
-      <p class="inscripcion__error">{{ errorMessage() }}</p>
-    } @else if (submitted() && form.invalid) {
-      <p class="inscripcion__error">
-        Revisá los campos marcados con * antes de enviar.
-      </p>
-    }
+    <p class="inscripcion__legend">
+      Se te redirigirá a Mercado Pago para realizar la acreditación.
+    </p>
   </form>
+
+  @if (isSubmitting()) {
+    <div class="inscripcion__overlay">
+      <div class="inscripcion__spinner" aria-hidden="true"></div>
+      <p class="inscripcion__overlay-text">{{ overlayLabel() }}</p>
+    </div>
+  }
 </section>

@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   inject,
   signal,
+  computed,
   input,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -13,6 +14,9 @@ import { RegistroService } from '../../services/registro.service';
 import { MercadoPagoService } from '../../services/mercadopago.service';
 import { RegistroUsuarioRequest } from '../../models/registro.model';
 import { CrearPreferenciaRequestMP } from '../../models/mercadopagoReq';
+import { ToastService } from '../../services/toast.service';
+
+type SubmitPhase = 'idle' | 'registrando' | 'redirigiendo';
 
 @Component({
   selector: 'app-inscripcion',
@@ -28,8 +32,8 @@ export class InscripcionComponent {
   private readonly localidadesService = inject(LocalidadesService);
   private readonly registroService = inject(RegistroService);
   private readonly mercadoPagoService = inject(MercadoPagoService);
+  private readonly toast = inject(ToastService);
 
-  // Datos de la entrada (configurable por si cambia el precio/nombre)
   readonly ticketName = input<string>('Entrada Básica');
   readonly ticketPrice = input<string>('$ 40.000');
 
@@ -39,9 +43,31 @@ export class InscripcionComponent {
   readonly loadingLocalidades = signal(false);
   readonly submitted = signal(false);
 
-  // Estado del envío: para bloquear el botón y mostrar feedback
-  readonly submitting = signal(false);
-  readonly errorMessage = signal<string | null>(null);
+  // Etapa del envío: controla el botón, el overlay y sus textos
+  readonly phase = signal<SubmitPhase>('idle');
+  readonly isSubmitting = computed(() => this.phase() !== 'idle');
+
+  readonly submitLabel = computed(() => {
+    switch (this.phase()) {
+      case 'registrando':
+        return 'Enviando...';
+      case 'redirigiendo':
+        return 'Redirigiendo a Mercado Pago...';
+      default:
+        return 'Inscribirme';
+    }
+  });
+
+  readonly overlayLabel = computed(() => {
+    switch (this.phase()) {
+      case 'registrando':
+        return 'Enviando tus datos...';
+      case 'redirigiendo':
+        return 'Redirigiendo a Mercado Pago...';
+      default:
+        return '';
+    }
+  });
 
   readonly form = this.fb.nonNullable.group({
     nombreCompleto: ['', Validators.required],
@@ -62,12 +88,17 @@ export class InscripcionComponent {
         this.provincias.set(provincias);
         this.loadingProvincias.set(false);
       },
-      error: () => this.loadingProvincias.set(false),
+      error: () => {
+        this.loadingProvincias.set(false);
+        this.toast.show(
+          'No pudimos cargar el listado de provincias. Recargá la página.',
+          'error',
+        );
+      },
     });
   }
 
   onProvinciaChange(nombreProvincia: string): void {
-    // Reseteamos localidad cada vez que cambia la provincia
     this.form.controls.localidad.reset('');
     this.localidades.set([]);
 
@@ -89,29 +120,33 @@ export class InscripcionComponent {
         },
         error: () => {
           this.loadingLocalidades.set(false);
+          this.toast.show(
+            'No pudimos cargar las localidades de esa provincia. Probá de nuevo.',
+            'error',
+          );
         },
       });
   }
 
   onSubmit(): void {
     this.submitted.set(true);
-    this.errorMessage.set(null);
 
-    if (this.form.invalid || this.submitting()) {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
+      this.toast.show('Revisá los campos marcados con * antes de enviar.', 'error');
       return;
     }
 
-    this.submitting.set(true);
+    this.phase.set('registrando');
 
-    const formValues = this.form.getRawValue(); 
+    const formValues = this.form.getRawValue();
 
     const payload: RegistroUsuarioRequest = {
       ...formValues,
-      condicionAlimenticia: formValues.condicionAlimenticia === 'Sí'
+      condicionAlimenticia: formValues.condicionAlimenticia === 'Sí',
     };
 
-   this.registroService
+    this.registroService
       .registrarUsuario(payload)
       .pipe(
         switchMap((registro) => {
@@ -120,35 +155,41 @@ export class InscripcionComponent {
               registro.mensaje ?? 'No se pudo completar el registro.',
             );
           }
-          let payload: CrearPreferenciaRequestMP = {
-              uuid: registro.uuid,
-              origin: 'vcp-register',
-              title: 'Rompe 2026 - JVNS-Vida con Propósito',
-              quantity: 1,
-              unitPrice: 1,
-              currencyId: 'ARS'
+
+          this.phase.set('redirigiendo');
+
+          const mpPayload: CrearPreferenciaRequestMP = {
+            uuid: registro.uuid,
+            origin: 'vcp-register',
+            title: 'Rompe 2026 - JVNS-Vida con Propósito',
+            quantity: 1,
+            unitPrice: 40000,
+            currencyId: 'ARS',
           };
-          return this.mercadoPagoService.crearPreferencia(payload);
+          return this.mercadoPagoService.crearPreferencia(mpPayload);
         }),
       )
       .subscribe({
         next: (preferencia) => {
           if (!preferencia.ok || !preferencia.redirectUrl) {
-            this.submitting.set(false);
-            this.errorMessage.set(
+            this.phase.set('idle');
+            this.toast.show(
               preferencia.mensaje ??
                 'No se pudo generar el link de pago. Probá de nuevo.',
+              'error',
             );
             return;
           }
-          
+          // Dejamos phase en 'redirigiendo': la página está por cambiar.
           window.location.href = preferencia.redirectUrl;
         },
         error: (err) => {
           console.error('Error en el flujo de inscripción:', err);
-          this.submitting.set(false);
-          this.errorMessage.set(
-            'Ocurrió un error al procesar la inscripción. Probá de nuevo en unos minutos.',
+          this.phase.set('idle');
+          this.toast.show(
+            err?.message ??
+              'Ocurrió un error al procesar la inscripción. Probá de nuevo en unos minutos.',
+            'error',
           );
         },
       });
