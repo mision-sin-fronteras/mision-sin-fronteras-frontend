@@ -111,7 +111,7 @@ export class InscripcionComponent {
       condicionAlimenticia: formValues.condicionAlimenticia === 'Sí'
     };
 
-    this.registroService
+   this.registroService
       .registrarUsuario(payload)
       .pipe(
         switchMap((registro) => {
@@ -120,13 +120,12 @@ export class InscripcionComponent {
               registro.mensaje ?? 'No se pudo completar el registro.',
             );
           }
-          // Con el uuid de la transacción, armamos la preferencia de pago
-          let payload : CrearPreferenciaRequestMP = {
+          let payload: CrearPreferenciaRequestMP = {
               uuid: registro.uuid,
               origin: 'vcp-register',
               title: 'Rompe 2026 - JVNS-Vida con Propósito',
-              quantity: 1, // PARAMETRIZAR CON EL PRECIO DEL EVENTO
-              unitPrice: 40,
+              quantity: 1,
+              unitPrice: 4,
               currencyId: 'ARS'
           };
           return this.mercadoPagoService.crearPreferencia(payload);
@@ -142,9 +141,8 @@ export class InscripcionComponent {
             );
             return;
           }
-          // Redirige al checkout de Mercado Pago (deja submitting en true:
-          // la página está a punto de cambiar)
-           this.mercadoPagoService.abrirCheckout(preferencia.preferenceId);
+          
+          window.location.href = preferencia.redirectUrl;
         },
         error: (err) => {
           console.error('Error en el flujo de inscripción:', err);
