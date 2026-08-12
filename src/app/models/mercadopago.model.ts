@@ -4,7 +4,8 @@ export interface MercadoPagoPreferenceRequest {
 
 export interface MercadoPagoPreferenceResponse {
   ok: boolean;
-  redirectUrl: string; // init_point de Mercado Pago al que redirigimos
+  init_point: string; // init_point de Mercado Pago al que redirigimos
+  sandbox_init_point: string;  // init_point de test de Mercado Pago al que redirigimos
   preferenceId: string;
   mensaje?: string;
 }

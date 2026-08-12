@@ -15,6 +15,7 @@ import { MercadoPagoService } from '../../services/mercadopago.service';
 import { RegistroUsuarioRequest } from '../../models/registro.model';
 import { CrearPreferenciaRequestMP } from '../../models/mercadopagoReq';
 import { ToastService } from '../../services/toast.service';
+import { environment } from '../../enviroments/environment';
 
 type SubmitPhase = 'idle' | 'registrando' | 'redirigiendo';
 
@@ -174,7 +175,7 @@ export class InscripcionComponent {
       )
       .subscribe({
         next: (preferencia) => {
-          if (!preferencia.ok || !preferencia.redirectUrl) {
+          if (!preferencia.ok || !preferencia.init_point || !preferencia.sandbox_init_point) {
             this.phase.set('idle');
             this.toast.show(
               preferencia.mensaje ??
@@ -184,7 +185,9 @@ export class InscripcionComponent {
             return;
           }
           // Dejamos phase en 'redirigiendo': la página está por cambiar.
-          this.mercadoPagoService.abrirCheckout(preferencia.preferenceId);
+          const urlRedirect = environment.production ? preferencia.init_point : preferencia.sandbox_init_point;
+          //this.mercadoPagoService.abrirCheckout(preferencia.preferenceId);
+          window.location.href = urlRedirect;
         },
         error: (err) => {
           console.error('Error en el flujo de inscripción:', err);

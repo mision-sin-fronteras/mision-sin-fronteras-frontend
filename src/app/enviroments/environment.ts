@@ -1,5 +1,5 @@
 export const environment = {
-  production: true,
+  production: false,
   googleMapsApiKey: 'AIzaSyCFIywwSh7F4xsXxiTppcfczEugXAhGXrQ',
   vcpPaymentURL: 'https://vcp-payments-testing.up.railway.app/vcp-payment/api',
   vcpRegisterURL: 'https://vcp-register-testing.up.railway.app/vcp-register/api',
