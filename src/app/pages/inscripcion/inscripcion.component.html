@@ -23,27 +23,73 @@
         class="field__input"
         type="text"
         formControlName="nombreCompleto"
+        maxlength="60"
       />
+      @if (form.controls.nombreCompleto.invalid && (form.controls.nombreCompleto.touched || submitted())) {
+        <span class="field__error">Ingresá tu nombre y apellido.</span>
+      }
     </label>
 
     <label class="field">
       <span class="field__label">Teléfono (para WhatsApp) *</span>
-      <input class="field__input" type="tel" formControlName="telefono" />
+      <input
+        class="field__input"
+        type="tel"
+        formControlName="telefono"
+        maxlength="10"
+        inputmode="numeric"
+      />
+      @if (form.controls.telefono.touched || submitted()) {
+        @if (form.controls.telefono.errors?.['required']) {
+          <span class="field__error">El teléfono es obligatorio.</span>
+        } @else if (form.controls.telefono.errors?.['pattern']) {
+          <span class="field__error">
+            El teléfono debe tener 10 dígitos ({{ form.controls.telefono.value.length }}/10).
+          </span>
+        }
+      }
     </label>
 
     <label class="field">
       <span class="field__label">Email *</span>
-      <input class="field__input" type="email" formControlName="email" />
+      <input
+        class="field__input"
+        type="email"
+        formControlName="email"
+        maxlength="100"
+      />
+      @if (form.controls.email.touched || submitted()) {
+        @if (form.controls.email.errors?.['required']) {
+          <span class="field__error">El email es obligatorio.</span>
+        } @else if (form.controls.email.errors?.['email']) {
+          <span class="field__error">Ingresá un email válido.</span>
+        }
+      }
     </label>
 
     <label class="field">
       <span class="field__label">DNI *</span>
-      <input class="field__input" type="text" formControlName="dni" />
+      <input
+        class="field__input"
+        type="text"
+        formControlName="dni"
+        maxlength="8"
+        inputmode="numeric"
+      />
+      @if (form.controls.dni.touched || submitted()) {
+        @if (form.controls.dni.errors?.['required']) {
+          <span class="field__error">El DNI es obligatorio.</span>
+        } @else if (form.controls.dni.errors?.['pattern']) {
+          <span class="field__error">
+            El DNI debe tener 8 dígitos ({{ form.controls.dni.value.length }}/8).
+          </span>
+        }
+      }
     </label>
 
     <label class="field">
       <span class="field__label">Iglesia</span>
-      <input class="field__input" type="text" formControlName="iglesia" />
+      <input class="field__input" type="text" formControlName="iglesia" maxlength="80" />
     </label>
 
     <label class="field">
@@ -60,6 +106,9 @@
           <option [value]="provincia.nombre">{{ provincia.nombre }}</option>
         }
       </select>
+      @if (form.controls.provincia.invalid && (form.controls.provincia.touched || submitted())) {
+        <span class="field__error">Seleccioná tu provincia.</span>
+      }
     </label>
 
     <label class="field">
@@ -78,6 +127,9 @@
           <option [value]="localidad.nombre">{{ localidad.nombre }}</option>
         }
       </select>
+      @if (form.controls.localidad.invalid && (form.controls.localidad.touched || submitted())) {
+        <span class="field__error">Seleccioná tu localidad.</span>
+      }
     </label>
 
     <label class="field">
@@ -94,6 +146,7 @@
         class="field__input field__textarea"
         formControlName="observaciones"
         rows="4"
+        maxlength="500"
       ></textarea>
     </label>
 
