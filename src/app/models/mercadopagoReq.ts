@@ -6,8 +6,6 @@ export interface CrearPreferenciaRequestMP {
     origin: string;
     title: string;
     description?: string;
-    quantity: number;
     unitPrice: number;
-    currencyId: string; 
     payerEmail?: string;
 }
