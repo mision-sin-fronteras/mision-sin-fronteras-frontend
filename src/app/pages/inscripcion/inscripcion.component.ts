@@ -158,14 +158,17 @@ export class InscripcionComponent {
 
           this.phase.set('redirigiendo');
 
-          const mpPayload: CrearPreferenciaRequestMP = {
+        const mpPayload: CrearPreferenciaRequestMP = {
             uuid: registro.uuid,
+            nombreCompleto: registro.nombreCompleto,
+            email: registro.email,
+            dni: registro.dni,
             origin: 'vcp-register',
             title: 'Rompe 2026 - JVNS-Vida con Propósito',
             quantity: 1,
-            unitPrice: 20,
+            unitPrice: 1000,
             currencyId: 'ARS',
-          };
+        };
           return this.mercadoPagoService.crearPreferencia(mpPayload);
         }),
       )
