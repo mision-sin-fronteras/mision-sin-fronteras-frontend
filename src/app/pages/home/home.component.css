@@ -42,20 +42,40 @@
 
 .section__cta {
   display: inline-block;
-  margin-top: 8px;
-  padding: 12px 28px;
+  margin-top: 16px;
+  padding: 16px 36px;                 /* Tamaño más grande */
   border-radius: 999px;
-  background-color: #040369;
-  color: #fff;
+  background-color: #040369;          /* Azul original del cartel/sección */
+  color: #ffffff;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.03em;
+  font-weight: 800;
+  font-size: 1.05rem;                  /* Fuente más amplia y legible */
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  transition: opacity 0.2s ease;
+  border: 1px solid rgba(0, 136, 255, 0.4);
+  cursor: pointer;
+  
+  /* Aura de resplandor suave en reposo */
+  filter: drop-shadow(0 0 10px rgba(4, 3, 105, 0.6)) 
+          drop-shadow(0 0 20px rgba(0, 136, 255, 0.3));
+          
+  transition: 
+    background-color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    filter 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.25s ease;
 }
 
+/* Efecto al pasar el cursor (Se enciende al máximo como en el formulario y footer) */
 .section__cta:hover,
 .section__cta:focus-visible {
-  opacity: 0.85;
+  opacity: 1;
+  transform: translateY(-2px) scale(1.02);
+  background-color: #00d4ff;          /* Encendido neón cian */
+  color: #041021;                     /* Texto oscuro de alto contraste */
+  border-color: transparent;
+  
+  /* Intensificación del halo de luz neón */
+  filter: drop-shadow(0 0 14px rgba(0, 212, 255, 0.95)) 
+          drop-shadow(0 0 32px rgba(0, 212, 255, 0.7));
 }

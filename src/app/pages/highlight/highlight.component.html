@@ -1,34 +1,38 @@
 <section class="highlight">
-  <video
-    class="highlight__video"
-    [poster]="posterSrc()"
-    autoplay
-    loop
-    muted
-    playsinline
-  >
-    @if (videoSrc()) {
-      <source [src]="videoSrc()" type="video/mp4" />
-    }
+  <video 
+    class="highlight__video" 
+    autoplay 
+    loop 
+    muted 
+    playsinline 
+    [poster]="posterSrc()" 
+    [src]="videoSrc()">
   </video>
-
   <div class="highlight__overlay"></div>
 
   <div class="highlight__content">
     <h2 class="highlight__title">
       <span class="highlight__line">{{ titleBefore() }}</span>
-      <span class="highlight__script-wrap">
-        <img
+
+      <!-- Imagen en script / manuscrita -->
+      <span class="highlight__script-wrap" *ngIf="!scriptImgFailed()">
+        <img 
+          [src]="scriptImgSrc()" 
+          [alt]="scriptImgAlt()" 
           class="highlight__script"
-          [class.highlight__script--hidden]="scriptImgFailed()"
-          [src]="scriptImgSrc()"
-          [alt]="scriptImgAlt()"
-          (error)="onScriptImgError()"
+          (error)="onScriptImgError()" 
         />
       </span>
-      <span class="highlight__line">{{ titleAfter() }}</span>
+
+      <!-- Texto con animación Typewriter y cursor estilo Neón -->
+      <span class="highlight__line">
+        <span class="typewriter-text">{{ displayedText() }}</span>
+        <span class="typewriter-cursor">|</span>
+      </span>
     </h2>
 
-    <p class="highlight__description">{{ description() }}</p>
+    <p class="highlight__description">
+      {{ description() }}
+    </p>
   </div>
 </section>

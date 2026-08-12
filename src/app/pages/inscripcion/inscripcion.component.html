@@ -2,7 +2,7 @@
   <div class="inscripcion__header">
     <span class="inscripcion__eyebrow">Regístrate</span>
     <h1 class="inscripcion__title">
-      Dejanos tus datos para ser parte del evento
+      Dejanos tus datos para ser parte del <span>evento</span>
     </h1>
 
     <div class="inscripcion__ticket">
@@ -17,47 +17,56 @@
     (ngSubmit)="onSubmit()"
     novalidate
   >
-    <label class="field">
+    <!-- Nombre y apellido -->
+    <div class="field">
       <span class="field__label">Nombre y apellido *</span>
-      <input
-        class="field__input"
-        type="text"
-        formControlName="nombreCompleto"
-        maxlength="60"
-      />
+      <div class="field__input-wrap">
+        <input
+          class="field__input"
+          type="text"
+          formControlName="nombreCompleto"
+          maxlength="60"
+        />
+      </div>
       @if (form.controls.nombreCompleto.invalid && (form.controls.nombreCompleto.touched || submitted())) {
         <span class="field__error">Ingresá tu nombre y apellido.</span>
       }
-    </label>
+    </div>
 
-    <label class="field">
+    <!-- Teléfono -->
+    <div class="field">
       <span class="field__label">Teléfono (para WhatsApp) *</span>
-      <input
-        class="field__input"
-        type="tel"
-        formControlName="telefono"
-        maxlength="10"
-        inputmode="numeric"
-      />
+      <div class="field__input-wrap">
+        <input
+          class="field__input"
+          type="tel"
+          formControlName="telefono"
+          maxlength="10"
+          inputmode="numeric"
+        />
+      </div>
       @if (form.controls.telefono.touched || submitted()) {
         @if (form.controls.telefono.errors?.['required']) {
           <span class="field__error">El teléfono es obligatorio.</span>
         } @else if (form.controls.telefono.errors?.['pattern']) {
           <span class="field__error">
-            El teléfono debe tener 10 dígitos ({{ form.controls.telefono.value.length }}/10).
+            El teléfono debe tener 10 dígitos ({{ form.controls.telefono.value?.length || 0 }}/10).
           </span>
         }
       }
-    </label>
+    </div>
 
-    <label class="field">
+    <!-- Email -->
+    <div class="field">
       <span class="field__label">Email *</span>
-      <input
-        class="field__input"
-        type="email"
-        formControlName="email"
-        maxlength="100"
-      />
+      <div class="field__input-wrap">
+        <input
+          class="field__input"
+          type="email"
+          formControlName="email"
+          maxlength="100"
+        />
+      </div>
       @if (form.controls.email.touched || submitted()) {
         @if (form.controls.email.errors?.['required']) {
           <span class="field__error">El email es obligatorio.</span>
@@ -65,90 +74,108 @@
           <span class="field__error">Ingresá un email válido.</span>
         }
       }
-    </label>
+    </div>
 
-    <label class="field">
+    <!-- DNI -->
+    <div class="field">
       <span class="field__label">DNI *</span>
-      <input
-        class="field__input"
-        type="text"
-        formControlName="dni"
-        maxlength="8"
-        inputmode="numeric"
-      />
+      <div class="field__input-wrap">
+        <input
+          class="field__input"
+          type="text"
+          formControlName="dni"
+          maxlength="8"
+          inputmode="numeric"
+        />
+      </div>
       @if (form.controls.dni.touched || submitted()) {
         @if (form.controls.dni.errors?.['required']) {
           <span class="field__error">El DNI es obligatorio.</span>
         } @else if (form.controls.dni.errors?.['pattern']) {
           <span class="field__error">
-            El DNI debe tener 8 dígitos ({{ form.controls.dni.value.length }}/8).
+            El DNI debe tener 8 dígitos ({{ form.controls.dni.value?.length || 0 }}/8).
           </span>
         }
       }
-    </label>
+    </div>
 
-    <label class="field">
+    <!-- Iglesia -->
+    <div class="field">
       <span class="field__label">Iglesia</span>
-      <input class="field__input" type="text" formControlName="iglesia" maxlength="80" />
-    </label>
+      <div class="field__input-wrap">
+        <input class="field__input" type="text" formControlName="iglesia" maxlength="80" />
+      </div>
+    </div>
 
-    <label class="field">
+    <!-- Provincia -->
+    <div class="field">
       <span class="field__label">Provincia *</span>
-      <select
-        class="field__input"
-        formControlName="provincia"
-        (change)="onProvinciaChange($any($event.target).value)"
-      >
-        <option value="" disabled>
-          {{ loadingProvincias() ? 'Cargando...' : 'Seleccioná una provincia' }}
-        </option>
-        @for (provincia of provincias(); track provincia.id) {
-          <option [value]="provincia.nombre">{{ provincia.nombre }}</option>
-        }
-      </select>
+      <div class="field__input-wrap">
+        <select
+          class="field__input"
+          formControlName="provincia"
+          (change)="onProvinciaChange($any($event.target).value)"
+        >
+          <option value="" disabled>
+            {{ loadingProvincias() ? 'Cargando...' : 'Seleccioná una provincia' }}
+          </option>
+          @for (provincia of provincias(); track provincia.id) {
+            <option [value]="provincia.nombre">{{ provincia.nombre }}</option>
+          }
+        </select>
+      </div>
       @if (form.controls.provincia.invalid && (form.controls.provincia.touched || submitted())) {
         <span class="field__error">Seleccioná tu provincia.</span>
       }
-    </label>
+    </div>
 
-    <label class="field">
+    <!-- Localidad -->
+    <div class="field">
       <span class="field__label">Localidad *</span>
-      <select class="field__input" formControlName="localidad">
-        <option value="" disabled>
-          @if (loadingLocalidades()) {
-            Cargando...
-          } @else if (form.controls.localidad.disabled) {
-            Elegí primero una provincia
-          } @else {
-            Seleccioná una localidad
+      <div class="field__input-wrap">
+        <select class="field__input" formControlName="localidad">
+          <option value="" disabled>
+            @if (loadingLocalidades()) {
+              Cargando...
+            } @else if (form.controls.localidad.disabled) {
+              Elegí primero una provincia
+            } @else {
+              Seleccioná una localidad
+            }
+          </option>
+          @for (localidad of localidades(); track localidad.id) {
+            <option [value]="localidad.nombre">{{ localidad.nombre }}</option>
           }
-        </option>
-        @for (localidad of localidades(); track localidad.id) {
-          <option [value]="localidad.nombre">{{ localidad.nombre }}</option>
-        }
-      </select>
+        </select>
+      </div>
       @if (form.controls.localidad.invalid && (form.controls.localidad.touched || submitted())) {
         <span class="field__error">Seleccioná tu localidad.</span>
       }
-    </label>
+    </div>
 
-    <label class="field">
+    <!-- Condición Alimenticia -->
+    <div class="field">
       <span class="field__label">¿Tenés alguna condición alimenticia? *</span>
-      <select class="field__input" formControlName="condicionAlimenticia">
-        <option value="No">No</option>
-        <option value="Sí">Sí</option>
-      </select>
-    </label>
+      <div class="field__input-wrap">
+        <select class="field__input" formControlName="condicionAlimenticia">
+          <option value="No">No</option>
+          <option value="Sí">Sí</option>
+        </select>
+      </div>
+    </div>
 
-    <label class="field field--full">
+    <!-- Observaciones -->
+    <div class="field">
       <span class="field__label">Observaciones</span>
-      <textarea
-        class="field__input field__textarea"
-        formControlName="observaciones"
-        rows="4"
-        maxlength="500"
-      ></textarea>
-    </label>
+      <div class="field__input-wrap">
+        <textarea
+          class="field__input field__textarea"
+          formControlName="observaciones"
+          rows="4"
+          maxlength="500"
+        ></textarea>
+      </div>
+    </div>
 
     <button
       class="inscripcion__submit"

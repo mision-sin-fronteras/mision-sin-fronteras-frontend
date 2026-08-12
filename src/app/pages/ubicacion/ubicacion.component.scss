@@ -20,16 +20,20 @@
 .ubicacion__address {
   margin: 0 0 32px;
   font-size: 1rem;
-  color: rgba(0, 0, 0, 0.65);
+  color: rgba(255, 255, 255, 0.75);
 }
 
+/* Contenedor del mapa con halo neón */
 .ubicacion__map {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 8px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(0, 136, 255, 0.3);
+  box-shadow: 
+    0 0 20px rgba(0, 136, 255, 0.2),
+    0 0 40px rgba(0, 212, 255, 0.1);
 }
 
 .ubicacion__iframe {
@@ -37,25 +41,46 @@
   inset: 0;
 }
 
+/* --- BOTÓN CÓMO LLEGAR --- */
 .ubicacion__cta {
   display: block;
   width: fit-content;
-  margin: 24px auto 0; /* auto a los costados = centrado, sin depender del padre */
-  padding: 12px 28px;
+  margin: 32px auto 0;                /* Centrado horizontal */
+  padding: 16px 36px;                 /* Tamaño más grande */
   border-radius: 999px;
-  background-color: #111;
-  color: #fff;
+  background-color: #040369;          /* Azul original de sección */
+  color: #ffffff;
   text-decoration: none;
-  font-weight: 600;
-  font-size: 0.9rem;
-  letter-spacing: 0.03em;
+  font-weight: 800;
+  font-size: 1.05rem;                  /* Fuente más amplia */
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  transition: opacity 0.2s ease;
+  border: 1px solid rgba(0, 136, 255, 0.4);
+  cursor: pointer;
+  
+  /* Aura de resplandor suave en reposo */
+  filter: drop-shadow(0 0 10px rgba(4, 3, 105, 0.6)) 
+          drop-shadow(0 0 20px rgba(0, 136, 255, 0.3));
+          
+  transition: 
+    background-color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    filter 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.25s ease;
 }
 
+/* Efecto Hover (Encendido cian neón al pasar el cursor) */
 .ubicacion__cta:hover,
 .ubicacion__cta:focus-visible {
-  opacity: 0.85;
+  opacity: 1;
+  transform: translateY(-2px) scale(1.02);
+  background-color: #00d4ff;          /* Azul cian brillante */
+  color: #041021;                     /* Texto oscuro de alto contraste */
+  border-color: transparent;
+  
+  /* Intensificación del halo neón */
+  filter: drop-shadow(0 0 14px rgba(0, 212, 255, 0.95)) 
+          drop-shadow(0 0 32px rgba(0, 212, 255, 0.7));
 }
 
 @media (max-width: 600px) {
