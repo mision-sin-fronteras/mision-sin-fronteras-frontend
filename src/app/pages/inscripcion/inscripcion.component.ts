@@ -163,7 +163,7 @@ export class InscripcionComponent {
             origin: 'vcp-register',
             title: 'Rompe 2026 - JVNS-Vida con Propósito',
             quantity: 1,
-            unitPrice: 100,
+            unitPrice: 20,
             currencyId: 'ARS',
           };
           return this.mercadoPagoService.crearPreferencia(mpPayload);
