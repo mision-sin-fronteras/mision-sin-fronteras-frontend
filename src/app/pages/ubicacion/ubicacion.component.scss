@@ -23,7 +23,7 @@
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* Contenedor del mapa con halo neón */
+
 .ubicacion__map {
   position: relative;
   width: 100%;
@@ -41,18 +41,17 @@
   inset: 0;
 }
 
-/* --- BOTÓN CÓMO LLEGAR --- */
 .ubicacion__cta {
   display: block;
   width: fit-content;
-  margin: 32px auto 0;                /* Centrado horizontal */
-  padding: 16px 36px;                 /* Tamaño más grande */
+  margin: 32px auto 0;                
+  padding: 16px 36px;               
   border-radius: 999px;
-  background-color: #040369;          /* Azul original de sección */
+  background-color: #040369;         
   color: #ffffff;
   text-decoration: none;
   font-weight: 800;
-  font-size: 1.05rem;                  /* Fuente más amplia */
+  font-size: 1.05rem;                
   letter-spacing: 0.05em;
   text-transform: uppercase;
   border: 1px solid rgba(0, 136, 255, 0.4);
@@ -69,13 +68,13 @@
     transform 0.25s ease;
 }
 
-/* Efecto Hover (Encendido cian neón al pasar el cursor) */
+
 .ubicacion__cta:hover,
 .ubicacion__cta:focus-visible {
   opacity: 1;
   transform: translateY(-2px) scale(1.02);
-  background-color: #00d4ff;          /* Azul cian brillante */
-  color: #041021;                     /* Texto oscuro de alto contraste */
+  background-color: #00d4ff;          
+  color: #041021;                     
   border-color: transparent;
   
   /* Intensificación del halo neón */

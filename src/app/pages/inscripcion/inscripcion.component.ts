@@ -140,7 +140,7 @@ export class InscripcionComponent {
       },
       error: () => {
         this.loadingLocalidades.set(false);
-        this.form.controls.localidad.enable(); // 👈 fix
+        this.form.controls.localidad.enable(); 
         this.toast.show(
           'No pudimos cargar las localidades de esa provincia. Probá de nuevo.',
           'error',

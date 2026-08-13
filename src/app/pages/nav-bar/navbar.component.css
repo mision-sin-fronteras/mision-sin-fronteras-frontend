@@ -78,7 +78,7 @@
   transition: all 0.3s ease;
 }
 
-/* Animación Hover en Enlaces */
+
 .navbar__link::after {
   content: '';
   position: absolute;
@@ -102,7 +102,6 @@
   left: 10%;
 }
 
-/* --- Botón hamburguesa (oculto en desktop) --- */
 .navbar__menu-btn {
   display: none;
   color: #fff !important;
@@ -114,7 +113,6 @@
   transform: scale(1.1);
 }
 
-/* --- Responsive --- */
 @media (max-width: 900px) {
   .navbar__menu-btn {
     display: inline-flex;
@@ -155,11 +153,11 @@
   }
 
   .navbar__link::after {
-    display: none; /* Desactiva la línea inferior en móvil para un mejor diseño tipo lista */
+    display: none; 
   }
 
   .navbar__link:hover {
     background: rgba(0, 136, 255, 0.15);
-    padding-left: 20px !important; /* Desplazamiento dinámico al pulsar/hover */
+    padding-left: 20px !important; 
   }
 }
