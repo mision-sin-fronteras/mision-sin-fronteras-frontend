@@ -37,9 +37,9 @@ const CONTENT: Record<Variant, VariantContent> = {
   pendiente: {
     icon: 'clock',
     accentColor: '#f1c40f',
-    title: 'Tu pago está siendo procesado',
+    title: 'Tu inscripción fue completada con éxito',
     message:
-      'Esto puede tardar unos minutos. Te vamos a avisar por email o WhatsApp apenas se confirme.',
+      'Para la acreditación al evento, te invitamos a abonar en nuestra iglesia.',
     primaryLabel: 'Volver al inicio',
     primaryLink: '/',
     showSecondary: false,

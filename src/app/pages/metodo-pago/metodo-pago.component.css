@@ -5,6 +5,13 @@
 }
 
 .metodo-pago {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  padding: 96px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   max-width: 650px;
   margin: 0 auto;
   padding: 120px 20px 60px;
