@@ -13,7 +13,7 @@ export interface UsuarioLogin {
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly baseUrl = environment + '/auth';
+  private readonly baseUrl = environment.vcpRegisterURL + '/auth';
   private readonly REQUEST_TIMEOUT_MS = 10000; 
 
   constructor(private http: HttpClient) {}
