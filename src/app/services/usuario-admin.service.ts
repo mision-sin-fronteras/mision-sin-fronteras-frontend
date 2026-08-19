@@ -3,12 +3,13 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { UsuarioDTO, UsuarioFiltro } from '../models/usuario.model';
 import { PageResponse } from '../models/page.model';
+import { environment } from '../enviroments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UsuarioAdminService {
-  private readonly baseUrl = 'http://localhost:8080/vcp-register/api/usuarios';
+  private readonly baseUrl = environment.vcpRegisterURL + '/usuarios';
 
   constructor(private http: HttpClient) {}
 
