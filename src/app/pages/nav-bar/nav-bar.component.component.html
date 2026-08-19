@@ -1,10 +1,13 @@
-<mat-toolbar
-  class="navbar"
-  [class.navbar--scrolled]="scrolled()"
->
+<mat-toolbar class="navbar" [class.navbar--scrolled]="scrolled()">
   <div class="navbar__logo">
     <img [src]="logoSrc" alt="Logo" width="96" height="96" />
   </div>
+
+  <div
+    class="navbar__overlay"
+    [class.navbar__overlay--visible]="menuOpen()"
+    (click)="closeMenu()"
+  ></div>
 
   <nav
     id="navbar-menu"

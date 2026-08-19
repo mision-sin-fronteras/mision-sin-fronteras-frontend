@@ -1,0 +1,78 @@
+<div class="login">
+  <div class="login__card">
+
+    <header class="login__header">
+      <!-- Título con animación de tipeo -->
+      <h2 class="welcome-title">
+        {{ tituloTipeado() }}<span class="cursor">|</span>
+      </h2>
+      <span class="login__eyebrow">Acceso Seguro</span>
+      <h1 class="login__title">
+        {{ esModoRegistro() ? 'Crear' : 'Iniciar' }} <span>{{ esModoRegistro() ? 'Cuenta' : 'Sesión' }}</span>
+      </h1>
+    </header>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login__form">
+
+      <div class="field">
+        <label class="field__label" for="userName">Usuario</label>
+        <div class="field__input-wrap">
+          <input
+            id="userName"
+            type="text"
+            formControlName="userName"
+            placeholder="Ingresá tu usuario"
+            class="field__input"
+            autocomplete="username"
+          />
+        </div>
+        <span class="field__error" *ngIf="loginForm.get('userName')?.touched && loginForm.get('userName')?.invalid">
+          El usuario es obligatorio.
+        </span>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="password">Contraseña</label>
+        <div class="field__input-wrap">
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            placeholder="••••••••"
+            class="field__input"
+            autocomplete="current-password"
+          />
+        </div>
+        <span class="field__error" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Ingresá tu contraseña (mínimo 4 caracteres).
+        </span>
+      </div>
+
+      <div class="login__error-banner" *ngIf="errorMessage()">
+        {{ errorMessage() }}
+      </div>
+
+      <div class="login__success-banner" *ngIf="successMessage()">
+        {{ successMessage() }}
+      </div>
+
+      <button
+        type="submit"
+        class="login__submit"
+        [disabled]="loginForm.invalid || isLoading()">
+        {{ isLoading() ? (esModoRegistro() ? 'Registrando...' : 'Ingresando...') : (esModoRegistro() ? 'Registrarse' : 'Ingresar') }}
+      </button>
+
+      <!-- Botón de toggle estilizado tipo link interactivo -->
+     
+
+    </form>
+  </div>
+
+  <div class="login__overlay" [class.login__overlay--visible]="isLoading()">
+    <div class="login__spinner"></div>
+    <span class="login__overlay-text">
+      {{ esModoRegistro() ? 'Creando usuario...' : 'Verificando credenciales...' }}
+    </span>
+  </div>
+</div>

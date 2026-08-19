@@ -1,0 +1,210 @@
+.usuarios-admin {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  color: #ffffff;
+}
+
+.usuarios-admin h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  color: #00d4ff;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+/* FILTROS */
+.filtros {
+  background-color: #040817;
+  border: 1px solid rgba(0, 136, 255, 0.25);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.filtros .field {
+  flex: 1 1 180px;
+}
+
+.filtros input,
+.filtros select {
+  width: 100%;
+  background-color: #081229;
+  border: 1px solid rgba(0, 136, 255, 0.3);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filtros input:focus,
+.filtros select:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+}
+
+.filtros .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.filtros button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, filter 0.15s;
+}
+
+.filtros button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-buscar {
+  background-color: #0088ff;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(0, 136, 255, 0.4);
+}
+
+.btn-buscar:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.btn-limpiar {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff;
+}
+
+.btn-limpiar:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ERROR BANNER */
+.error-banner {
+  background-color: rgba(255, 0, 85, 0.15);
+  border: 1px solid #ff0055;
+  color: #ff4d8d;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+}
+
+/* LOADING */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px;
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(0, 212, 255, 0.2);
+  border-top-color: #00d4ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* TABLA */
+.tabla-responsive {
+  overflow-x: auto;
+  background-color: #040817;
+  border: 1px solid rgba(0, 136, 255, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  margin-bottom: 24px;
+}
+
+.tabla-usuarios {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.tabla-usuarios th {
+  padding: 14px 16px;
+  background-color: #081229;
+  color: #00d4ff;
+  font-weight: 700;
+  border-bottom: 2px solid rgba(0, 136, 255, 0.3);
+}
+
+.tabla-usuarios td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.tabla-usuarios tbody tr:hover {
+  background-color: rgba(0, 136, 255, 0.05);
+}
+
+.sin-resultados {
+  text-align: center;
+  padding: 32px;
+  color: rgba(255, 255, 255, 0.5);
+  background-color: #040817;
+  border: 1px solid rgba(0, 136, 255, 0.25);
+  border-radius: 12px;
+}
+
+/* PAGINACIÓN */
+.paginacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #040817;
+  border: 1px solid rgba(0, 136, 255, 0.25);
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.paginacion button {
+  background-color: #081229;
+  border: 1px solid rgba(0, 136, 255, 0.3);
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.paginacion button:hover:not(:disabled) {
+  border-color: #00d4ff;
+  color: #00d4ff;
+}
+
+.paginacion button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

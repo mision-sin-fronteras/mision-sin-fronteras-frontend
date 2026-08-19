@@ -1,0 +1,90 @@
+<div class="usuarios-admin">
+  <h1>Usuarios registrados</h1>
+
+  <!-- FORMULARIO DE FILTROS -->
+  <form [formGroup]="filtroForm" class="filtros">
+    <div class="field">
+      <input type="text" formControlName="nombreCompleto" placeholder="Nombre completo" />
+    </div>
+
+    <div class="field">
+      <input type="number" formControlName="dni" placeholder="DNI" />
+    </div>
+
+    <div class="field">
+      <input type="text" formControlName="localidad" placeholder="Localidad" />
+    </div>
+
+    <div class="field">
+      <select formControlName="estado">
+        <option value="">Todos los estados</option>
+        @for (estado of estados; track estado) {
+          <option [value]="estado">{{ estado }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-limpiar" (click)="limpiarFiltros()" [disabled]="isLoading()">Limpiar</button>
+    </div>
+  </form>
+
+  <!-- resto del template sin cambios -->
+  @if (errorMessage()) {
+    <div class="error-banner">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <span>Buscando...</span>
+    </div>
+  }
+
+  @if (!isLoading()) {
+    @if (usuarios().length > 0) {
+      <div class="tabla-responsive">
+        <table class="tabla-usuarios">
+          <thead>
+            <tr>
+              <th>Nombre completo</th>
+              <th>DNI</th>
+            
+              <th>Localidad</th>
+              <th>Provincia</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (usuario of usuarios(); track usuario.dni) {
+              <tr>
+                <td>{{ usuario.nombreCompleto }}</td>
+                <td>{{ usuario.dni }}</td>
+            
+                <td>{{ usuario.localidad }}</td>
+                <td>{{ usuario.provincia }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="sin-resultados">
+        No se encontraron usuarios con esos filtros.
+      </p>
+    }
+  }
+
+  @if (totalPaginas() > 1) {
+    <div class="paginacion">
+      <button (click)="paginaAnterior()" [disabled]="paginaActual() === 0 || isLoading()">
+        Anterior
+      </button>
+      <span>Página {{ paginaActual() + 1 }} de {{ totalPaginas() }} ({{ totalElementos() }} resultados)</span>
+      <button (click)="paginaSiguiente()" [disabled]="paginaActual() >= totalPaginas() - 1 || isLoading()">
+        Siguiente
+      </button>
+    </div>
+  }
+</div>

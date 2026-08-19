@@ -1,8 +1,9 @@
-<app-navbar />
+<app-navbar *ngIf="mostrarLayoutGeneral"></app-navbar>
 
-<app-toast />
+<app-toast></app-toast>
 
-<router-outlet />
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
 
-<!-- COMUNICATE CON NOSOTROS-->
-<app-footer />
+<app-footer *ngIf="mostrarLayoutGeneral"></app-footer>

@@ -1,14 +1,32 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, NavigationEnd, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { NavbarComponent } from './pages/nav-bar/nav-bar.component.component';
 import { FooterComponent } from './pages/footer/footer.component';
-import { ToastComponent } from '../../toast.component';
+import { ToastComponent } from './pages/toast/toast.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, NavbarComponent, FooterComponent, ToastComponent],
+  imports: [
+    CommonModule,
+    RouterOutlet,
+    NavbarComponent,
+    FooterComponent,
+    ToastComponent
+  ],
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrl: './app.component.css'
 })
-export class AppComponent {}
+export class AppComponent {
+  mostrarLayoutGeneral = true;
+
+  constructor(private router: Router) {
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe((event: any) => {
+      this.mostrarLayoutGeneral = event.urlAfterRedirects !== '/login';
+    });
+  }
+}

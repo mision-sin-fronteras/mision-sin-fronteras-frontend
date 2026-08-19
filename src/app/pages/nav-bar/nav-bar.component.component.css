@@ -1,9 +1,9 @@
 :root {
   --primary-blue: #0088ff;
   --primary-blue-glow: #00d4ff;
-  --nav-bg: rgba(8, 13, 26, 0.6);
-  --nav-bg-scrolled: rgba(8, 13, 26, 0.95);
-  --nav-mobile-bg: rgba(8, 13, 26, 0.98);
+  --nav-bg: rgba(4, 8, 23, 0.7);
+  --nav-bg-scrolled: rgba(4, 8, 23, 0.95);
+  --nav-mobile-bg: #030712;
 }
 
 :host {
@@ -26,14 +26,13 @@
   gap: 16px;
   padding: 8px 32px;
   height: 64px;
-  border-bottom: 1px solid rgba(0, 136, 255, 0.15);
+  border-bottom: 1px solid rgba(0, 136, 255, 0.2);
 }
 
-/* Transición con efecto Neón al hacer Scroll */
 .navbar--scrolled {
   background-color: var(--nav-bg-scrolled) !important;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.4);
-  box-shadow: 0 4px 20px rgba(0, 136, 255, 0.25);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.5);
+  box-shadow: 0 4px 20px rgba(0, 136, 255, 0.3);
 }
 
 .navbar__logo {
@@ -49,37 +48,36 @@
 .navbar__logo img {
   display: block;
   object-fit: contain;
-  filter: drop-shadow(0 0 6px rgba(0, 136, 255, 0.4));
+  filter: drop-shadow(0 0 6px rgba(0, 136, 255, 0.5));
   transition: filter 0.3s ease;
 }
 
 .navbar__logo img:hover {
-  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.8));
+  filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.9));
 }
 
-/* --- Links: desktop --- */
+/* --- LINKS DESKTOP --- */
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   flex: 1;
   justify-content: flex-end;
 }
 
 .navbar__link {
   position: relative;
-  color: #ffffff !important;
+  color: rgba(255, 255, 255, 0.85) !important;
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  padding: 8px 14px;
-  border-radius: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
   transition: all 0.3s ease;
 }
 
-/* Animación de subrayado brillante al pasar el cursor */
 .navbar__link::after {
   content: '';
   position: absolute;
@@ -94,8 +92,8 @@
 
 .navbar__link:hover {
   color: var(--primary-blue-glow) !important;
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
-  background: rgba(0, 136, 255, 0.08);
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
+  background: rgba(0, 136, 255, 0.1);
 }
 
 .navbar__link:hover::after {
@@ -103,7 +101,6 @@
   left: 10%;
 }
 
-/* --- Botón hamburguesa --- */
 .navbar__menu-btn {
   display: none;
   color: #fff !important;
@@ -115,7 +112,7 @@
   transform: scale(1.1);
 }
 
-/* --- Responsive --- */
+/* --- ESTILO DE LA FOTO PARA EL MENÚ MOBILE (DRAWER NEÓN) --- */
 @media (max-width: 900px) {
   .navbar__menu-btn {
     display: inline-flex;
@@ -123,22 +120,30 @@
 
   .navbar__links {
     position: fixed;
-    top: 64px;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    top: 76px;
+    left: 16px;
+    width: min(280px, 80vw);
+    bottom: auto;
+    z-index: 1050;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 8px;
-    background-color: var(--nav-mobile-bg);
-    backdrop-filter: blur(15px);
+    gap: 12px;
+    background-color: rgba(3, 7, 18, 0.95) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     padding: 24px 20px;
-    transform: translateX(100%);
+    border-radius: 16px;
+    border: 1.5px solid #00d4ff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 212, 255, 0.3);
+    transform: translateX(-120%);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-    border-top: 1px solid rgba(0, 136, 255, 0.2);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+
+    /* Borde neón brillante como en la foto */
+    border: 1.5px solid var(--primary-blue-glow);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.35), inset 0 0 15px rgba(0, 136, 255, 0.15);
   }
 
   .navbar__links--open {
@@ -147,87 +152,45 @@
     pointer-events: auto;
   }
 
- /* --- Links: desktop con subrayado seguidor --- */
-.navbar__links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  justify-content: flex-end;
-}
-
-.navbar__links .navbar__link {
-  position: relative;
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff !important;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  padding: 10px 16px;
-  border-radius: 8px;
-  overflow: hidden; /* Evita que la línea se salga del área del botón */
-  
-  /* Transición fluida para la escala y el color */
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), 
-              color 0.25s ease, 
-              background-color 0.25s ease, 
-              text-shadow 0.25s ease !important;
-  
-  transform: scale(1) translateZ(0);
-  will-change: transform;
-}
-
-/* Efecto al pasar el cursor: se agranda el texto y cambia el color */
-.navbar__links .navbar__link:hover {
-  color: var(--primary-blue-glow, #00d4ff) !important;
-  text-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
-  background: rgba(0, 136, 255, 0.12);
-  transform: scale(1.15) translateZ(0) !important; 
-}
-
-/* El Subrayado que sigue al Cursor */
-.navbar__links .navbar__link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  /* Posiciona el centro de la línea en la coordenada X del mouse */
-  left: var(--mouse-x, 50%);
-  width: var(--mouse-width, 0px);
-  height: 3px;
-  background: var(--primary-blue-glow, #00d4ff);
-  box-shadow: 0 0 10px var(--primary-blue-glow, #00d4ff),
-              0 0 20px var(--primary-blue-glow, #00d4ff);
-  border-radius: 999px;
-  transform: translateX(-50%); /* Centra el trazado en la punta del cursor */
-  transition: width 0.15s ease-out, left 0.05s linear, opacity 0.2s ease;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* Muestra la línea únicamente cuando el mouse está sobre el enlace */
-.navbar__links .navbar__link:hover::after {
-  opacity: 1;
-  /* Ancho inicial de la línea en movimiento (se ajusta dinámicamente) */
-  --mouse-width: 45px;
-}
-/* Efecto Hover: Agrandado fluido con neón */
-.navbar__link:hover {
-  color: var(--primary-blue-glow) !important;
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
-  background: rgba(0, 136, 255, 0.08);
-  transform: scale(1.12); /* Agranda el texto un 12% de forma fluida */
-}
-
-  .navbar__link::after {
-    display: none; /* Desactiva la barra inferior en móvil */
+  .navbar__link {
+    justify-content: flex-start;
+    padding: 12px 8px !important;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    border-bottom: 1.5px solid rgba(0, 212, 255, 0.4);
+    border-radius: 0 !important;
+    transition: all 0.25s ease;
   }
 
-  .navbar__link:hover {
-    background: rgba(0, 136, 255, 0.15);
-    padding-left: 20px !important; /* Desplazamiento interactivo en móvil */
+  .navbar__link::after {
+    display: none;
+  }
+
+  .navbar__link:hover,
+  .navbar__link:active {
+    color: var(--primary-blue-glow) !important;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+    background: transparent;
+    padding-left: 14px !important;
+    border-bottom-color: var(--primary-blue-glow);
+    box-shadow: 0 2px 8px -2px rgba(0, 212, 255, 0.6);
+  }
+
+  .navbar__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .navbar__overlay--visible {
+    opacity: 1;
+    pointer-events: auto;
   }
 }

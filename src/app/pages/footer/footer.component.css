@@ -2,10 +2,9 @@
   position: relative;
   background-color: #000;
   color: #fff;
-  padding: 40px 24px 32px;
+  padding: 40px 24px 24px;
   text-align: center;
   overflow: hidden;
-  /* Halo azul tenue en la parte superior del footer */
   box-shadow: inset 0 1px 15px rgba(0, 136, 255, 0.2);
 }
 
@@ -15,7 +14,6 @@
   width: 100%;
   height: auto;
   margin: 0 0 12px;
-  /* Sombra sutil con luz azul para la imagen */
   filter: drop-shadow(0 0 8px rgba(0, 136, 255, 0.3));
 }
 
@@ -29,12 +27,10 @@
   margin-bottom: 16px;
   padding: 2px;
   background: rgba(0, 136, 255, 0.2);
-  /* Halo exterior neón */
   filter: drop-shadow(0 0 10px rgba(0, 136, 255, 0.4));
   transition: filter 0.35s ease;
 }
 
-/* Trazo rotativo neón detrás de los botones */
 .footer__contact-buttons::before {
   content: '';
   position: absolute;
@@ -63,7 +59,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background-color: #040369; /* Azul original */
+  background-color: #040369;
   color: #fff;
   text-decoration: none;
   padding: 10px 18px;
@@ -79,8 +75,8 @@
 .footer__contact-btn:hover,
 .footer__contact-btn:focus-visible {
   opacity: 1;
-  background-color: #00d4ff; /* Resplandor encendido */
-  color: #041021;             /* Texto oscuro de alto contraste */
+  background-color: #00d4ff;
+  color: #041021;
   transform: translateY(-1px);
 }
 
@@ -94,9 +90,37 @@
 }
 
 .footer__copyright {
-  margin: 0;
+  margin: 0 0 12px 0;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.7);
+}
+
+/* --- BOTÓN ADMIN DISCRETO --- */
+.footer__admin {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.footer__admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.footer__admin-btn:hover {
+  color: #00d4ff;
+  border-color: rgba(0, 212, 255, 0.4);
+  background-color: rgba(0, 136, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
 }
 
 /* --- RESPONSIVE --- */
@@ -113,7 +137,6 @@
   }
 }
 
-/* Animación de rotación */
 @keyframes rotateBorder {
   0% {
     transform: rotate(0deg);
