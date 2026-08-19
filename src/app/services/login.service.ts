@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { timeout } from 'rxjs/operators';
+import { environment } from '../enviroments/environment.development';
 
 export interface UsuarioLogin {
   userName: string;
@@ -12,7 +13,7 @@ export interface UsuarioLogin {
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly baseUrl = 'http://localhost:8080/vcp-register/api/auth';
+  private readonly baseUrl = environment + '/auth';
   private readonly REQUEST_TIMEOUT_MS = 10000; 
 
   constructor(private http: HttpClient) {}
