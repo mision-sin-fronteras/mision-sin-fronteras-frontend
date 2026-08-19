@@ -1,8 +1,11 @@
 .metodo-pago {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 48px 20px;
-  text-align: center;
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  padding: 96px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .metodo-pago__eyebrow {
