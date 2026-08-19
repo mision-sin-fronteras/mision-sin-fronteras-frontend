@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { timeout } from 'rxjs/operators';
-import { environment } from '../enviroments/environment.development';
+import { environment } from '../enviroments/environment';
 
 export interface UsuarioLogin {
   userName: string;
