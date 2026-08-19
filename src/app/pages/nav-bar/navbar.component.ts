@@ -33,7 +33,6 @@ export class NavbarComponent {
     { label: 'Ubicación', href: '#ubicacion' },
   ];
 
-  // Url actual, reactiva: se actualiza en cada navegación
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
       filter((e): e is NavigationEnd => e instanceof NavigationEnd),
@@ -43,8 +42,6 @@ export class NavbarComponent {
     { initialValue: this.router.url },
   );
 
-  // Solo mostramos los links de sección cuando estamos en Home ('/').
-  // En cualquier otra ruta (ej. /inscripcion) el navbar queda solo con el logo.
   readonly isHome = computed(() => {
     const url = this.currentUrl().split('?')[0].split('#')[0];
     return url === '/' || url === '';
@@ -53,6 +50,7 @@ export class NavbarComponent {
   readonly menuOpen = signal(false);
 
   toggleMenu(): void {
+    console.log('ACTIVO: navbar.component');
     this.menuOpen.update((open) => !open);
     document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
   }

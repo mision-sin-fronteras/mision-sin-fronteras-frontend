@@ -1,0 +1,105 @@
+.metodo-pago {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  text-align: center;
+}
+
+.metodo-pago__eyebrow {
+  color: var(--primary-blue-glow, #00d4ff);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.metodo-pago__title {
+  margin: 8px 0 4px;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+.metodo-pago__title span {
+  color: var(--primary-blue-glow, #00d4ff);
+}
+
+.metodo-pago__subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 32px;
+}
+
+.metodo-pago__opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 560px) {
+  .metodo-pago__opciones {
+    flex-direction: row;
+  }
+}
+
+.metodo-pago__card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 136, 255, 0.25);
+  background: rgba(8, 13, 26, 0.6);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.metodo-pago__card:hover:not(:disabled) {
+  border-color: var(--primary-blue-glow, #00d4ff);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 136, 255, 0.2);
+}
+
+.metodo-pago__card--destacada {
+  border-color: var(--primary-blue-glow, #00d4ff);
+  background: rgba(0, 136, 255, 0.12);
+}
+
+.metodo-pago__card:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.metodo-pago__card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.metodo-pago__card-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.metodo-pago__overlay {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+
+.metodo-pago__spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(0, 212, 255, 0.2);
+  border-top-color: var(--primary-blue-glow, #00d4ff);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,46 @@
+<section class="metodo-pago">
+  @if (datos(); as d) {
+    <div class="metodo-pago__header">
+      <span class="metodo-pago__eyebrow">¡Ya casi!</span>
+      <h1 class="metodo-pago__title">
+        Elegí cómo querés <span>abonar</span> tu inscripción
+      </h1>
+      <p class="metodo-pago__subtitle">
+        {{ d.nombreCompleto }}, tu registro quedó guardado. Ahora seleccioná tu método de pago.
+      </p>
+    </div>
+
+    <div class="metodo-pago__opciones">
+      <button
+        type="button"
+        class="metodo-pago__card"
+        (click)="elegirEfectivo()"
+        [disabled]="fase() === 'generando-link'"
+      >
+        <span class="metodo-pago__card-title">Efectivo</span>
+        <span class="metodo-pago__card-desc">
+          Abonás el día del evento en la entrada.
+        </span>
+      </button>
+
+      <button
+        type="button"
+        class="metodo-pago__card metodo-pago__card--destacada"
+        (click)="elegirTransferencia()"
+        [disabled]="fase() === 'generando-link'"
+      >
+        <span class="metodo-pago__card-title">Transferencia</span>
+        <span class="metodo-pago__card-desc">
+          Pagás ahora con Mercado Pago (dinero disponible).
+        </span>
+      </button>
+    </div>
+
+    @if (fase() === 'generando-link') {
+      <div class="metodo-pago__overlay">
+        <div class="metodo-pago__spinner" aria-hidden="true"></div>
+        <p>Generando tu link de pago...</p>
+      </div>
+    }
+  }
+</section>

@@ -32,11 +32,11 @@ export class NavbarComponent {
     { label: 'Ubicación', href: '#ubicacion' },
   ];
 
-  // Signals: estado del menú mobile y del scroll
   readonly menuOpen = signal(false);
   readonly scrolled = signal(false);
 
   toggleMenu(): void {
+    console.log('ACTIVO: nav-bar.component.component')
     this.menuOpen.update((open) => !open);
     document.body.style.overflow = this.menuOpen() ? 'hidden' : '';
   }

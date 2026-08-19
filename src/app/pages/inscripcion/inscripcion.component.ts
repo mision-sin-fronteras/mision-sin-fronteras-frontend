@@ -7,17 +7,14 @@ import {
   input,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { switchMap } from 'rxjs';
+import { Router } from '@angular/router';
 import { Provincia, ProvinciasService } from '../../services/provincias.service';
 import { Localidad, LocalidadesService } from '../../services/localidades.service';
 import { RegistroService } from '../../services/registro.service';
-import { MercadoPagoService } from '../../services/mercadopago.service';
 import { RegistroUsuarioRequest } from '../../models/registro.model';
-import { CrearPreferenciaRequestMP } from '../../models/mercadopagoReq';
 import { ToastService } from '../../services/toast.service';
-import { environment } from '../../enviroments/environment';
 
-type SubmitPhase = 'idle' | 'registrando' | 'redirigiendo';
+type SubmitPhase = 'idle' | 'registrando';
 
 @Component({
   selector: 'app-inscripcion',
@@ -32,8 +29,8 @@ export class InscripcionComponent {
   private readonly provinciasService = inject(ProvinciasService);
   private readonly localidadesService = inject(LocalidadesService);
   private readonly registroService = inject(RegistroService);
-  private readonly mercadoPagoService = inject(MercadoPagoService);
   private readonly toast = inject(ToastService);
+  private readonly router = inject(Router);
 
   readonly ticketName = input<string>('Entrada Básica');
   readonly ticketPrice = input<string>('$ 40.000');
@@ -48,7 +45,6 @@ export class InscripcionComponent {
   readonly loadingLocalidades = signal(false);
   readonly submitted = signal(false);
 
-
   readonly esVidaConProposito = signal(true);
 
   readonly phase = signal<SubmitPhase>('idle');
@@ -58,8 +54,6 @@ export class InscripcionComponent {
     switch (this.phase()) {
       case 'registrando':
         return 'Enviando...';
-      case 'redirigiendo':
-        return 'Redirigiendo a Mercado Pago...';
       default:
         return 'Inscribirme';
     }
@@ -69,8 +63,6 @@ export class InscripcionComponent {
     switch (this.phase()) {
       case 'registrando':
         return 'Enviando tus datos...';
-      case 'redirigiendo':
-        return 'Redirigiendo a Mercado Pago...';
       default:
         return '';
     }
@@ -94,7 +86,6 @@ export class InscripcionComponent {
       next: (provincias) => {
         this.provincias.set(provincias);
         this.loadingProvincias.set(false);
-   
         this.cargarLocalidades(this.PROVINCIA_DEFAULT, this.LOCALIDAD_DEFAULT);
       },
       error: () => {
@@ -116,20 +107,18 @@ export class InscripcionComponent {
   }
 
   private cargarLocalidades(nombreProvincia: string, valorLocalidad: string): void {
-  this.form.controls.localidad.reset('');
-  this.localidades.set([]);
+    this.form.controls.localidad.reset('');
+    this.localidades.set([]);
 
-  if (!nombreProvincia) {
+    if (!nombreProvincia) {
+      this.form.controls.localidad.disable();
+      return;
+    }
+
+    this.loadingLocalidades.set(true);
     this.form.controls.localidad.disable();
-    return;
-  }
 
-  this.loadingLocalidades.set(true);
-  this.form.controls.localidad.disable();
-
-  this.localidadesService
-    .getLocalidadesPorProvincia(nombreProvincia)
-    .subscribe({
+    this.localidadesService.getLocalidadesPorProvincia(nombreProvincia).subscribe({
       next: (localidades) => {
         this.localidades.set(localidades);
         this.loadingLocalidades.set(false);
@@ -140,14 +129,14 @@ export class InscripcionComponent {
       },
       error: () => {
         this.loadingLocalidades.set(false);
-        this.form.controls.localidad.enable(); 
+        this.form.controls.localidad.enable();
         this.toast.show(
           'No pudimos cargar las localidades de esa provincia. Probá de nuevo.',
           'error',
         );
       },
     });
-}
+  }
 
   onToggleIglesiaDefault(checked: boolean): void {
     this.esVidaConProposito.set(checked);
@@ -179,53 +168,35 @@ export class InscripcionComponent {
       condicionAlimenticia: formValues.condicionAlimenticia === 'Sí',
     };
 
-    this.registroService
-      .registrarUsuario(payload)
-      .pipe(
-        switchMap((registro) => {
-          if (!registro.ok || !registro.uuid) {
-            throw new Error(
-              registro.mensaje ?? 'No se pudo completar el registro.',
-            );
-          }
+    this.registroService.registrarUsuario(payload).subscribe({
+      next: (registro) => {
+        if (!registro.ok || !registro.uuid) {
+          this.phase.set('idle');
+          this.toast.show(
+            registro.mensaje ?? 'No se pudo completar el registro.',
+            'error',
+          );
+          return;
+        }
 
-          this.phase.set('redirigiendo');
-
-          const mpPayload: CrearPreferenciaRequestMP = {
+        this.router.navigate(['/inscripcion/pago'], {
+          state: {
             uuid: registro.uuid,
             nombreCompleto: registro.nombreCompleto,
             email: registro.email,
             dni: registro.dni,
-            origin: 'vcp-register',
-            title: 'Rompe 2026 - JVNS-Vida con Propósito',
-            unitPrice: 20,
-          };
-          return this.mercadoPagoService.crearPreferencia(mpPayload);
-        }),
-      )
-      .subscribe({
-        next: (preferencia) => {
-          if (!preferencia.ok || !preferencia.init_point || !preferencia.sandbox_init_point) {
-            this.phase.set('idle');
-            this.toast.show(
-              preferencia.mensaje ??
-                'No se pudo generar el link de pago. Probá de nuevo.',
-              'error',
-            );
-            return;
-          }
-          const urlRedirect = environment.production ? preferencia.init_point : preferencia.sandbox_init_point;
-          window.location.href = urlRedirect;
-        },
-        error: (err) => {
-          console.error('Error en el flujo de inscripción:', err);
-          this.phase.set('idle');
-          this.toast.show(
-            err?.message ??
-              'Ocurrió un error al procesar la inscripción. Probá de nuevo en unos minutos.',
-            'error',
-          );
-        },
-      });
+          },
+        });
+      },
+      error: (err) => {
+        console.error('Error al registrar la inscripción:', err);
+        this.phase.set('idle');
+        this.toast.show(
+          err?.error?.mensaje ??
+            'Ocurrió un error al procesar la inscripción. Probá de nuevo en unos minutos.',
+          'error',
+        );
+      },
+    });
   }
 }
