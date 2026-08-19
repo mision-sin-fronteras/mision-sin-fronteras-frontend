@@ -1,8 +1,15 @@
+:root {
+  --primary-blue: #0088ff;
+  --primary-blue-glow: #00d4ff;
+  --card-bg: rgba(4, 8, 23, 0.7);
+}
+
 .metodo-pago {
-  max-width: 600px;
+  max-width: 650px;
   margin: 0 auto;
-  padding: 48px 20px;
+  padding: 120px 20px 60px;
   text-align: center;
+  min-height: calc(100vh - 120px); /* Corregido para evitar layout rotos */
 }
 
 .metodo-pago__eyebrow {
@@ -10,28 +17,33 @@
   font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
 }
 
 .metodo-pago__title {
-  margin: 8px 0 4px;
-  font-size: 1.8rem;
+  margin: 8px 0 6px;
+  font-size: 2rem;
+  font-weight: 800;
   color: #fff;
+  letter-spacing: -0.02em;
 }
 
 .metodo-pago__title span {
   color: var(--primary-blue-glow, #00d4ff);
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.7);
 }
 
 .metodo-pago__subtitle {
-  color: rgba(255, 255, 255, 0.7);
-  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.95rem;
+  margin-bottom: 36px;
 }
 
 .metodo-pago__opciones {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 @media (min-width: 560px) {
@@ -40,62 +52,82 @@
   }
 }
 
+/* --- TARJETAS ESTILO NEÓN / GLASSMORPHISM --- */
 .metodo-pago__card {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 24px;
+  gap: 10px;
+  padding: 28px 20px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 136, 255, 0.25);
-  background: rgba(8, 13, 26, 0.6);
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(0, 136, 255, 0.3);
   color: #fff;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .metodo-pago__card:hover:not(:disabled) {
   border-color: var(--primary-blue-glow, #00d4ff);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 136, 255, 0.2);
+  transform: translateY(-4px);
+  background: rgba(0, 136, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4), inset 0 0 10px rgba(0, 136, 255, 0.2);
 }
 
 .metodo-pago__card--destacada {
   border-color: var(--primary-blue-glow, #00d4ff);
-  background: rgba(0, 136, 255, 0.12);
+  background: rgba(0, 136, 255, 0.18);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.25);
 }
 
 .metodo-pago__card:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
+  filter: grayscale(0.8);
 }
 
 .metodo-pago__card-title {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: color 0.3s ease;
+}
+
+.metodo-pago__card:hover:not(:disabled) .metodo-pago__card-title {
+  color: var(--primary-blue-glow, #00d4ff);
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
 }
 
 .metodo-pago__card-desc {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
 }
 
+/* --- OVERLAY & SPINNER DE CARGA --- */
 .metodo-pago__overlay {
-  margin-top: 32px;
+  margin-top: 36px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
 }
 
 .metodo-pago__spinner {
-  width: 32px;
-  height: 32px;
-  border: 3px solid rgba(0, 212, 255, 0.2);
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(0, 136, 255, 0.2);
   border-top-color: var(--primary-blue-glow, #00d4ff);
   border-radius: 50%;
   animation: girar 0.8s linear infinite;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.5);
 }
 
 @keyframes girar {
