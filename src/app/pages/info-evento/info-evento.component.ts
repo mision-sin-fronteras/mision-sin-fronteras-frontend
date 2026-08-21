@@ -1,8 +1,10 @@
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-info-evento',
   standalone: true,
+  imports: [RouterLink],
   templateUrl: './info-evento.component.html',
   styleUrl: './info-evento.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -48,7 +48,7 @@
 
 .inscripcion__title span {
   color: var(--primary-blue-glow);
-  text-shadow: 0 0 20px rgba(0, 212, 255, 0.7);
+  text-shadow: 0 0 20px #00007c;
 }
 
 .inscripcion__ticket {
@@ -58,7 +58,7 @@
   gap: 4px;
   padding: 12px 24px;
   background: var(--card-bg);
-  border: 1px solid rgba(0, 212, 255, 0.5);
+  border: 1px solid #00007c;
   border-radius: 12px;
   box-shadow: 0 0 20px rgba(0, 212, 255, 0.25);
 }
@@ -149,8 +149,6 @@
   border-radius: 10px;
   overflow: hidden;
   padding: 2px;
-  background: rgba(0, 212, 255, 0.2);
-  box-shadow: 0 0 10px rgba(0, 136, 255, 0.15);
   transition: box-shadow 0.3s ease;
 }
 
@@ -173,7 +171,7 @@
 }
 
 .field__input-wrap:focus-within {
-  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 15px #00007b;
 }
 
 .field__input-wrap:focus-within::before {
@@ -244,14 +242,7 @@
 }
 
 
-.inscripcion__submit:disabled {
-  background-color: #122238 !important;
-  color: rgba(255, 255, 255, 0.45) !important;
-  border: 1px solid rgba(0, 136, 255, 0.25);
-  filter: none;
-  cursor: not-allowed;
-  transform: none;
-}
+
 
 
 .inscripcion__submit:not(:disabled) {

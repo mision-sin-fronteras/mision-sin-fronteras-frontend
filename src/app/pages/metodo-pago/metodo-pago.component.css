@@ -81,7 +81,7 @@
   border-color: var(--primary-blue-glow, #00d4ff);
   transform: translateY(-4px);
   background: rgba(0, 136, 255, 0.15);
-  box-shadow: 0 0 20px rgba(0, 212, 255, 0.4), inset 0 0 10px rgba(0, 136, 255, 0.2);
+  box-shadow: 0 0 20px #00007b, inset 0 0 10px rgba(0, 136, 255, 0.2);
 }
 
 .metodo-pago__card--destacada {

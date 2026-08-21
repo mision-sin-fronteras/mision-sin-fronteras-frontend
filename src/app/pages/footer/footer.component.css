@@ -118,7 +118,7 @@
 
 .footer__admin-btn:hover {
   color: #00d4ff;
-  border-color: rgba(0, 212, 255, 0.4);
+  border-color: #00007b;
   background-color: rgba(0, 136, 255, 0.1);
   box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
 }

@@ -33,7 +33,7 @@ export class InscripcionComponent {
   private readonly router = inject(Router);
 
   readonly ticketName = input<string>('Entrada Básica');
-  readonly ticketPrice = input<string>('$ 40.000');
+  readonly ticketPrice = input<string>('$ 50.000');
 
   private readonly PROVINCIA_DEFAULT = 'Córdoba';
   private readonly LOCALIDAD_DEFAULT = 'Villa Carlos Paz';

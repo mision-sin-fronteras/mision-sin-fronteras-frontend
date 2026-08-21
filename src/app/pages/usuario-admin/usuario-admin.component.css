@@ -10,7 +10,7 @@
   font-weight: 800;
   margin-bottom: 24px;
   color: #00d4ff;
-  text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+  text-shadow: 0 0 10px #00007b;
 }
 
 /* FILTROS */
@@ -48,7 +48,7 @@
 .filtros input:focus,
 .filtros select:focus {
   border-color: #00d4ff;
-  box-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+  box-shadow: 0 0 8px #00007b;
 }
 
 .filtros .actions {

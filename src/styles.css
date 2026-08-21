@@ -17,3 +17,53 @@ html {
 *, *::before, *::after {
   box-sizing: border-box;
 }
+
+
+.section__cta {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 16px 36px;             
+  border-radius: 999px;
+  background-color: #040369;         
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.05rem;              
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid rgba(0, 136, 255, 0.4);
+  cursor: pointer;
+  
+
+  filter: drop-shadow(0 0 10px rgba(4, 3, 105, 0.6)) 
+          drop-shadow(0 0 20px rgba(0, 136, 255, 0.3));
+          
+  transition: 
+    background-color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    filter 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.25s ease;
+}
+
+
+.section__cta:hover,
+.section__cta:focus-visible {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.02);
+        
+  color: white;                 
+  border-color: transparent;
+  
+  /* Intensificación del halo de luz neón */
+  filter: drop-shadow(0 0 14px rgba(247, 248, 249, 0.2)) 
+          drop-shadow(0 0 32px rgba(239, 241, 241, 0.2));
+}
+
+.section__cta:disabled {
+  background-color: #122238 !important;
+  color: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(0, 136, 255, 0.25);
+  filter: none;
+  cursor: not-allowed;
+  transform: none;
+}
