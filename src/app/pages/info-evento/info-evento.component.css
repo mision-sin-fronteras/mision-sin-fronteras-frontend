@@ -1,30 +1,33 @@
 .info-evento {
   --azul: #00007c;
   --crema: #f5efdc;
+  --card-height: 280px;   /* subí un poco la altura para que entre el texto */
   padding: 80px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 40px;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1300px;
   color: #fff;
+  margin: 0 auto;
 }
 
 .info-evento__col {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;   /* 👈 antes 24px, mucho gap sumaba altura */
 }
 
-.info-evento__col--right {
-  align-items: flex-start;
+.info-evento__col--precio,
+.info-evento__col--ubicacion {
+  justify-content: flex-start;
 }
 
 /* --- Filas fecha / horario --- */
 .info-evento__item {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .info-evento__icon {
@@ -32,33 +35,41 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;      /* 👈 antes 44px */
+  height: 36px;
   border-radius: 50%;
   background-color: var(--crema);
 }
 
 .info-evento__icon svg {
-  width: 22px;
-  height: 22px;
+  width: 18px;       /* 👈 antes 22px */
+  height: 18px;
 }
 
 .info-evento__label {
-  font-size: 1.6rem;
+  font-size: 1.15rem;   /* 👈 antes 1.6rem, esto era lo que rompía la simetría */
   font-weight: 700;
 }
 
 /* --- Descripción --- */
 .info-evento__desc {
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  line-height: 1.5;
   margin: 0;
   color: rgba(255, 255, 255, 0.9);
+}
+
+.info-evento__col--fecha {
+  background-color: rgb(23, 23, 23);
+  max-height: var(--card-height);
+  border-radius: 24px;
+  padding: 24px 28px;
 }
 
 /* --- Box de precio --- */
 .info-evento__price {
   background-color: var(--azul);
+  min-height: var(--card-height);
   border-radius: 24px;
   padding: 24px 28px;
 }
@@ -74,94 +85,68 @@
   margin-top: 4px;
 }
 
-/* --- Badge de ubicación --- */
-.info-evento__badge {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background-color: var(--azul);
-  border-radius: 999px;
-  padding: 14px 28px 14px 14px;
-}
-
-.info-evento__badge-icon {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: var(--crema);
-}
-
-.info-evento__badge-icon svg {
-  width: 26px;
-  height: 26px;
-}
-
-.info-evento__badge-text {
-  font-size: 1.15rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-/* --- Responsive --- */
-@media (max-width: 700px) {
-  .info-evento {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .info-evento__col--right {
-    align-items: stretch;
-  }
-
-  .info-evento__badge {
-    justify-content: flex-start;
-  }
-}
-
+/* --- Botón de inscripción --- */
 .botones_info {
-  align-items: center;
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
 }
 
-.section__cta {
+.section__cta_inscripcion {
   display: inline-block;
-  margin-top: 16px;
-  padding: 16px 36px;             
+  padding: 16px 206px;
   border-radius: 999px;
-  background-color: #040369;         
+  background-color: #040369;
   color: #ffffff;
   text-decoration: none;
   font-weight: 800;
-  font-size: 1.05rem;              
+  font-size: 1.05rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   border: 1px solid rgba(0, 136, 255, 0.4);
   cursor: pointer;
-  
 
-  filter: drop-shadow(0 0 10px rgba(4, 3, 105, 0.6)) 
+  filter: drop-shadow(0 0 10px rgba(4, 3, 105, 0.6))
           drop-shadow(0 0 20px rgba(0, 136, 255, 0.3));
-          
-  transition: 
+
+  transition:
     background-color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
     color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
     filter 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
     transform 0.25s ease;
 }
 
-
-.section__cta:hover,
-.section__cta:focus-visible {
+.section__cta_inscripcion:hover,
+.section__cta_inscripcion:focus-visible {
   opacity: 1;
   transform: translateY(-2px) scale(1.02);
-        
-  color: white;                 
+  color: white;
   border-color: transparent;
-  
-  /* Intensificación del halo de luz neón */
-  filter: drop-shadow(0 0 14px rgba(247, 248, 249, 0.2)) 
+
+  filter: drop-shadow(0 0 14px rgba(247, 248, 249, 0.2))
           drop-shadow(0 0 32px rgba(239, 241, 241, 0.2));
+}
+
+.section__cta_inscripcion:disabled {
+  background-color: #122238 !important;
+  color: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(0, 136, 255, 0.25);
+  filter: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .info-evento {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 24px;
+  }
+
+  .info-evento__col--precio,
+  .info-evento__col--ubicacion {
+    justify-content: flex-start;
+  }
 }

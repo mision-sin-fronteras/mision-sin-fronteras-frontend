@@ -1,5 +1,4 @@
 <div class="ubicacion">
-  <p class="ubicacion__address">{{ address() }}</p>
 
   <div class="ubicacion__map">
     <iframe
@@ -15,12 +14,5 @@
     ></iframe>
   </div>
 
-  <a
-    class="section__cta"
-    [href]="directionsUrl()"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Cómo llegar
-  </a>
+  <p class="ubicacion__address">{{ address() }}</p>
 </div>

@@ -1,10 +1,11 @@
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { UbicacionComponent } from '../ubicacion/ubicacion.component'; // ajustá la ruta real
 
 @Component({
   selector: 'app-info-evento',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, UbicacionComponent],
   templateUrl: './info-evento.component.html',
   styleUrl: './info-evento.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

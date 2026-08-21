@@ -1,5 +1,5 @@
 <section id="Inscripciones" class="info-evento">
-  <div class="info-evento__col">
+  <div class="info-evento__col info-evento__col--fecha">
     <div class="info-evento__item">
       <span class="info-evento__icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -23,11 +23,11 @@
     </div>
 
     <p class="info-evento__desc">
-      Te esperamos de 9:00hs a 22:00hs para compartir un día completo juntos. 
-      <br>
       Actividad destinada a jóvenes de 17 a 25 años.
     </p>
+  </div>
 
+  <div class="info-evento__col info-evento__col--precio">
     <div class="info-evento__price">
       <p>
         {{ precioTexto() }}
@@ -36,22 +36,13 @@
     </div>
   </div>
 
-  <div class="info-evento__col info-evento__col--right">
-    <div class="info-evento__badge">
-      <span class="info-evento__badge-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-          <circle cx="12" cy="10" r="3"></circle>
-        </svg>
-      </span>
-      <span class="info-evento__badge-text">
-        {{ direccionLinea1() }}<br />
-        {{ direccionLinea2() }}
-      </span>
-    </div>
+  <div class="info-evento__col info-evento__col--ubicacion">
+    <app-ubicacion
+      [address]="direccionLinea1() + ', ' + direccionLinea2()"
+    ></app-ubicacion>
   </div>
 
   <div class="botones_info">
-    <a class="section__cta" routerLink="/inscripcion">Quiero inscribirme</a>
+    <a class="section__cta_inscripcion" routerLink="/inscripcion">Quiero inscribirme</a>
   </div>
 </section>
