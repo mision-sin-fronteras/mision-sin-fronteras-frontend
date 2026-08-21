@@ -1,0 +1,86 @@
+.section--predicadores {
+  background: url('/fondo_rompe_2026.png') center/cover no-repeat;
+  padding: 80px 24px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.orador-wrapper {
+  max-width: 950px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.orador__composition {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  width: 100%;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  /* mix-blend-mode: screen;  <-- eliminar esta línea */
+}
+
+.orador__bio-container {
+  max-width: 800px;
+  text-align: center;
+  padding: 0 16px;
+}
+
+.orador__bio {
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Estado inicial: todo oculto hasta que .in-view aparezca */
+.layer--bg,
+.layer--person,
+.layer--title,
+.orador__bio-container {
+  opacity: 0;
+}
+
+/* Las animaciones solo corren cuando la sección entró en viewport */
+.in-view .layer--bg {
+  animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.in-view .layer--person {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.in-view .layer--title {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+.in-view .orador__bio-container {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+  .section--predicadores { padding: 48px 16px; }
+  .orador__bio { font-size: 1rem; }
+}

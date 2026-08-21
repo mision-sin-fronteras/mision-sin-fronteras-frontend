@@ -5,6 +5,7 @@ import { filter } from 'rxjs/operators';
 import { NavbarComponent } from './pages/nav-bar/nav-bar.component.component';
 import { FooterComponent } from './pages/footer/footer.component';
 import { ToastComponent } from './pages/toast/toast.component';
+import { SocialBubblesComponent } from './pages/social-bubbles/social-bubbles.component';
 
 @Component({
   selector: 'app-root',
@@ -14,7 +15,8 @@ import { ToastComponent } from './pages/toast/toast.component';
     RouterOutlet,
     NavbarComponent,
     FooterComponent,
-    ToastComponent
+    ToastComponent,
+    SocialBubblesComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'

@@ -20,19 +20,17 @@ export class HighlightComponent implements OnInit, OnDestroy {
   // Entradas configurables
   readonly videoSrc = input<string>('/videos/highlight-background.mp4');
   readonly posterSrc = input<string>('/images/highlight-poster.jpg');
-  readonly titleBefore = input<string>('Una experiencia que te va a ayudar a');
+  readonly titleBefore = input<string>('R.O.M.P.E. ES UNA EXPERIENCIA PARA:');
   readonly scriptImgSrc = input<string>('/images/crecer-y-multiplicar.png');
-  readonly scriptImgAlt = input<string>('crecer y multiplicar');
+  readonly scriptImgAlt = input<string>(' y Mostrar el Poder del Evangelio.');
   readonly description = input<string>(
-    'Tres días para descubrir y potenciar nuestro llamado como hijos de Dios.'
+    'Un día para encontrarnos, ser desafiados y salir listos para mostrar a Jesús.'
   );
 
   // Lista de palabras a escribir/borrar dinámicamente
   readonly words = input<string[]>([
-    'tu ministerio',
-    'tu llamado',
-    'tu vida',
-    'tu propósito'
+    'Romper Obstáculos',
+    'Mostrar el Poder del Evangelio.'
   ]);
 
   // Signals para el manejo reactivo del efecto

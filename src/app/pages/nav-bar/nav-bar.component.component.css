@@ -10,33 +10,35 @@
   display: contents;
 }
 
+/* NAVBAR PRINCIPAL (Limpio y centrado verticalmente) */
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 1100;
-  background-color: var(--nav-bg) !important;
-  backdrop-filter: blur(12px);
+  background-color: transparent !important; 
   color: #fff;
   transition: all 0.3s ease;
   display: flex;
-  align-items: center;
+  align-items: center; /* Centrado vertical perfecto */
   justify-content: space-between;
   gap: 16px;
-  padding: 8px 32px;
-  height: 64px;
-  border-bottom: 1px solid rgba(0, 136, 255, 0.2);
+  padding: 16px 32px;
+  height: auto;
+  border-bottom: none;
 }
 
 .navbar--scrolled {
-  background-color: var(--nav-bg-scrolled) !important;
-  border-bottom: 1px solid rgba(0, 212, 255, 0.5);
-  box-shadow: 0 4px 20px rgba(0, 136, 255, 0.3);
+  background-color: transparent !important;
+  border-bottom: none;
+  box-shadow: none;
 }
 
+/* LOGO */
 .navbar__logo {
   display: inline-flex;
+  align-items: center;
   line-height: 0;
   transition: transform 0.3s ease;
 }
@@ -56,15 +58,23 @@
   filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.9));
 }
 
-/* --- LINKS DESKTOP --- */
+/* CONTENEDOR DE LINKS DESKTOP (Efecto Píldora centrado) */
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: 16px;
-  flex: 1;
-  justify-content: flex-end;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto; /* Centra la píldora al medio de la pantalla */
+  
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px !important;
+  padding: 4px 12px;
 }
 
+/* BOTONES DE NAVEGACIÓN DESKTOP */
 .navbar__link {
   position: relative;
   color: rgba(255, 255, 255, 0.85) !important;
@@ -73,34 +83,26 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 8px 18px;
+  border-radius: 50px !important; /* Totalmente redondeado */
   transition: all 0.3s ease;
 }
 
+/* Quita líneas azules sobrantes */
 .navbar__link::after {
-  content: '';
-  position: absolute;
-  bottom: 2px;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: var(--primary-blue-glow);
-  box-shadow: 0 0 8px var(--primary-blue-glow);
-  transition: width 0.3s ease, left 0.3s ease;
+  display: none;
 }
 
-.navbar__link:hover {
-  color: var(--primary-blue-glow) !important;
-  text-shadow: 0 0 8px rgba(0, 212, 255, 0.8);
-  background: rgba(0, 136, 255, 0.1);
+/* HOVER / FOCUS REDONDEADO */
+.navbar__link:hover,
+.navbar__link:focus,
+.navbar__link:focus-visible {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  outline: none;
 }
 
-.navbar__link:hover::after {
-  width: 80%;
-  left: 10%;
-}
-
+/* BOTÓN DE MENÚ MOBILE */
 .navbar__menu-btn {
   display: none;
   color: #fff !important;
@@ -112,7 +114,7 @@
   transform: scale(1.1);
 }
 
-/* --- ESTILO DE LA FOTO PARA EL MENÚ MOBILE (DRAWER NEÓN) --- */
+/* VISTA MOBILE (Corregido) */
 @media (max-width: 900px) {
   .navbar__menu-btn {
     display: inline-flex;
@@ -122,28 +124,27 @@
     position: fixed;
     top: 76px;
     left: 16px;
+    margin: 0; /* Desactiva el centrado de desktop */
     width: min(280px, 80vw);
     bottom: auto;
     z-index: 1050;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    gap: 12px;
-    background-color: rgba(3, 7, 18, 0.95) !important;
+    gap: 10px;
+    
+    background-color: rgba(15, 20, 35, 0.9) !important;
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    padding: 24px 20px;
-    border-radius: 16px;
-    border: 1.5px solid #00d4ff;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 212, 255, 0.3);
+    padding: 20px 16px;
+    border-radius: 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    
     transform: translateX(-120%);
     opacity: 0;
     pointer-events: none;
     transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
-
-    /* Borde neón brillante como en la foto */
-    border: 1.5px solid var(--primary-blue-glow);
-    box-shadow: 0 0 20px rgba(0, 212, 255, 0.35), inset 0 0 15px rgba(0, 136, 255, 0.15);
   }
 
   .navbar__links--open {
@@ -154,27 +155,18 @@
 
   .navbar__link {
     justify-content: flex-start;
-    padding: 12px 8px !important;
-    font-size: 1rem;
-    font-weight: 700;
+    padding: 12px 16px !important;
+    font-size: 0.95rem;
+    font-weight: 600;
     color: #ffffff !important;
-    border-bottom: 1.5px solid rgba(0, 212, 255, 0.4);
-    border-radius: 0 !important;
-    transition: all 0.25s ease;
-  }
-
-  .navbar__link::after {
-    display: none;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
   }
 
   .navbar__link:hover,
   .navbar__link:active {
-    color: var(--primary-blue-glow) !important;
-    text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
-    background: transparent;
-    padding-left: 14px !important;
-    border-bottom-color: var(--primary-blue-glow);
-    box-shadow: 0 2px 8px -2px rgba(0, 212, 255, 0.6);
+    background: rgba(255, 255, 255, 0.2) !important;
+    padding-left: 18px !important;
   }
 
   .navbar__overlay {

@@ -25,6 +25,7 @@
 }
 
 .highlight__overlay {
+  background-color: #00007b !important;
   position: absolute;
   inset: 0;
   z-index: 1;
