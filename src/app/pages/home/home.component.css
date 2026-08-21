@@ -81,7 +81,7 @@
 }
 /* Seccion principal con el fondo "Rompe" */
 .section--predicadores {
-  background: url('/fondonaranjarompe2.jpeg') center/cover no-repeat;
+  background: url('/cielo_techo.jpeg') center/cover no-repeat;
   padding: 80px 24px;
   width: 100%;
   display: flex;

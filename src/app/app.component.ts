@@ -23,7 +23,6 @@ import { SocialBubblesComponent } from './pages/social-bubbles/social-bubbles.co
 })
 export class AppComponent {
   mostrarLayoutGeneral = true;
-
   constructor(private router: Router) {
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)

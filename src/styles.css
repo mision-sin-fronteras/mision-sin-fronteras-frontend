@@ -13,3 +13,7 @@ html {
   background-color: #000000;
   color: white;
 }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}

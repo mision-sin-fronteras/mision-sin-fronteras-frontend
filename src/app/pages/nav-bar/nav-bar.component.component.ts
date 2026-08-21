@@ -22,7 +22,7 @@ interface NavLink {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarComponent {
-  readonly logoSrc = '/logo_jovenes.png';
+
 
   readonly navLinks: NavLink[] = [
     { label: 'Inicio', href: '#inicio' },

@@ -11,7 +11,7 @@ import { CountdownComponent } from '../countdown/countdown.component';
 })
 export class HeroComponent {
   // Fondo difuminado del Hero (ya la tenés en /public)
-  readonly backgroundImageSrc = input<string>('/fondonaranjarompe2.png');
+  readonly backgroundImageSrc = input<string>('/cielo_techo.png');
 
   // El wordmark ("ROMPE 2026") es una imagen armada en diseño, no texto.
   readonly wordmarkSrc = input<string>('/rompe_2026.png');
