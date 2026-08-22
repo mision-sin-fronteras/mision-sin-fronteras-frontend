@@ -23,24 +23,28 @@ export class UsuarioAdminService {
       .set('page', page.toString())
       .set('size', size.toString());
 
-    if (filtro.nombreCompleto) {
-      params = params.set('nombreCompleto', filtro.nombreCompleto);
-    }
-    if (filtro.dni) {
-      params = params.set('dni', filtro.dni.toString());
-    }
-    if (filtro.localidad) {
-      params = params.set('localidad', filtro.localidad);
-    }
-    if (filtro.estado) {
-      params = params.set('estado', filtro.estado);
-    }
-    if (sort) {
-      params = params.set('sort', sort);
-    }
+    if (filtro.nombreCompleto) params = params.set('nombreCompleto', filtro.nombreCompleto);
+    if (filtro.dni) params = params.set('dni', filtro.dni.toString());
+    if (filtro.localidad) params = params.set('localidad', filtro.localidad);
+    if (filtro.estado) params = params.set('estado', filtro.estado);
+    if (sort) params = params.set('sort', sort);
 
     return this.http.get<PageResponse<UsuarioDTO>>(this.baseUrl, {
       params,
+      withCredentials: true
+    });
+  }
+
+  acreditar(transaccionUuid: string): Observable<void> {
+    return this.http.patch<void>(
+      `${this.baseUrl}/${transaccionUuid}/pago`,
+      {},
+      { withCredentials: true }
+    );
+  }
+
+  eliminar(id: number): Observable<UsuarioDTO> {
+    return this.http.delete<UsuarioDTO>(`${this.baseUrl}/${id}`, {
       withCredentials: true
     });
   }

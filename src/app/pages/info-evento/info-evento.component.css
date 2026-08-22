@@ -1,33 +1,63 @@
 .info-evento {
-  --azul: #00007c;
-  --crema: #f5efdc;
-  --card-height: 280px;   /* subí un poco la altura para que entre el texto */
-  padding: 80px;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  position: relative;
+  width: 100%;
+  padding: 60px 20px;
+  background: #0d0d0d url('/inscripcion/fondo%20negro.png') no-repeat center center / cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  overflow-x: hidden; /* evita scroll lateral por las flechas que sobresalen */
+}
+
+.info-evento__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 40px;
   width: 100%;
-  max-width: 1300px;
-  color: #fff;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-.info-evento__col {
+@media (min-width: 768px) {
+  .info-evento__container {
+    flex-direction: row;
+    align-items: flex-start; /* antes: center */
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+/* Columna Izquierda */
+.info-evento__col-left {
   display: flex;
   flex-direction: column;
-  gap: 16px;   /* 👈 antes 24px, mucho gap sumaba altura */
+  align-items: flex-start;
+  gap: 28px;
+  width: 100%;
+  max-width: 480px;
 }
 
-.info-evento__col--precio,
-.info-evento__col--ubicacion {
-  justify-content: flex-start;
+.info-evento__cartel-img {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  display: block;
 }
 
-/* --- Filas fecha / horario --- */
+.info-evento__detalles {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 4px;
+}
+
 .info-evento__item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 .info-evento__icon {
@@ -35,126 +65,177 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;      /* 👈 antes 44px */
-  height: 36px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background-color: var(--crema);
+  background-color: #ffffff;
+  color: #000000;
 }
 
 .info-evento__icon svg {
-  width: 18px;       /* 👈 antes 22px */
-  height: 18px;
+  width: 22px;
+  height: 22px;
+  stroke: #000000;
 }
 
 .info-evento__label {
-  font-size: 1.15rem;   /* 👈 antes 1.6rem, esto era lo que rompía la simetría */
+  font-size: 1.3rem;
   font-weight: 700;
+  color: #ffffff;
 }
 
-/* --- Descripción --- */
-.info-evento__desc {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.info-evento__col--fecha {
-  background-color: rgb(23, 23, 23);
-  border-radius: 24px;
-  padding: 24px 28px;
-  /* max-height: var(--card-height);  ← sacar */
-}
-
-/* --- Box de precio --- */
-/* como está ahora */
-.info-evento__price {
-  background-color: var(--azul);
-  border-radius: 24px;
-  padding: 24px 28px;
-  display: flex;
-  align-items: center; /* centra el texto verticalmente en el alto que le toque */
-}
-
-.info-evento__price p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.info-evento__price strong {
-  display: block;
-  margin-top: 4px;
-}
-
-/* --- Botón de inscripción --- */
-.botones_info {
-  grid-column: 1 / -1;
+/* Columna Derecha (Papel) */
+.info-evento__col-right {
+  width: 100%;
+  max-width: 640px;
   display: flex;
   justify-content: center;
-  margin-top: 8px;
 }
 
-.section__cta_inscripcion {
+.info-evento__papel-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 1; /* ajustá al ratio real de tu papel.png */
+  container-type: inline-size;
+  container-name: papel;
+}
+
+.info-evento__papel-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Texto superpuesto, con más margen respecto a los bordes rotos del papel */
+.info-evento__papel-content {
+  position: absolute;
+  top: 14%;
+  left: 12%;
+  right: 15%;
+  bottom: 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4cqw; /* separación proporcional al ancho del papel */
+  color: #1a1a1a;
+  overflow: hidden; /* red de seguridad por si algún texto es muy largo */
+}
+
+.info-evento__papel-content p {
+  margin: 0;
+  /* cqw = % del ancho del contenedor (el papel). Escala solo, sin overflow */
+  font-size: clamp(0.6rem, 4.2cqw, 1rem);
+  line-height: 1.35;
+}
+
+.info-evento__aclaracion {
+  font-style: italic;
+  font-size: clamp(0.5rem, 3.2cqw, 0.85rem);
+  color: #333333;
+}
+
+/* Flechitas decorativas sobre el papel */
+.info-evento__papel-arrow {
+  position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 64px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.info-evento__papel-arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.info-evento__papel-arrow--prev {
+  top: 3%;
+  left: 3%;
+  width: 7cqw;
+  height: 7cqw;
+  color: #1a1a1a;
+}
+
+.info-evento__papel-arrow--next {
+  top: 50%;
+  right: 0%; /* antes -18px: se salía del contenedor y rompía en mobile */
+  transform: translate(50%, -50%);
+  width: 9cqw;
+  height: 9cqw;
+  min-width: 30px;
+  min-height: 30px;
+  border-radius: 50%;
+  background-color: rgba(20, 20, 20, 0.75);
+}
+
+/* Botón Naranja */
+.info-evento__botones {
   width: 100%;
-  max-width: 420px;
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+
+.info-evento__btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 40px;
+  width: 100%;
+  max-width: 450px;
   box-sizing: border-box;
   border-radius: 999px;
-  background-color: #040369;
+  background-color: #e05300;
   color: #ffffff;
   text-decoration: none;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  border: 1px solid rgba(0, 136, 255, 0.4);
+  border: none;
   cursor: pointer;
-
-  filter: drop-shadow(0 0 10px rgba(4, 3, 105, 0.6))
-          drop-shadow(0 0 20px rgba(0, 136, 255, 0.3));
-
-  transition:
-    background-color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
-    color 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
-    filter 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
-    transform 0.25s ease;
+  box-shadow: 0 0 20px rgba(224, 83, 0, 0.6);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.section__cta_inscripcion:hover,
-.section__cta_inscripcion:focus-visible {
-  opacity: 1;
-  transform: translateY(-2px) scale(1.02);
-  color: white;
-  border-color: transparent;
-
-  filter: drop-shadow(0 0 14px rgba(247, 248, 249, 0.2))
-          drop-shadow(0 0 32px rgba(239, 241, 241, 0.2));
+.info-evento__btn-cta:hover {
+  background-color: #ff5e00;
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 0 28px rgba(255, 94, 0, 0.8);
 }
 
-.section__cta_inscripcion:disabled {
-  background-color: #122238 !important;
-  color: rgba(255, 255, 255, 0.45) !important;
-  border: 1px solid rgba(0, 136, 255, 0.25);
-  filter: none;
-  cursor: not-allowed;
-  transform: none;
-}
-
-/* --- Responsive --- */
-@media (max-width: 900px) {
+/* Responsive Móvil */
+@media (max-width: 767px) {
   .info-evento {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding: 48px 24px;
+    padding: 40px 16px;
   }
 
-  .section__cta_inscripcion {
-    padding: 14px 32px;
+  .info-evento__col-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .info-evento__col-left .info-evento__detalles {
+    align-items: flex-start;
+    padding-left: 0;
+  }
+
+  .info-evento__cartel-img {
+    max-width: 320px; /* 600px en celular es demasiado, se desborda del viewport */
+  }
+
+  .info-evento__col-right {
+    max-width: 100%; /* que ocupe todo el ancho disponible de pantalla */
     width: 100%;
+  }
+
+  .info-evento__btn-cta {
     max-width: 100%;
   }
+}
+
+.info-evento__papel-img--hidden {
+  display: none;
 }

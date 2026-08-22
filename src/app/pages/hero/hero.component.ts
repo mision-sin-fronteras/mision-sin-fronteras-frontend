@@ -12,7 +12,7 @@ import { CountdownComponent } from '../countdown/countdown.component';
 export class HeroComponent {
   readonly backgroundImageSrc = input<string>('/cielo_techo2.png');
 
-  readonly logoSrc = input<string>('/logo.vcp.png');
+  readonly logoSrc = input<string>('/logojovenesblanco.png');
   readonly logoAlt = input<string>('Logo Iglesia');
 
   readonly wordmarkSrc = input<string>('/rompe_2026.png');

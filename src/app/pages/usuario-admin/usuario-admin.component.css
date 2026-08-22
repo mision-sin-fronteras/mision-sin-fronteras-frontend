@@ -208,3 +208,25 @@
   opacity: 0.4;
   cursor: not-allowed;
 }
+.acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-acreditar {
+  background: rgba(0, 200, 120, 0.15);
+  border: 1px solid rgba(0, 200, 120, 0.5);
+  color: #4ade80;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-borrar {
+  background: rgba(255, 60, 60, 0.15);
+  border: 1px solid rgba(255, 60, 60, 0.5);
+  color: #f87171;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
