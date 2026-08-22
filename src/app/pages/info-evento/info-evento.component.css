@@ -24,7 +24,7 @@
 @media (min-width: 768px) {
   .info-evento__container {
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start; /* antes: center */
     justify-content: space-between;
     gap: 24px;
   }
@@ -41,8 +41,7 @@
 }
 
 .info-evento__cartel-img {
-  /* Cartel más grande, ocupa todo lo que la columna le permite */
-  width: 220%;
+  width: 100%;
   max-width: 460px;
   height: auto;
   display: block;
@@ -96,8 +95,7 @@
 .info-evento__papel-wrapper {
   position: relative;
   width: 100%;
-  /* Container query: el texto adentro escala según el ancho REAL del papel,
-     no según el viewport. Así nunca se desborda, sea celular o desktop. */
+  aspect-ratio: 2 / 1; /* ajustá al ratio real de tu papel.png */
   container-type: inline-size;
   container-name: papel;
 }
@@ -236,4 +234,8 @@
   .info-evento__btn-cta {
     max-width: 100%;
   }
+}
+
+.info-evento__papel-img--hidden {
+  display: none;
 }

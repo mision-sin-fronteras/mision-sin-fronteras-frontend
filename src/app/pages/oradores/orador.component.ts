@@ -10,7 +10,7 @@ export class OradorComponent {
   nombre = input.required<string>();
   apellido = input.required<string>();
   bio = input.required<string>();
-  fondoImg = input('/oradores/fondodegradeazulynegro.png');
+  fondoImg = input('/oradores/fondo-azul.png');
   personaImg = input.required<string>();
   nombreImg = input.required<string>();
 

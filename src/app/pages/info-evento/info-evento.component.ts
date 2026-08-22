@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InfoEventoComponent {
+  readonly papelImgFailed = signal(false);
   readonly fecha = input('Sábado 24 de octubre');
   readonly horario = input('9:00hs a 22:00hs');
 
@@ -20,4 +21,8 @@ export class InfoEventoComponent {
   readonly preventa2Precio = input('Última etapa de inscripción: $60.000');
 
   readonly aclaracionTexto = input('*Tu inscripción incluye materiales para toda la jornada, almuerzo, merienda y cena.');
+
+  onPapelImgError(): void {
+    this.papelImgFailed.set(true);
+  }
 }

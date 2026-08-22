@@ -35,19 +35,18 @@
     <!-- Columna Derecha: Papel con precios y detalles -->
     <div class="info-evento__col-right">
       <div class="info-evento__papel-wrapper">
-        <img src="/inscripcion/papel.png" alt="Información de precios" class="info-evento__papel-img" />
+       <img
+          src="/inscripcion/papel.png"
+          alt="Información de precios"
+          class="info-evento__papel-img"
+          [class.info-evento__papel-img--hidden]="papelImgFailed()"
+          (error)="onPapelImgError()"
+        />
 
         <!-- Flecha "atrás" (decorativa, arriba a la izquierda del papel) -->
         <span class="info-evento__papel-arrow info-evento__papel-arrow--prev">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-        </span>
-
-        <!-- Flecha "siguiente" (círculo, sobresale del borde derecho) -->
-        <span class="info-evento__papel-arrow info-evento__papel-arrow--next">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </span>
 

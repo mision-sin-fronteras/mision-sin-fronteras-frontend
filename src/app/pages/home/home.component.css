@@ -17,6 +17,7 @@
 
 .section--ubicacion {
   padding: 0; 
+  align-items: center
 }
 
 .section__title-img {
