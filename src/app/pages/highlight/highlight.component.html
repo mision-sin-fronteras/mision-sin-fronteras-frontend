@@ -13,23 +13,13 @@
   <div class="highlight__content">
     <h2 class="highlight__title">
       <span class="highlight__line">{{ titleBefore() }}</span>
-
-      <!-- Imagen en script / manuscrita -->
-      <span class="highlight__script-wrap" *ngIf="!scriptImgFailed()">
-        <img 
-          [src]="scriptImgSrc()" 
-          [alt]="scriptImgAlt()" 
-          class="highlight__script"
-          (error)="onScriptImgError()" 
-        />
-      </span>
-
-      <!-- Texto con animación Typewriter y cursor estilo Neón -->
-      <span class="highlight__line">
-        <span class="typewriter-text">{{ displayedText() }}</span>
-        <span class="typewriter-cursor">|</span>
-      </span>
     </h2>
+
+    <h3>
+      <span class="highlight__line">
+        <span class="typewriter-text">Romper Obstáculos y Mostrar el Poder del Evangelio.</span>
+      </span>
+    </h3>
 
     <p class="highlight__description">
       {{ description() }}

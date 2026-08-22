@@ -103,7 +103,7 @@
 
 @media (max-width: 480px) {
   .hero__logo {
-    top: 8%;
+    top: 16%;
     width: 72px;
     height: 72px;
   }

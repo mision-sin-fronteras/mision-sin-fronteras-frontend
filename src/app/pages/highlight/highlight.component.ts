@@ -16,7 +16,7 @@ import { CommonModule } from '@angular/common';
   styleUrl: './highlight.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HighlightComponent implements OnInit, OnDestroy {
+export class HighlightComponent {
   // Entradas configurables
   readonly videoSrc = input<string>('/videos/highlight-background.mp4');
   readonly posterSrc = input<string>('/images/highlight-poster.jpg');
@@ -45,41 +45,11 @@ export class HighlightComponent implements OnInit, OnDestroy {
   private readonly deletingSpeed = 45;
   private readonly pauseTime = 1800;
 
-  ngOnInit(): void {
-    this.typeEffect();
-  }
 
   ngOnDestroy(): void {
     if (this.timer) {
       clearTimeout(this.timer);
     }
-  }
-
-  private typeEffect(): void {
-    const list = this.words();
-    if (!list || list.length === 0) return;
-
-    const currentFullWord = list[this.currentWordIndex];
-    const currentText = this.displayedText();
-
-    if (this.isDeleting) {
-      this.displayedText.set(currentFullWord.substring(0, currentText.length - 1));
-    } else {
-      this.displayedText.set(currentFullWord.substring(0, currentText.length + 1));
-    }
-
-    let nextSpeed = this.isDeleting ? this.deletingSpeed : this.typingSpeed;
-
-    if (!this.isDeleting && this.displayedText() === currentFullWord) {
-      nextSpeed = this.pauseTime;
-      this.isDeleting = true;
-    } else if (this.isDeleting && this.displayedText() === '') {
-      this.isDeleting = false;
-      this.currentWordIndex = (this.currentWordIndex + 1) % list.length;
-      nextSpeed = 350;
-    }
-
-    this.timer = setTimeout(() => this.typeEffect(), nextSpeed);
   }
 
   onScriptImgError(): void {

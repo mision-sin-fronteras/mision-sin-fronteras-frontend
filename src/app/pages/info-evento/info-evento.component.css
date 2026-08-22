@@ -10,6 +10,21 @@
   overflow-x: hidden; /* evita scroll lateral por las flechas que sobresalen */
 }
 
+/* Título: cartel "Inscripciones" */
+.info-evento__titulo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.info-evento__titulo-img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  display: block;
+}
+
 .info-evento__container {
   display: flex;
   flex-direction: column;
@@ -17,16 +32,63 @@
   justify-content: center;
   gap: 40px;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1500px;
   margin: 0 auto;
 }
 
 @media (min-width: 768px) {
   .info-evento__container {
     flex-direction: row;
-    align-items: flex-start; /* antes: center */
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 24px;
+    gap: 40px;
+  }
+
+  /* Título mucho más grande y centrado, como headline */
+  .info-evento__titulo-img {
+    max-width: 340px;
+  }
+
+  .info-evento__titulo {
+    margin-bottom: 60px;
+  }
+
+  /* Columna de fecha/hora: ancho fijo para que no se aplaste
+     (antes competía por espacio con el papel y el texto se
+     partía palabra por palabra) */
+  .info-evento__col-left {
+    flex: 0 0 380px;
+    max-width: 380px;
+  }
+
+  .info-evento__detalles {
+    width: 100%;
+  }
+
+  .info-evento__item {
+    width: 100%;
+  }
+
+  .info-evento__label {
+    white-space: nowrap;
+    font-size: 1.5rem;
+  }
+
+  .info-evento__icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .info-evento__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* El papel puede achicarse/crecer libremente en el espacio restante */
+  .info-evento__papel-img {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-top: -20px;
   }
 }
 
@@ -40,18 +102,11 @@
   max-width: 480px;
 }
 
-.info-evento__cartel-img {
-  width: 100%;
-  max-width: 460px;
-  height: auto;
-  display: block;
-}
-
 .info-evento__detalles {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding-left: 4px;
+  padding-left: 50px;
 }
 
 .info-evento__item {
@@ -98,13 +153,6 @@
   aspect-ratio: 2 / 1; /* ajustá al ratio real de tu papel.png */
   container-type: inline-size;
   container-name: papel;
-}
-
-.info-evento__papel-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
 }
 
 /* Texto superpuesto, con más margen respecto a los bordes rotos del papel */
@@ -206,10 +254,22 @@
   box-shadow: 0 0 28px rgba(255, 94, 0, 0.8);
 }
 
+.info-evento__papel-img {
+  width: 100%;
+}
+
 /* Responsive Móvil */
 @media (max-width: 767px) {
   .info-evento {
     padding: 40px 16px;
+  }
+
+  .info-evento__titulo-img {
+    max-width: 250px;
+  }
+
+  .info-evento__titulo {
+    margin-bottom: 30px;
   }
 
   .info-evento__col-left {
@@ -222,10 +282,6 @@
     padding-left: 0;
   }
 
-  .info-evento__cartel-img {
-    max-width: 320px; /* 600px en celular es demasiado, se desborda del viewport */
-  }
-
   .info-evento__col-right {
     max-width: 100%; /* que ocupe todo el ancho disponible de pantalla */
     width: 100%;
@@ -234,8 +290,8 @@
   .info-evento__btn-cta {
     max-width: 100%;
   }
-}
 
-.info-evento__papel-img--hidden {
-  display: none;
+  .info-evento__papel-img {
+    width: 150%;
+  }
 }
