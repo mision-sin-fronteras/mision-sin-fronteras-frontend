@@ -55,7 +55,7 @@
 }
 
 .social-bubble--logo {
-  background-color: #ffffff; /* ajustar según el color de fondo del logo */
+  background-color: transparent; /* ajustar según el color de fondo del logo */
   padding: 8px;
   box-sizing: border-box;
 }

@@ -9,6 +9,8 @@ export interface UsuarioDTO {
   localidad: string;
   condicionAlimenticia: boolean;
   observaciones: string;
+  transaccionUuid: string;
+   estado: EstadoTransaccion;
 }
 
 export enum EstadoTransaccion {

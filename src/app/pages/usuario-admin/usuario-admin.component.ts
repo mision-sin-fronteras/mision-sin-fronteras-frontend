@@ -28,6 +28,7 @@ export class UsuariosAdminComponent implements OnInit {
   readonly tamanoPagina = signal(10);
 
   readonly estados = Object.values(EstadoTransaccion);
+  readonly EstadoTransaccion = EstadoTransaccion; // expone el enum al template
 
   constructor(
     private fb: FormBuilder,
@@ -102,5 +103,30 @@ export class UsuariosAdminComponent implements OnInit {
 
   paginaAnterior(): void {
     this.irAPagina(this.paginaActual() - 1);
+  }
+
+  acreditarUsuario(usuario: UsuarioDTO): void {
+    if (!usuario.transaccionUuid) return;
+    if (!confirm(`¿Confirmás acreditar a ${usuario.nombreCompleto}?`)) return;
+
+    this.usuarioAdminService.acreditar(usuario.transaccionUuid).subscribe({
+      next: () => this.buscar(this.paginaActual()),
+      error: () => this.errorMessage.set('No se pudo acreditar al usuario. Probá de nuevo.')
+    });
+  }
+
+  eliminarUsuario(usuario: UsuarioDTO): void {
+    if (!confirm(`¿Confirmás eliminar a ${usuario.nombreCompleto}? Esta acción no se puede deshacer.`)) return;
+
+    this.usuarioAdminService.eliminar(usuario.id).subscribe({
+      next: () => this.buscar(this.paginaActual()),
+      error: (err) => {
+        this.errorMessage.set(
+          err.status === 409
+            ? 'Solo se pueden eliminar usuarios en estado No Acreditado.'
+            : 'No se pudo eliminar al usuario. Probá de nuevo.'
+        );
+      }
+    });
   }
 }

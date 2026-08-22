@@ -12,6 +12,10 @@
   align-items: center;
   overflow: hidden;
   background-color: var(--bg-dark);
+  background-image: url('/oradores/fondodegradeazulynegro.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .highlight__video {
