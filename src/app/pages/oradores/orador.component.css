@@ -81,6 +81,25 @@
 }
 
 @media (max-width: 600px) {
-  .section--predicadores { padding: 48px 16px; }
-  .orador__bio { font-size: 1rem; }
+  .orador__eyebrow {
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+  }
+}
+.orador__eyebrow {
+  display: inline-block;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7), 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.orador__eyebrow {
+  opacity: 0;
+}
+
+.in-view .orador__eyebrow {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

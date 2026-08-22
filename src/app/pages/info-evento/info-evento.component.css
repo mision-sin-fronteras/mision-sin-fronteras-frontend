@@ -61,17 +61,19 @@
 
 .info-evento__col--fecha {
   background-color: rgb(23, 23, 23);
-  max-height: var(--card-height);
   border-radius: 24px;
   padding: 24px 28px;
+  /* max-height: var(--card-height);  ← sacar */
 }
 
 /* --- Box de precio --- */
+/* como está ahora */
 .info-evento__price {
   background-color: var(--azul);
-  min-height: var(--card-height);
   border-radius: 24px;
   padding: 24px 28px;
+  display: flex;
+  align-items: center; /* centra el texto verticalmente en el alto que le toque */
 }
 
 .info-evento__price p {
@@ -94,8 +96,13 @@
 }
 
 .section__cta_inscripcion {
-  display: inline-block;
-  padding: 16px 206px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 64px;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
   border-radius: 999px;
   background-color: #040369;
   color: #ffffff;
@@ -145,8 +152,9 @@
     padding: 48px 24px;
   }
 
-  .info-evento__col--precio,
-  .info-evento__col--ubicacion {
-    justify-content: flex-start;
+  .section__cta_inscripcion {
+    padding: 14px 32px;
+    width: 100%;
+    max-width: 100%;
   }
 }

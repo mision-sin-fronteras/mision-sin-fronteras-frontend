@@ -1,25 +1,14 @@
-
 <section class="hero">
-  <img
-    class="hero__bg"
-    [src]="backgroundImageSrc()"
-    alt=""
-    aria-hidden="true"
-  />
-
+  <img class="hero__bg" [src]="backgroundImageSrc()" alt="" aria-hidden="true" />
   <div class="hero__vignette"></div>
   <div class="hero__overlay"></div>
 
+  <img class="hero__logo" [src]="logoSrc()" [alt]="logoAlt()" />
+
   <div class="hero__content">
     <img class="hero__wordmark" [src]="wordmarkSrc()" [alt]="wordmarkAlt()" />
-
     <div class="hero__footer">
-      <app-countdown
-        class="hero__countdown"
-        targetDate="2026-10-26T00:00:00"
-        [compact]="true"
-      />
-
+      <app-countdown class="hero__countdown" targetDate="2026-10-26T00:00:00" [compact]="true" />
       <div class="hero__meta">
         <span class="hero__dates">{{ eventDates() }}</span>
         <span class="hero__location">{{ eventLocation() }}</span>
