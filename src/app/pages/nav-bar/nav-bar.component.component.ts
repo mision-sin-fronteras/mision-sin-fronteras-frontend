@@ -26,7 +26,7 @@ export class NavbarComponent {
 
   readonly navLinks: NavLink[] = [
     { label: 'Inicio', href: '#inicio' },
-    { label: 'Predicadores', href: '#Predicadores' },
+    { label: 'Orador', href: '#Predicadores' },
     { label: 'Inscripciones', href: '#Inscripciones' },
     { label: 'Sobre Nosotros', href: '#sobre-nosotros' },
     { label: 'Ubicación', href: '#ubicacion' },

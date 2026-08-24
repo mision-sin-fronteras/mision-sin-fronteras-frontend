@@ -24,4 +24,7 @@ export interface UsuarioFiltro {
   dni?: number;
   localidad?: string;
   estado?: EstadoTransaccion;
+  sort?: string;
+  fechaDesde?: string;
+  fechaHasta?: string;
 }

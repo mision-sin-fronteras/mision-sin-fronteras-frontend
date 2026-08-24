@@ -24,6 +24,16 @@
       </select>
     </div>
 
+    <!-- FILTRO: Ordenar por -->
+    <div class="field">
+      <select formControlName="orden">
+        <option value="" disabled selected>Ordenar por</option>
+        @for (opcion of opcionesOrden; track opcion.value) {
+          <option [value]="opcion.value">{{ opcion.label }}</option>
+        }
+      </select>
+    </div>
+
     <div class="actions">
       <button type="button" class="btn-limpiar" (click)="limpiarFiltros()" [disabled]="isLoading()">Limpiar</button>
     </div>
@@ -52,7 +62,7 @@
               <th>DNI</th>
               <th>Provincia</th>
               <th>Estado</th>
-          
+              <th>Acción</th>
             </tr>
           </thead>
           <tbody>
@@ -62,7 +72,19 @@
                 <td>{{ usuario.dni }}</td>
                 <td>{{ usuario.provincia }}</td>
                 <td>{{ usuario.estado }}</td>
-               
+                <td class="acciones">
+                  @if (usuario.estado == EstadoTransaccion.NO_ACREDITADO) {
+                    <button
+                      type="button"
+                      class="btn-acreditar"
+                      (click)="acreditarUsuario(usuario)"
+                    >
+                      Acreditar
+                    </button>
+                  }
+                 
+                  
+                </td>
               </tr>
             }
           </tbody>

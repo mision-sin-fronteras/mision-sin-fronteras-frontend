@@ -7,15 +7,22 @@
   flex-direction: column;
   align-items: center;
   box-sizing: border-box;
-  overflow-x: hidden; /* evita scroll lateral por las flechas que sobresalen */
+  overflow-x: hidden;
+
+  /* Paleta exacta de la referencia — se reutiliza en toda la sección */
+  --color-blanco: #ffffff;
+  --color-naranja: #e05300;
+  --color-naranja-hover: #ff5e00;
+  --color-gris-secundario: #d9d9d9;
+  --color-tag-bg: rgba(255, 255, 255, 0.12);
 }
 
 /* Título: cartel "Inscripciones" */
 .info-evento__titulo {
   width: 100%;
   display: flex;
-  justify-content: center;
-  margin-bottom: 40px;
+  justify-content: left;
+  margin-bottom: 16px; /* vuelve a separar el cartel de la fecha/hora, para bajarla y alinearla con las preventas */
 }
 
 .info-evento__titulo-img {
@@ -44,18 +51,14 @@
     gap: 40px;
   }
 
-  /* Título mucho más grande y centrado, como headline */
   .info-evento__titulo-img {
     max-width: 340px;
   }
 
   .info-evento__titulo {
-    margin-bottom: 60px;
+    margin-bottom: 20px; /* separa el cartel de la fecha/hora para bajarla al nivel de las preventas */
   }
 
-  /* Columna de fecha/hora: ancho fijo para que no se aplaste
-     (antes competía por espacio con el papel y el texto se
-     partía palabra por palabra) */
   .info-evento__col-left {
     flex: 0 0 380px;
     max-width: 380px;
@@ -63,10 +66,12 @@
 
   .info-evento__detalles {
     width: 100%;
+    
   }
 
   .info-evento__item {
     width: 100%;
+    
   }
 
   .info-evento__label {
@@ -83,13 +88,6 @@
     width: 24px;
     height: 24px;
   }
-
-  /* El papel puede achicarse/crecer libremente en el espacio restante */
-  .info-evento__papel-img {
-    flex: 1 1 auto;
-    min-width: 0;
-    margin-top: -20px;
-  }
 }
 
 /* Columna Izquierda */
@@ -97,7 +95,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 28px;
+  gap: 2px;
   width: 100%;
   max-width: 480px;
 }
@@ -123,7 +121,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: var(--color-blanco);
   color: #000000;
 }
 
@@ -136,86 +134,100 @@
 .info-evento__label {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-blanco);
 }
 
-/* Columna Derecha (Papel) */
+/* Columna Derecha: las dos preventas, lado a lado */
 .info-evento__col-right {
   width: 100%;
-  max-width: 640px;
-  display: flex;
-  justify-content: center;
-}
-
-.info-evento__papel-wrapper {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 2 / 1; /* ajustá al ratio real de tu papel.png */
-  container-type: inline-size;
-  container-name: papel;
-}
-
-/* Texto superpuesto, con más margen respecto a los bordes rotos del papel */
-.info-evento__papel-content {
-  position: absolute;
-  top: 14%;
-  left: 12%;
-  right: 15%;
-  bottom: 12%;
+  max-width: 900px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 4cqw; /* separación proporcional al ancho del papel */
-  color: #1a1a1a;
-  overflow: hidden; /* red de seguridad por si algún texto es muy largo */
+  gap: 32px;
 }
 
-.info-evento__papel-content p {
+@media (min-width: 768px) {
+  .info-evento__col-right {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 60px;
+  }
+}
+
+/* Tarjeta de cada preventa (reemplaza al papelito) */
+.preventa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.preventa__badge {
+  display: inline-block;
+  padding: 8px 24px;
+  border: 2px solid var(--color-naranja);
+  border-radius: 999px;
+  color: var(--color-blanco);
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.preventa__precio {
+  margin: 6px 0 0;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: var(--color-blanco);
+  line-height: 1;
+}
+
+/* Esta clase se usa junto con "highlight-orange" en el HTML para pintar
+   la fecha principal de naranja, tal como en la referencia */
+.preventa__fecha-principal {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-blanco);
+  text-transform: uppercase;
+}
+
+.preventa__fecha-principal.highlight-orange {
+  color: var(--color-naranja);
+}
+
+.preventa__fecha-secundaria {
   margin: 0;
-  /* cqw = % del ancho del contenedor (el papel). Escala solo, sin overflow */
-  font-size: clamp(0.6rem, 4.2cqw, 1rem);
-  line-height: 1.35;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--color-gris-secundario);
+  text-transform: uppercase;
+}
+
+.preventa__tag {
+  margin-top: 6px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background-color: var(--color-tag-bg);
+  color: var(--color-gris-secundario);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
 }
 
 .info-evento__aclaracion {
-  font-style: italic;
-  font-size: clamp(0.5rem, 3.2cqw, 0.85rem);
-  color: #333333;
-}
-
-/* Flechitas decorativas sobre el papel */
-.info-evento__papel-arrow {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.info-evento__papel-arrow svg {
-  width: 16px;
-  height: 16px;
-}
-
-.info-evento__papel-arrow--prev {
-  top: 3%;
-  left: 3%;
-  width: 7cqw;
-  height: 7cqw;
-  color: #1a1a1a;
-}
-
-.info-evento__papel-arrow--next {
-  top: 50%;
-  right: 0%; /* antes -18px: se salía del contenedor y rompía en mobile */
-  transform: translate(50%, -50%);
-  width: 9cqw;
-  height: 9cqw;
-  min-width: 30px;
-  min-height: 30px;
-  border-radius: 50%;
-  background-color: rgba(20, 20, 20, 0.75);
+  width: 100%;
+  max-width: 900px;
+  margin: 40px auto 0;
+  text-align: center;
+  color: var(--color-gris-secundario);
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
 /* Botón Naranja */
@@ -223,7 +235,7 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  margin-top: 50px;
+  margin-top: 40px;
 }
 
 .info-evento__btn-cta {
@@ -236,7 +248,7 @@
   box-sizing: border-box;
   border-radius: 999px;
   background-color: #e05300;
-  color: #ffffff;
+  color: rgb(255, 255, 255);
   text-decoration: none;
   font-weight: 800;
   font-size: 1.15rem;
@@ -254,14 +266,13 @@
   box-shadow: 0 0 28px rgba(255, 94, 0, 0.8);
 }
 
-.info-evento__papel-img {
-  width: 100%;
-}
-
 /* Responsive Móvil */
 @media (max-width: 767px) {
   .info-evento {
     padding: 40px 16px;
+    .info-evento__titulo {
+       justify-content: center;
+    }
   }
 
   .info-evento__titulo-img {
@@ -269,7 +280,8 @@
   }
 
   .info-evento__titulo {
-    margin-bottom: 30px;
+    margin-top: 12px; /* antes: 20px */
+    margin-bottom: 20px; /* antes: 32px */
   }
 
   .info-evento__col-left {
@@ -283,15 +295,11 @@
   }
 
   .info-evento__col-right {
-    max-width: 100%; /* que ocupe todo el ancho disponible de pantalla */
+    max-width: 100%;
     width: 100%;
   }
 
   .info-evento__btn-cta {
     max-width: 100%;
-  }
-
-  .info-evento__papel-img {
-    width: 150%;
   }
 }

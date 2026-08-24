@@ -1,14 +1,12 @@
 <section id="Inscripciones" class="info-evento">
-
-  <!-- Título: cartel "Inscripciones" grande y centrado -->
-  <div class="info-evento__titulo">
-    <img src="/inscripcion/inscripciones.png" alt="Inscripciones" class="info-evento__titulo-img" />
-  </div>
-
   <div class="info-evento__container">
 
-    <!-- Columna Izquierda: fecha/hora -->
+    <!-- Columna Izquierda: título + fecha/hora -->
     <div class="info-evento__col-left">
+      <div class="info-evento__titulo">
+        <img src="/inscripcion/inscripciones.png" alt="Inscripciones" class="info-evento__titulo-img" />
+      </div>
+
       <div class="info-evento__detalles">
         <div class="info-evento__item">
           <span class="info-evento__icon">
@@ -34,13 +32,27 @@
       </div>
     </div>
 
-    <img
-        src="/inscripcion/preventa.png"
-        alt="Información de precios"
-        class="info-evento__papel-img"
-      />
+    <!-- Columna Derecha: las dos preventas -->
+    <div class="info-evento__col-right">
+      <div class="preventa">
+        <span class="preventa__badge">PREVENTA 1</span>
+        <p class="preventa__precio">$50.000</p>
+        <p class="preventa__fecha-principal highlight-orange">1 DE SEPTIEMBRE</p>
+        <p class="preventa__fecha-secundaria">AL 7 DE OCTUBRE</p>
+        <span class="preventa__tag">TARIFA PROMOCIONAL</span>
+      </div>
+
+      <div class="preventa">
+        <span class="preventa__badge">PREVENTA 2</span>
+        <p class="preventa__precio">$60.000</p>
+        <p class="preventa__fecha-principal highlight-orange">8 DE OCTUBRE</p>
+        <p class="preventa__fecha-secundaria">AL 17 DE OCTUBRE</p>
+      </div>
+    </div>
 
   </div>
+
+  <p class="info-evento__aclaracion">{{ aclaracionTexto() }}</p>
 
   <!-- Botón Naranja Inferior -->
   <div class="info-evento__botones">
