@@ -52,7 +52,7 @@
               <th>DNI</th>
               <th>Provincia</th>
               <th>Estado</th>
-              <th>Acción</th>
+          
             </tr>
           </thead>
           <tbody>
@@ -62,26 +62,11 @@
                 <td>{{ usuario.dni }}</td>
                 <td>{{ usuario.provincia }}</td>
                 <td>{{ usuario.estado }}</td>
-                <td class="acciones">
-                  @if (usuario.estado !== EstadoTransaccion.ACREDITADO) {
-                    <button
-                      type="button"
-                      class="btn-acreditar"
-                      (click)="acreditarUsuario(usuario)"
-                    >
-                      Acreditar
-                    </button>
-                  }
-                  @if (usuario.estado === EstadoTransaccion.NO_ACREDITADO) {
-                    <button
-                      type="button"
-                      class="btn-borrar"
-                      (click)="eliminarUsuario(usuario)"
-                    >
-                      Borrar
-                    </button>
-                  }
-                </td>
+               
+               
+        
+          
+            
               </tr>
             }
           </tbody>
