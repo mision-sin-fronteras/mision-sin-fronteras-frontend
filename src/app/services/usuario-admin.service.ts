@@ -27,7 +27,9 @@ export class UsuarioAdminService {
     if (filtro.dni) params = params.set('dni', filtro.dni.toString());
     if (filtro.localidad) params = params.set('localidad', filtro.localidad);
     if (filtro.estado) params = params.set('estado', filtro.estado);
-    if (sort) params = params.set('sort', sort);
+    if (filtro.sort) params = params.set('sort', filtro.sort);
+    if (filtro.fechaDesde) params = params.set('fechaDesde', filtro.fechaDesde);
+    if (filtro.fechaHasta) params = params.set('fechaHasta', filtro.fechaHasta);
 
     return this.http.get<PageResponse<UsuarioDTO>>(this.baseUrl, {
       params,

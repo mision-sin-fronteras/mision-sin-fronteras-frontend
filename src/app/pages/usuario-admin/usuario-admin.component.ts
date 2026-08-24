@@ -4,8 +4,15 @@ import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { UsuarioAdminService } from '../../services/usuario-admin.service';
-import { UsuarioDTO, EstadoTransaccion } from '../../models/usuario.model';
+import { UsuarioDTO, EstadoTransaccion, UsuarioFiltro } from '../../models/usuario.model';
 import { PageResponse } from '../../models/page.model';
+import { ToastService } from '../../services/toast.service';
+
+export interface OpcionOrden {
+  label: string;
+  value: string;
+  sort: string;
+}
 
 @Component({
   selector: 'app-usuarios-admin',
@@ -30,15 +37,23 @@ export class UsuariosAdminComponent implements OnInit {
   readonly estados = Object.values(EstadoTransaccion);
   readonly EstadoTransaccion = EstadoTransaccion; // expone el enum al template
 
+  readonly opcionesOrden: OpcionOrden[] = [
+    { label: 'Orden alfabético (A-Z)', value: 'alfabetico', sort: 'nombreCompleto,asc' },
+    { label: 'Inscripciones recientes', value: 'recientes', sort: 'fechaCreacion,desc' },
+    { label: 'Antiguos inscriptos', value: 'antiguos', sort: 'fechaCreacion,asc' }
+  ];
+
   constructor(
     private fb: FormBuilder,
-    private usuarioAdminService: UsuarioAdminService
+    private usuarioAdminService: UsuarioAdminService,
+    private toast: ToastService
   ) {
     this.filtroForm = this.fb.group({
       nombreCompleto: [''],
       dni: [''],
       localidad: [''],
-      estado: ['']
+      estado: [''],
+      orden: ['']
     });
   }
 
@@ -59,11 +74,34 @@ export class UsuariosAdminComponent implements OnInit {
     this.errorMessage.set('');
 
     const valores = this.filtroForm.value;
-    const filtro = {
+    const ordenSeleccionado = valores.orden;
+
+    let sortStr: string | undefined;
+    let fechaDesdeParam: string | undefined;
+    let fechaHastaParam: string | undefined;
+
+    const haceUnaSemana = new Date();
+    haceUnaSemana.setDate(haceUnaSemana.getDate() - 7);
+    const fechaLimite = haceUnaSemana.toISOString().split('T')[0];
+
+    if (ordenSeleccionado === 'recientes') {
+      sortStr = 'fechaCreacion,desc';
+      fechaDesdeParam = fechaLimite;
+    } else if (ordenSeleccionado === 'antiguos') {
+      sortStr = 'fechaCreacion,asc';
+      fechaHastaParam = fechaLimite;
+    } else if (ordenSeleccionado === 'alfabetico') {
+      sortStr = 'nombreCompleto,asc';
+    }
+
+    const filtro: UsuarioFiltro = {
       nombreCompleto: valores.nombreCompleto || undefined,
       dni: valores.dni ? Number(valores.dni) : undefined,
       localidad: valores.localidad || undefined,
-      estado: valores.estado || undefined
+      estado: valores.estado || undefined,
+      sort: sortStr,
+      fechaDesde: fechaDesdeParam,
+      fechaHasta: fechaHastaParam
     };
 
     this.usuarioAdminService.findAll(filtro, page, this.tamanoPagina())
@@ -89,7 +127,13 @@ export class UsuariosAdminComponent implements OnInit {
   }
 
   limpiarFiltros(): void {
-    this.filtroForm.reset({ nombreCompleto: '', dni: '', localidad: '', estado: '' });
+    this.filtroForm.reset({
+      nombreCompleto: '',
+      dni: '',
+      localidad: '',
+      estado: '',
+      orden: ''
+    });
   }
 
   irAPagina(page: number): void {
@@ -105,5 +149,46 @@ export class UsuariosAdminComponent implements OnInit {
     this.irAPagina(this.paginaActual() - 1);
   }
 
-  
+  acreditarUsuario(usuario: UsuarioDTO): void {
+  if (usuario.estado !== EstadoTransaccion.NO_ACREDITADO) {
+    this.toast.show('Solo se pueden acreditar usuarios en estado No Acreditado.', 'error');
+    return;
   }
+  if (!usuario.transaccionUuid) {
+    this.toast.show(
+      'No se pudo acreditar: falta el identificador de la transacción.',
+      'error'
+    );
+    return;
+  }
+  if (!confirm(`¿Confirmás acreditar a ${usuario.nombreCompleto}?`)) return;
+
+  this.usuarioAdminService.acreditar(usuario.transaccionUuid).subscribe({
+    next: () => {
+      usuario.estado = EstadoTransaccion.ACREDITADO;
+      this.toast.show('Usuario acreditado con éxito.', 'success');
+      this.buscar(this.paginaActual());
+    },
+    error: () => this.toast.show('No se pudo acreditar al usuario. Probá de nuevo.', 'error')
+  });
+}
+
+  eliminarUsuario(usuario: UsuarioDTO): void {
+    if (!confirm(`¿Confirmás eliminar a ${usuario.nombreCompleto}? Esta acción no se puede deshacer.`)) return;
+
+    this.usuarioAdminService.eliminar(usuario.id).subscribe({
+      next: () => {
+        this.toast.show('Usuario eliminado con éxito.', 'success');
+        this.buscar(this.paginaActual());
+      },
+      error: (err) => {
+        this.toast.show(
+          err.status === 409
+            ? 'Solo se pueden eliminar usuarios en estado No Acreditado.'
+            : 'No se pudo eliminar al usuario. Probá de nuevo.',
+          'error'
+        );
+      }
+    });
+  }
+}
