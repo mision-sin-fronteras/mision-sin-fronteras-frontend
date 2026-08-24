@@ -1,5 +1,4 @@
 :root {
-  /* Azul equilibrado: con buen contraste sobre fondo oscuro */
   --highlight-blue: #3a86ff; 
   --highlight-blue-glow: rgba(58, 134, 255, 0.45);
   --bg-dark: #080d1a;
@@ -19,7 +18,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.35); /* Fondo ligeramente más oscuro para resaltar el texto */
+  filter: brightness(0.35);
   z-index: 0;
 }
 
@@ -42,7 +41,7 @@
 }
 
 .highlight__title {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   font-weight: 800;
   font-size: clamp(1.85rem, 4.5vw, 3rem);
   line-height: 1.3;
@@ -52,37 +51,48 @@
 
 .highlight__line {
   display: block;
-  margin-bottom: 6px;
 }
 
-/* Palabras destacadas en azul con resplandor suave */
-.highlight__title span {
-  color: var(--highlight-blue);
-  text-shadow: 0 0 15px var(--highlight-blue-glow),
-               0 0 30px rgba(58, 134, 255, 0.2);
-  transition: text-shadow 0.3s ease;
-}
-
-.highlight__title span:hover {
-  text-shadow: 0 0 20px rgba(58, 134, 255, 0.7),
-               0 0 40px rgba(58, 134, 255, 0.4);
-}
-
-.highlight__script-wrap {
+.highlight__subtitle {
+  margin: 0 auto 24px auto;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 700;
+  
+  /* Reserva el espacio vertical fijo según la fuente para que la frase más larga no empuje el contenido */
+  min-height: 3.2em; 
+  width: 100%;
+  max-width: 800px;
+  
   display: flex;
+  align-items: center;
   justify-content: center;
-  margin: 12px 0;
+  text-align: center;
+  box-sizing: border-box;
 }
 
-.highlight__script {
-  display: block;
-  height: clamp(1.5rem, 5vw, 2.5rem);
-  width: auto;
-  filter: drop-shadow(0 0 8px var(--highlight-blue-glow));
+/* Mantiene alineado el texto con el cursor dinámico */
+.typewriter-text {
+  color: var(--highlight-blue, #f2f4f8);
+  text-shadow: 0 0 15px rgba(58, 134, 255, 0.45);
+  display: inline;
 }
 
-.highlight__script--hidden {
-  display: none;
+.typewriter-cursor {
+  color: var(--highlight-blue, #3a86ff);
+  font-weight: 300;
+  margin-left: 4px;
+  animation: blink 0.8s infinite;
+  display: inline-block;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 .highlight__description {
