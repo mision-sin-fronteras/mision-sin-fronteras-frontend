@@ -7,14 +7,17 @@ import {
   input,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { switchMap } from 'rxjs';
 import { Provincia, ProvinciasService } from '../../services/provincias.service';
 import { Localidad, LocalidadesService } from '../../services/localidades.service';
 import { RegistroService } from '../../services/registro.service';
+import { MercadoPagoService } from '../../services/mercadopago.service';
 import { RegistroUsuarioRequest } from '../../models/registro.model';
+import { CrearPreferenciaRequestMP } from '../../models/mercadopagoReq';
 import { ToastService } from '../../services/toast.service';
+import { environment } from '../../enviroments/environment';
 
-type SubmitPhase = 'idle' | 'registrando';
+type SubmitPhase = 'idle' | 'registrando' | 'redirigiendo';
 
 @Component({
   selector: 'app-inscripcion',
@@ -29,8 +32,8 @@ export class InscripcionComponent {
   private readonly provinciasService = inject(ProvinciasService);
   private readonly localidadesService = inject(LocalidadesService);
   private readonly registroService = inject(RegistroService);
+  private readonly mercadoPagoService = inject(MercadoPagoService);
   private readonly toast = inject(ToastService);
-  private readonly router = inject(Router);
 
   readonly ticketName = input<string>('Entrada Básica');
   readonly ticketPrice = input<string>('$ 50.000');
@@ -54,6 +57,8 @@ export class InscripcionComponent {
     switch (this.phase()) {
       case 'registrando':
         return 'Enviando...';
+      case 'redirigiendo':
+        return 'Redirigiendo a Mercado Pago...';
       default:
         return 'Inscribirme';
     }
@@ -63,6 +68,8 @@ export class InscripcionComponent {
     switch (this.phase()) {
       case 'registrando':
         return 'Enviando tus datos...';
+      case 'redirigiendo':
+        return 'Redirigiendo a Mercado Pago...';
       default:
         return '';
     }
@@ -168,35 +175,55 @@ export class InscripcionComponent {
       condicionAlimenticia: formValues.condicionAlimenticia === 'Sí',
     };
 
-    this.registroService.registrarUsuario(payload).subscribe({
-      next: (registro) => {
-        if (!registro.ok || !registro.uuid) {
-          this.phase.set('idle');
-          this.toast.show(
-            registro.mensaje ?? 'No se pudo completar el registro.',
-            'error',
-          );
-          return;
-        }
+    this.registroService
+      .registrarUsuario(payload)
+      .pipe(
+        switchMap((registro) => {
+          if (!registro.ok || !registro.uuid) {
+            throw new Error(
+              registro.mensaje ?? 'No se pudo completar el registro.',
+            );
+          }
 
-        this.router.navigate(['/inscripcion/pago'], {
-          state: {
+          this.phase.set('redirigiendo');
+
+          const mpPayload: CrearPreferenciaRequestMP = {
             uuid: registro.uuid,
             nombreCompleto: registro.nombreCompleto,
             email: registro.email,
             dni: registro.dni,
-          },
-        });
-      },
-      error: (err) => {
-        console.error('Error al registrar la inscripción:', err);
-        this.phase.set('idle');
-        this.toast.show(
-          err?.error?.mensaje ??
-            'Ocurrió un error al procesar la inscripción. Probá de nuevo en unos minutos.',
-          'error',
-        );
-      },
-    });
+            origin: 'vcp-register',
+            title: 'Rompe 2026 - JVNS-Vida con Propósito',
+            unitPrice: 20,
+          };
+          return this.mercadoPagoService.crearPreferencia(mpPayload);
+        }),
+      )
+      .subscribe({
+        next: (preferencia) => {
+          if (!preferencia.ok || !preferencia.init_point || !preferencia.sandbox_init_point) {
+            this.phase.set('idle');
+            this.toast.show(
+              preferencia.mensaje ??
+                'No se pudo generar el link de pago. Probá de nuevo.',
+              'error',
+            );
+            return;
+          }
+          const urlRedirect = environment.production
+            ? preferencia.init_point
+            : preferencia.sandbox_init_point;
+          window.location.href = urlRedirect;
+        },
+        error: (err) => {
+          console.error('Error en el flujo de inscripción:', err);
+          this.phase.set('idle');
+          this.toast.show(
+            err?.message ??
+              'Ocurrió un error al procesar la inscripción. Probá de nuevo en unos minutos.',
+            'error',
+          );
+        },
+      });
   }
 }
