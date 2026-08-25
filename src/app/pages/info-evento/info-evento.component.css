@@ -11,8 +11,8 @@
 
   /* Paleta exacta de la referencia — se reutiliza en toda la sección */
   --color-blanco: #ffffff;
-  --color-naranja: #e05300;
-  --color-naranja-hover: #ff5e00;
+  --color-naranja: #c06627;
+  --color-naranja-hover: #d97a3a;
   --color-gris-secundario: #d9d9d9;
   --color-tag-bg: rgba(255, 255, 255, 0.12);
 }
@@ -171,7 +171,7 @@
   padding: 8px 24px;
   border: 2px solid var(--color-naranja);
   border-radius: 999px;
-  color: var(--color-blanco);
+  color: var(--color-naranja);
   font-weight: 800;
   font-size: 1.1rem;
   letter-spacing: 0.05em;
@@ -247,7 +247,7 @@
   max-width: 450px;
   box-sizing: border-box;
   border-radius: 999px;
-  background-color: #e05300;
+  background-color: var(--color-naranja);
   color: rgb(255, 255, 255);
   text-decoration: none;
   font-weight: 800;
@@ -256,14 +256,14 @@
   text-transform: uppercase;
   border: none;
   cursor: pointer;
-  box-shadow: 0 0 20px rgba(224, 83, 0, 0.6);
+  box-shadow: 0 0 20px rgba(192, 102, 39, 0.6);
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .info-evento__btn-cta:hover {
-  background-color: #ff5e00;
+  background-color: var(--color-naranja-hover);
   transform: translateY(-2px) scale(1.01);
-  box-shadow: 0 0 28px rgba(255, 94, 0, 0.8);
+  box-shadow: 0 0 28px rgba(217, 122, 58, 0.8);
 }
 
 /* Responsive Móvil */
