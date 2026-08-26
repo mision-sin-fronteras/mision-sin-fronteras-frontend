@@ -10,6 +10,7 @@ body { margin: 0;
  font-family: var(--font-family-base);}
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 2222px; /* Ajusta este valor según la altura de tu navbar */
   background-color: #000000;
   color: white;
 }

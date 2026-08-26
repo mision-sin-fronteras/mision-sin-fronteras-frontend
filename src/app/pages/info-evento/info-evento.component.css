@@ -8,6 +8,7 @@
   align-items: center;
   box-sizing: border-box;
   overflow-x: hidden;
+  scroll-margin-top: 100px;
 
   /* Paleta exacta de la referencia — se reutiliza en toda la sección */
   --color-blanco: #ffffff;
@@ -158,12 +159,27 @@
 }
 
 /* Tarjeta de cada preventa (reemplaza al papelito) */
-.preventa {
+.preventa_1 {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
+  gap: 3px;
+  border: 2px solid #ff6b00;
+  background-color: rgb(39, 39, 39);
+  padding: 10px; 
+  border-radius: 15px;
+}
+.preventa_2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+  border: 2px solid transparent;
+  background-color: transparent;
+  padding: 10px; 
+  border-radius: 15px;
 }
 
 .preventa__badge {
@@ -212,7 +228,7 @@
   margin-top: 6px;
   padding: 6px 18px;
   border-radius: 999px;
-  background-color: var(--color-tag-bg);
+  background-color: var(--color-naranja);
   color: var(--color-gris-secundario);
   font-size: 0.85rem;
   font-weight: 600;
