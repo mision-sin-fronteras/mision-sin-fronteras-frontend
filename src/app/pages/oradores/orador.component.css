@@ -85,6 +85,10 @@
     font-size: 1.1rem;
     letter-spacing: 0.12em;
   }
+
+  .orador__bio {
+    margin: 0;
+  }
 }
 .orador__eyebrow {
   display: inline-block;
