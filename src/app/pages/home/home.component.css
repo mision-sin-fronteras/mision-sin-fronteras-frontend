@@ -147,6 +147,14 @@
   .orador__bio {
     font-size: 1rem;
   }
+
+  .section--ubicacion {
+    padding: 74px 24px;
+  }
+
+  .quienes-somos {
+    padding: 40px 24px; 
+  }
 }
 .quienes-somos {
   display: flex;

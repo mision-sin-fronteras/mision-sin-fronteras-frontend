@@ -74,6 +74,10 @@
 }
 
 @media (max-width: 600px) {
+
+  .ubicacion {
+    padding-inline: 0;
+  }
   .ubicacion__map {
     aspect-ratio: 4 / 3;
   }
