@@ -1,7 +1,7 @@
 .info-evento {
   position: relative;
   width: 100%;
-  padding: 60px 20px;
+  padding: 170px 20px;
   background: #0d0d0d url('/inscripcion/fondo%20negro.png') no-repeat center center / cover;
   display: flex;
   flex-direction: column;

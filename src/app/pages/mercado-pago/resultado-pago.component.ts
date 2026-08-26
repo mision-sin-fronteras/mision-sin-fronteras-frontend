@@ -19,7 +19,7 @@ const CONTENT: Record<Variant, VariantContent> = {
     accentColor: '#2ecc71',
     title: '¡Listo! Tu inscripción está confirmada',
     message:
-      'Te esperamos en Rompe 2026. En breve vas a recibir la confirmación por email o WhatsApp.',
+      'Te esperamos en Rompe 2026. En breve vas a recibir la confirmación por WhatsApp.',
     primaryLabel: 'Volver al inicio',
     primaryLink: '/',
     showSecondary: false,
