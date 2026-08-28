@@ -25,7 +25,7 @@ export class HighlightComponent implements OnInit {
   // Entradas configurables
   readonly videoSrc = input<string>('/videos/highlight-background.mp4');
   readonly posterSrc = input<string>('/images/highlight-poster.jpg');
-  readonly titleBefore = input<string>('R.O.M.P.E. ES UNA EXPERIENCIA PARA:');
+  readonly titleBefore = input<string>('R.O.M.P.E. ES UNA OPORTUNIDAD PARA:');
   readonly description = input<string>(
     'Un día para encontrarnos, ser desafiados y salir listos para mostrar a Jesús.'
   );

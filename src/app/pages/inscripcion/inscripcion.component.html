@@ -28,9 +28,12 @@
           maxlength="60"
         />
       </div>
-      @if (form.controls.nombreCompleto.invalid && (form.controls.nombreCompleto.touched || submitted())) {
-        <span class="field__error">Ingresá tu nombre y apellido.</span>
-      }
+      <span
+        class="field__error"
+        [class.field__error--visible]="form.controls.nombreCompleto.invalid && (form.controls.nombreCompleto.touched || submitted())"
+      >
+        Ingresá tu nombre y apellido.
+      </span>
     </div>
 
     <!-- Teléfono -->
@@ -45,15 +48,16 @@
           inputmode="numeric"
         />
       </div>
-      @if (form.controls.telefono.touched || submitted()) {
+      <span
+        class="field__error"
+        [class.field__error--visible]="(form.controls.telefono.touched || submitted()) && form.controls.telefono.invalid"
+      >
         @if (form.controls.telefono.errors?.['required']) {
-          <span class="field__error">El teléfono es obligatorio.</span>
+          El teléfono es obligatorio.
         } @else if (form.controls.telefono.errors?.['pattern']) {
-          <span class="field__error">
-            El teléfono debe tener 10 dígitos ({{ form.controls.telefono.value?.length || 0 }}/10).
-          </span>
+          El teléfono debe tener 10 dígitos ({{ form.controls.telefono.value?.length || 0 }}/10).
         }
-      }
+      </span>
     </div>
 
     <!-- Email -->
@@ -67,13 +71,16 @@
           maxlength="100"
         />
       </div>
-      @if (form.controls.email.touched || submitted()) {
+      <span
+        class="field__error"
+        [class.field__error--visible]="(form.controls.email.touched || submitted()) && form.controls.email.invalid"
+      >
         @if (form.controls.email.errors?.['required']) {
-          <span class="field__error">El email es obligatorio.</span>
+          El email es obligatorio.
         } @else if (form.controls.email.errors?.['email']) {
-          <span class="field__error">Ingresá un email válido.</span>
+          Ingresá un email válido.
         }
-      }
+      </span>
     </div>
 
     <!-- DNI -->
@@ -88,15 +95,16 @@
           inputmode="numeric"
         />
       </div>
-      @if (form.controls.dni.touched || submitted()) {
+      <span
+        class="field__error"
+        [class.field__error--visible]="(form.controls.dni.touched || submitted()) && form.controls.dni.invalid"
+      >
         @if (form.controls.dni.errors?.['required']) {
-          <span class="field__error">El DNI es obligatorio.</span>
+          El DNI es obligatorio.
         } @else if (form.controls.dni.errors?.['pattern']) {
-          <span class="field__error">
-            El DNI debe tener 8 dígitos ({{ form.controls.dni.value?.length || 0 }}/8).
-          </span>
+          El DNI debe tener 8 dígitos ({{ form.controls.dni.value?.length || 0 }}/8).
         }
-      }
+      </span>
     </div>
 
     <!-- Iglesia -->
@@ -124,9 +132,12 @@
           }
         </select>
       </div>
-      @if (form.controls.provincia.invalid && (form.controls.provincia.touched || submitted())) {
-        <span class="field__error">Seleccioná tu provincia.</span>
-      }
+      <span
+        class="field__error"
+        [class.field__error--visible]="form.controls.provincia.invalid && (form.controls.provincia.touched || submitted())"
+      >
+        Seleccioná tu provincia.
+      </span>
     </div>
 
     <!-- Localidad -->
@@ -148,9 +159,12 @@
           }
         </select>
       </div>
-      @if (form.controls.localidad.invalid && (form.controls.localidad.touched || submitted())) {
-        <span class="field__error">Seleccioná tu localidad.</span>
-      }
+      <span
+        class="field__error"
+        [class.field__error--visible]="form.controls.localidad.invalid && (form.controls.localidad.touched || submitted())"
+      >
+        Seleccioná tu localidad.
+      </span>
     </div>
 
     <!-- Condición Alimenticia -->

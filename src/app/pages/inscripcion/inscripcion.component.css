@@ -215,6 +215,12 @@
   font-size: 0.8rem;
   margin-top: 0.25rem;
   display: block;
+  min-height: 1.2em; /* reserva el espacio siempre, haya o no texto */
+  visibility: hidden;
+}
+
+.field__error--visible {
+  visibility: visible;
 }
 
 .inscripcion__legend {
