@@ -19,6 +19,7 @@
   padding: 0; 
   align-items: center;
   margin-top: 50px;
+  padding: 124px 24px;
 }
 
 .section__title-img {
@@ -145,6 +146,14 @@
 
   .orador__bio {
     font-size: 1rem;
+  }
+
+  .section--ubicacion {
+    padding: 74px 24px;
+  }
+
+  .quienes-somos {
+    padding: 40px 24px; 
   }
 }
 .quienes-somos {
