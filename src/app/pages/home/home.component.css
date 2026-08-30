@@ -138,6 +138,53 @@
   }
 }
 
+/* --- Sección "Quiénes somos" con video de fondo --- */
+.quienes-somos {
+  position: relative;
+  overflow: hidden;
+  padding: 90px 24px;
+  align-items: center;
+}
+
+.quienes-somos__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.quienes-somos__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.6); /* ajustá la opacidad si el texto no se lee bien */
+}
+
+.quienes-somos__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.section__title-img {
+  display: flex;
+  margin-bottom: 32px;    /* Espacio entre la imagen del título y los textos */
+}
+
+.section__text {
+  max-width: 800px;       /* Evita que el texto se estire demasiado en pantallas grandes de PC, mejorando la lectura */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;              /* Esto agrega espacio entre los párrafos automáticamente */
+}
+
 /* Responsive */
 @media (max-width: 600px) {
   .section--predicadores {
@@ -155,25 +202,4 @@
   .quienes-somos {
     padding: 40px 24px; 
   }
-}
-.quienes-somos {
-  display: flex;
-  flex-direction: column; /* Apila la imagen y el texto verticalmente */
-  align-items: center;    /* Centra los elementos horizontalmente */
-  justify-content: center;
-  text-align: center;     /* Hace que el texto dentro de los párrafos esté centrado */
-  padding: 90px 24px;     /* Espaciado para que respire arriba/abajo y a los lados */
-}
-
-.section__title-img {
-  display: flex;
-  margin-bottom: 32px;    /* Espacio entre la imagen del título y los textos */
-}
-
-.section__text {
-  max-width: 800px;       /* Evita que el texto se estire demasiado en pantallas grandes de PC, mejorando la lectura */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;              /* Esto agrega espacio entre los párrafos automáticamente */
 }

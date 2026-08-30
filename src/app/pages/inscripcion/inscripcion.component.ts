@@ -194,7 +194,7 @@ export class InscripcionComponent {
             dni: registro.dni,
             origin: 'vcp-register',
             title: 'Rompe 2026 - JVNS-Vida con Propósito',
-            unitPrice: 20,
+            unitPrice: 50000,
           };
           return this.mercadoPagoService.crearPreferencia(mpPayload);
         }),
