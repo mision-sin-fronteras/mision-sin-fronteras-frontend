@@ -14,12 +14,10 @@ import { UbicacionComponent } from '../ubicacion/ubicacion.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements AfterViewInit {
-  @ViewChild('videoDesktop') videoDesktopRef?: ElementRef<HTMLVideoElement>;
-  @ViewChild('videoMobile') videoMobileRef?: ElementRef<HTMLVideoElement>;
+  @ViewChild('videoBackground') videoRef?: ElementRef<HTMLVideoElement>;
 
   ngAfterViewInit(): void {
-    this.forzarPlay(this.videoDesktopRef);
-    this.forzarPlay(this.videoMobileRef);
+    this.forzarPlay(this.videoRef);
   }
 
   private forzarPlay(ref?: ElementRef<HTMLVideoElement>): void {

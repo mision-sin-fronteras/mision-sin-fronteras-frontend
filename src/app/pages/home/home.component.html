@@ -21,26 +21,22 @@
 
 <section id="sobre-nosotros" class="section quienes-somos">
   <video
-    #videoDesktop
-    class="quienes-somos__video quienes-somos__video--desktop"
-    src="/quienes_somos.mp4"
-    autoplay
-    loop
-    muted
-    playsinline
-    aria-hidden="true"
-  ></video>
-
-  <video
-    #videoMobile
-    class="quienes-somos__video quienes-somos__video--mobile"
-    src="/quienes_somos_mobile.mp4"
-    autoplay
-    loop
-    muted
-    playsinline
-    aria-hidden="true"
-  ></video>
+  #videoBackground
+  class="quienes-somos__video"
+  autoplay
+  loop
+  muted
+  playsinline
+  preload="auto"
+  poster="/poster_quienes_somos.jpg"
+  aria-hidden="true"
+>
+  <!-- El navegador móvil solo descargará este -->
+  <source src="/quienes_somos_mobile.mp4" media="(max-width: 600px)" type="video/mp4" />
+  
+  <!-- El navegador de escritorio descargará este -->
+  <source src="/quienes_somos.mp4" type="video/mp4" />
+</video>
 
   <div class="quienes-somos__overlay"></div>
 

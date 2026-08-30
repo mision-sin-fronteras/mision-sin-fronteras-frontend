@@ -155,20 +155,6 @@
   z-index: 0;
 }
 
-.quienes-somos__video--mobile {
-  display: none;
-}
-
-@media (max-width: 600px) {
-  .quienes-somos__video--desktop {
-    display: none;
-  }
-
-  .quienes-somos__video--mobile {
-    display: block;
-  }
-}
-
 .quienes-somos__overlay {
   position: absolute;
   inset: 0;
