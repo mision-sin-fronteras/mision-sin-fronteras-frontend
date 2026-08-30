@@ -19,20 +19,32 @@
     nombreImg="/oradores/nombre-texto.png"
   />
 
-  <section id="sobre-nosotros" class="section quienes-somos">
-    <video
-      class="quienes-somos__video"
-      src="/quienes_somos.mp4"
-      autoplay
-      loop
-      muted
-      playsinline
-      aria-hidden="true"
-    ></video>
+<section id="sobre-nosotros" class="section quienes-somos">
+  <video
+    #videoDesktop
+    class="quienes-somos__video quienes-somos__video--desktop"
+    src="/quienes_somos.mp4"
+    autoplay
+    loop
+    muted
+    playsinline
+    aria-hidden="true"
+  ></video>
 
-    <div class="quienes-somos__overlay"></div>
+  <video
+    #videoMobile
+    class="quienes-somos__video quienes-somos__video--mobile"
+    src="/quienes_somos_mobile.mp4"
+    autoplay
+    loop
+    muted
+    playsinline
+    aria-hidden="true"
+  ></video>
 
-    <div class="quienes-somos__content">
+  <div class="quienes-somos__overlay"></div>
+
+  <div class="quienes-somos__content">
       <img
         class="section__title-img"
         src="/3-quienes-somos.png"
