@@ -58,10 +58,13 @@
         <table class="tabla-usuarios">
           <thead>
             <tr>
-              <th>Nombre completo</th>
+              <th>Nombre</th>
               <th>DNI</th>
               <th>Provincia</th>
               <th>Estado</th>
+              <th>Iglesia</th>
+              <th>Cond. alim.</th>
+              <th>Observaciones</th>
               <th>Acción</th>
             </tr>
           </thead>
@@ -72,6 +75,9 @@
                 <td>{{ usuario.dni }}</td>
                 <td>{{ usuario.provincia }}</td>
                 <td>{{ usuario.estado }}</td>
+                <td>{{ usuario.iglesia }}</td>
+                <td>{{ usuario.condicionAlimenticia ? 'Si' : 'No' }}</td>
+                <td>{{ usuario.observaciones }}</td>
                 <td class="acciones">
                   @if (usuario.estado == EstadoTransaccion.NO_ACREDITADO) {
                     <button
