@@ -1,15 +1,19 @@
 <div class="usuarios-admin">
-<h1>Usuarios registrados</h1>
-<div class="stats-container">
-  <div class="stat-card acreditados">
-    <span class="stat-label">Ya Acreditados</span>
-    <span class="stat-value">{{ totalAcreditados() }}</span>
+  <div class="header-admin">
+    <h1>Usuarios registrados</h1>
+    <div class="stats-container">
+      <div class="stat-card acreditados">
+        <span class="stat-label">Ya Acreditados</span>
+        <span class="stat-value">{{ totalAcreditados() }}</span>
+      </div>
+      <div class="stat-card no-acreditados">
+        <span class="stat-label">No Acreditados</span>
+        <span class="stat-value">{{ totalNoAcreditados() }}</span>
+      </div>
+    </div>
   </div>
-  <div class="stat-card no-acreditados">
-    <span class="stat-label">No Acreditados</span>
-    <span class="stat-value">{{ totalNoAcreditados() }}</span>
-  </div>
-</div>
+
+  <!-- RESTO DEL CÓDIGO (FORMULARIO, TABLA, ETC.) -->
   <!-- FORMULARIO DE FILTROS -->
   <form [formGroup]="filtroForm" class="filtros">
     <div class="field">

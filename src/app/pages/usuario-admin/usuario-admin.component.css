@@ -8,7 +8,7 @@
 .usuarios-admin h1 {
   font-size: 2rem;
   font-weight: 800;
-  margin-bottom: 24px;
+  margin: 0; /* Elimina márgenes verticales para alinearse a los contadores */
   color: #00d4ff;
   text-shadow: 0 0 10px #00007b;
 }
@@ -151,21 +151,21 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
+  margin-top: 80px; /* Desplaza todo el bloque hacia abajo para librar el menú superior */
   margin-bottom: 24px;
 }
 
 .header-admin h1 {
-  margin-bottom: 0; /* Remueve el margin-bottom anterior */
+  margin-bottom: 2;
 }
 
 .stats-container {
   display: flex;
-  justify-content: center;
+  justify-content: flex-end; /* Alinea los contadores hacia la derecha */
   gap: 12px;
-  width: 100%;
-  margin-bottom: 24px;
+  width: auto; /* Permite que comparta espacio con el h1 */
+  margin-bottom: 0;
 }
-
 .stat-card {
   background-color: #040817;
   border-radius: 8px;

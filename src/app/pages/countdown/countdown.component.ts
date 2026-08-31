@@ -24,7 +24,7 @@ interface TimeLeft {
 })
 export class CountdownComponent implements OnInit, OnDestroy {
   // Fecha objetivo. Formato ISO, para que new Date() lo parsee sin ambigüedad.
-  readonly targetDate = input<string>('2026-10-24T00:00:00');
+  readonly targetDate = input<string>('2026-10-24T09:00:00-03:00');
 
   // Versión más chica, para usar al lado de otro contenido (ej: fecha/ubicación)
   readonly compact = input<boolean>(false);
