@@ -145,7 +145,65 @@
   text-align: left;
   font-size: 0.9rem;
 }
+.header-admin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
 
+.header-admin h1 {
+  margin-bottom: 0; /* Remueve el margin-bottom anterior */
+}
+
+.stats-container {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background-color: #040817;
+  border-radius: 8px;
+  padding: 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100px;
+  flex: 0 0 100px;
+}
+
+.stat-card.acreditados {
+  border: 1px solid rgba(74, 222, 128, 0.4);
+}
+
+.stat-card.no-acreditados {
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.stat-card.acreditados .stat-value {
+  color: #4ade80;
+}
+
+.stat-card.no-acreditados .stat-value {
+  color: #f87171;
+}
 .tabla-usuarios th {
   padding: 14px 16px;
   background-color: #081229;

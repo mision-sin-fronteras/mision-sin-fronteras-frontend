@@ -272,6 +272,13 @@
   filter: drop-shadow(0 0 14px rgba(0, 212, 255, 0.95)) 
           drop-shadow(0 0 32px rgba(0, 212, 255, 0.7));
 }
+.inscripcion__subtitle {
+  display: block;
+  font-size: 0.875rem; /* ~14px (Ajusta según tu diseño) */
+  font-weight: 400;     /* Peso regular para hacer contraste con el título en negrita */
+  color: #6b7280;       /* Opcional: un tono gris o secundario */
+  margin-top: 0.5rem;   /* Separación ligera con respecto al título principal */
+}
 
 /* Estado DESHABILITADO */
 .inscripcion__submit:disabled {

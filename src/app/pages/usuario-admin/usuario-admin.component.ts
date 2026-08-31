@@ -33,6 +33,8 @@ export class UsuariosAdminComponent implements OnInit {
   readonly totalPaginas = signal(0);
   readonly totalElementos = signal(0);
   readonly tamanoPagina = signal(10);
+  readonly totalAcreditados = signal(0);
+  readonly totalNoAcreditados = signal(0);
 
   readonly estados = Object.values(EstadoTransaccion);
   readonly EstadoTransaccion = EstadoTransaccion; // expone el enum al template
@@ -124,7 +126,23 @@ export class UsuariosAdminComponent implements OnInit {
           this.isLoading.set(false);
         }
       });
+      this.actualizarContadores(filtro);
   }
+  private actualizarContadores(filtroBase: UsuarioFiltro): void {
+  this.usuarioAdminService
+    .findAll({ ...filtroBase, estado: EstadoTransaccion.ACREDITADO }, 0, 1)
+    .subscribe({
+      next: (res) => this.totalAcreditados.set(res.totalElements),
+      error: () => this.totalAcreditados.set(0)
+    });
+
+  this.usuarioAdminService
+    .findAll({ ...filtroBase, estado: EstadoTransaccion.NO_ACREDITADO }, 0, 1)
+    .subscribe({
+      next: (res) => this.totalNoAcreditados.set(res.totalElements),
+      error: () => this.totalNoAcreditados.set(0)
+    });
+}
 
   limpiarFiltros(): void {
     this.filtroForm.reset({
@@ -140,6 +158,7 @@ export class UsuariosAdminComponent implements OnInit {
     if (page < 0 || page >= this.totalPaginas()) return;
     this.buscar(page);
   }
+  
 
   paginaSiguiente(): void {
     this.irAPagina(this.paginaActual() + 1);
@@ -172,6 +191,7 @@ export class UsuariosAdminComponent implements OnInit {
     error: () => this.toast.show('No se pudo acreditar al usuario. Probá de nuevo.', 'error')
   });
 }
+
 
   eliminarUsuario(usuario: UsuarioDTO): void {
     if (!confirm(`¿Confirmás eliminar a ${usuario.nombreCompleto}? Esta acción no se puede deshacer.`)) return;
