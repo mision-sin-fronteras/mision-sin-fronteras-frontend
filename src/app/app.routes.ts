@@ -4,11 +4,16 @@ import { InscripcionComponent } from './pages/inscripcion/inscripcion.component'
 import { ResultadoPagoComponent } from './pages/mercado-pago/resultado-pago.component';
 import { LoginComponent } from './pages/login/login.component';
 import { UsuariosAdminComponent } from './pages/usuario-admin/usuario-admin.component';
+import { adminGuard } from './guard/admin.guard';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent },
-  { path: 'admin/usuarios', component: UsuariosAdminComponent },
+  {
+    path: 'admin/usuarios',
+    component: UsuariosAdminComponent,
+    canActivate: [adminGuard]
+  },
   { path: 'inscripcion', component: InscripcionComponent },
   {
     path: 'inscripcion/exito',

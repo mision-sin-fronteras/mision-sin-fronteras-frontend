@@ -51,7 +51,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   private iniciarEfectoTipeoLoop(): void {
     let index = 0;
-    
+
     const escribir = () => {
       if (index <= this.textoCompleto.length) {
         this.tituloTipeado.set(this.textoCompleto.substring(0, index));
@@ -110,33 +110,27 @@ export class LoginComponent implements OnInit, OnDestroy {
             );
           }
         });
-} else {
+    } else {
       this.authService.login(credentials)
-  .pipe(finalize(() => this.hideLoadingSmooth(startTime)))
-  .subscribe({
-    next: (res) => {
-  if (res.token) {
-    localStorage.setItem('jwt_token', res.token);
-  }
+        .pipe(finalize(() => this.hideLoadingSmooth(startTime)))
+        .subscribe({
+          next: (res) => {
+            if (res.token) {
+              localStorage.setItem('jwt_token', res.token);
+              localStorage.setItem('user_role', res.rol ?? '');
+            }
 
-  const esAdmin = res.rol === 'ADMIN' || res.rol === 'ROLE_ADMIN';
-
-  this.router.navigate([esAdmin ? '/admin/usuarios' : '/']);
-
-      if (esAdmin) {
-        this.router.navigate(['/admin/usuarios']);
-      } else {
-        this.router.navigate(['/home']);
-      }
-    },
-    error: (err) => {
-      this.errorMessage.set(
-        err.name === 'TimeoutError'
-          ? 'El servidor no respondió a tiempo. Intentá de nuevo.'
-          : (err.error?.mensaje || 'Usuario o contraseña incorrectos.')
-      );
-    }
-  });
+            const esAdmin = res.rol === 'ADMIN' || res.rol === 'ROLE_ADMIN';
+            this.router.navigate([esAdmin ? '/admin/usuarios' : '/home']);
+          },
+          error: (err) => {
+            this.errorMessage.set(
+              err.name === 'TimeoutError'
+                ? 'El servidor no respondió a tiempo. Intentá de nuevo.'
+                : (err.error?.mensaje || 'Usuario o contraseña incorrectos.')
+            );
+          }
+        });
     }
   }
 }
