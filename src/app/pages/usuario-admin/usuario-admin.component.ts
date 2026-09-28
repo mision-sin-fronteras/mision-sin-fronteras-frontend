@@ -35,6 +35,7 @@ export class UsuariosAdminComponent implements OnInit {
   readonly tamanoPagina = signal(10);
   readonly totalAcreditados = signal(0);
   readonly totalNoAcreditados = signal(0);
+  readonly cargandoExcel = signal(false);
 
   readonly estados = Object.values(EstadoTransaccion);
   readonly EstadoTransaccion = EstadoTransaccion; // expone el enum al template
@@ -128,6 +129,29 @@ export class UsuariosAdminComponent implements OnInit {
       });
       this.actualizarContadores(filtro);
   }
+
+exportarExcel(): void {
+    this.cargandoExcel.set(true);
+
+    this.usuarioAdminService.exportarExcel().subscribe({
+      next: (blob: Blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `usuarios_${new Date().toISOString().slice(0, 10)}.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        this.cargandoExcel.set(false);
+      },
+      error: (err) => {
+        console.error('Error al exportar Excel:', err);
+        this.cargandoExcel.set(false);
+      }
+    });
+  }
+
   private actualizarContadores(filtroBase: UsuarioFiltro): void {
   this.usuarioAdminService
     .findAll({ ...filtroBase, estado: EstadoTransaccion.ACREDITADO }, 0, 1)

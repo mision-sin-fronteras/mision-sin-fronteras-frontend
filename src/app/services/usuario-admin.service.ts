@@ -50,4 +50,14 @@ export class UsuarioAdminService {
       withCredentials: true
     });
   }
+
+  exportarExcel(): Observable<Blob> {
+    let params = new HttpParams();
+
+    return this.http.get(`${this.baseUrl}/exportar`, {
+      params,
+      responseType: 'blob', 
+      withCredentials: true
+    });
+  }
 }
