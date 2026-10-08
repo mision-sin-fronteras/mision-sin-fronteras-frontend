@@ -160,6 +160,7 @@
 
 /* Tarjeta de cada preventa (reemplaza al papelito) */
 .preventa_1 {
+  position: relative; 
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -318,4 +319,21 @@
   .info-evento__btn-cta {
     max-width: 100%;
   }
+
+  .preventa__extendida {
+  width: 100px;
+  top: -30px;
+  right: -10px;
+}
+}
+
+.preventa__extendida {
+  position: absolute;
+  top: -38px;
+  right: -82px;
+  width: 130px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
 }
