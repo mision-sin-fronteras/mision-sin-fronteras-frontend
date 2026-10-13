@@ -56,7 +56,7 @@ export class UsuariosAdminComponent implements OnInit {
       dni: [''],
       localidad: [''],
       estado: [''],
-      orden: ['']
+      orden: ['recientes']
     });
   }
 
@@ -174,7 +174,7 @@ exportarExcel(): void {
       dni: '',
       localidad: '',
       estado: '',
-      orden: ''
+      orden: 'recientes'
     });
   }
 
