@@ -16,4 +16,5 @@ export class InfoEventoComponent {
   readonly aclaracionTexto = input(
     '*¡Inscripciones cerradas!'
   );
+  
 }
