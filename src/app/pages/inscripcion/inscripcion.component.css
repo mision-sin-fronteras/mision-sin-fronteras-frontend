@@ -274,9 +274,9 @@
 }
 .inscripcion__subtitle {
   display: block;
-  font-size: 0.875rem; /* ~14px (Ajusta según tu diseño) */
+  font-size: 2rem; /* ~14px (Ajusta según tu diseño) */
   font-weight: 400;     /* Peso regular para hacer contraste con el título en negrita */
-  color: #6b7280;       /* Opcional: un tono gris o secundario */
+  color: red !important;       /* Opcional: un tono gris o secundario */
   margin-top: 0.5rem;   /* Separación ligera con respecto al título principal */
 }
 

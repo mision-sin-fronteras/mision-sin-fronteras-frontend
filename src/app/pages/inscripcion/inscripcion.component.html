@@ -3,7 +3,7 @@
     <span class="inscripcion__eyebrow">Regístrate</span>
     <h1 class="inscripcion__title">
       Dejanos tus datos para ser parte del <span>evento</span> 
-      <span class="inscripcion__subtitle">Inscripciones para jóvenes de 18 años en adelante.</span>
+      <span class="inscripcion__subtitle">¡Inscripciones cerradas!</span>
     </h1>
 
     <div class="inscripcion__ticket">
@@ -192,13 +192,15 @@
       </div>
     </div>
 
+    <!-- se oculta boton por cierre de inscripciones 
     <button
       class="section__cta"
       type="submit"
-      [disabled]="form.invalid || isSubmitting()"
+      [disabled]="true"
     >
       {{ submitLabel() }}
     </button>
+    -->
 
     <p class="inscripcion__legend">
       Se te redirigirá a Mercado Pago para realizar la acreditación.

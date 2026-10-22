@@ -14,6 +14,6 @@ export class InfoEventoComponent {
   readonly horario = input('9:00hs a 22:00hs');
 
   readonly aclaracionTexto = input(
-    '*Tu inscripción incluye materiales para toda la jornada, almuerzo, merienda y cena.'
+    '*¡Inscripciones cerradas!'
   );
 }

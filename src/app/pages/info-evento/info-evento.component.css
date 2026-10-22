@@ -238,12 +238,13 @@
 }
 
 .info-evento__aclaracion {
+  color: red !important;
   width: 100%;
   max-width: 900px;
   margin: 40px auto 0;
   text-align: center;
   color: var(--color-gris-secundario);
-  font-size: 1rem;
+  font-size: 2rem;
   line-height: 1.4;
 }
 
