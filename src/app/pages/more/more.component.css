@@ -1,0 +1,20 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 24px;
+}
+
+h1 {
+    margin-bottom: 0;
+}
+
+.mu {
+    margin-bottom: 10px;
+}
+
+.btn {
+    margin-top: 0 !important;
+    padding: 16px 20px;
+    text-align: start;
+}

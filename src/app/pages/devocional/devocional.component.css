@@ -1,0 +1,180 @@
+.notas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 20px;
+    align-items: start;
+}
+
+@media (min-width: 900px) {
+    .notas { grid-template-columns: 290px 1fr; }
+    .lista { position: sticky; top: 16px; }
+}
+
+/* ---------- lista de notas ---------- */
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.lista ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 52vh;
+    overflow-y: auto;
+}
+
+.item {
+    width: 100%;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border: 1px solid var(--ln);
+    border-radius: 14px;
+    background: var(--sf);
+    color: var(--tx);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+.item:hover { border-color: var(--ac); }
+.item.on { border-color: var(--ac); background: var(--info-bg); }
+.item b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item span { color: var(--mu); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item small { color: var(--mu); font-size: 11px; }
+.vacio { padding: 8px 4px; }
+
+/* ---------- hoja de escritura ---------- */
+.hoja {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--ln);
+    border-radius: var(--radius);
+    background: var(--sf);
+    box-shadow: var(--shadow);
+}
+
+.hoja[hidden] { display: none; }
+
+.barra {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 8px;
+    border: 1px solid var(--ln);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.grupo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-inline-end: 10px;
+    border-inline-end: 1px solid var(--ln);
+}
+
+.grupo:last-child { border-inline-end: 0; padding-inline-end: 0; }
+
+.barra button,
+.color {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--tx);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.barra button:hover,
+.color:hover { background: var(--info-bg); }
+
+.barra select {
+    height: 34px;
+    padding: 0 8px;
+    border: 1px solid var(--ln);
+    border-radius: 8px;
+    background: var(--sf);
+    color: var(--tx);
+    font: inherit;
+    font-size: 14px;
+}
+
+.color { position: relative; overflow: hidden; }
+.color input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.color .a { font-weight: 800; border-bottom: 3px solid var(--ac); line-height: 1; }
+
+.titulo {
+    width: 100%;
+    padding: 6px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--ln);
+    background: transparent;
+    color: var(--tx);
+    font: inherit;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.titulo:focus { outline: none; border-bottom-color: var(--ac); }
+
+.editor {
+    min-height: 50vh;
+    padding: 6px 2px;
+    color: var(--tx);
+    font-size: 17px;
+    line-height: 1.75;
+    outline: none;
+    overflow-wrap: anywhere;
+}
+
+.editor:empty::before {
+    content: attr(data-placeholder);
+    color: var(--mu);
+    pointer-events: none;
+}
+
+.editor h2 { margin: 0.6em 0 0.3em; font-size: 24px; text-transform: none; letter-spacing: 0; color: inherit; }
+.editor blockquote { margin: 0.8em 0; padding: 4px 16px; border-inline-start: 4px solid var(--ac); color: var(--mu); }
+.editor ul, .editor ol { padding-inline-start: 26px; }
+
+.pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--ln);
+}
+
+.acciones { display: flex; gap: 8px; }
+
+.vacio-hoja {
+    padding: 60px 20px;
+    border: 1px dashed var(--ln);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.vacio-hoja p:first-child { margin: 0; font-size: 42px; }

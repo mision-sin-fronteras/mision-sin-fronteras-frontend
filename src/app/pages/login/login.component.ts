@@ -1,136 +1,106 @@
-import { Component, signal, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
-import { finalize } from 'rxjs/operators';
-import { AuthService } from '../../services/login.service';
-import { ActivatedRoute } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+
+import { AuthService } from '../../service/auth.service';
+import { mensajeError } from '../../model';
+
+type Modo = 'login' | 'registro';
 
 @Component({
-  selector: 'app-login',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './login.component.html',
-  styleUrl: './login.component.css',
+    selector: 'app-login',
+    standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [FormsModule],
+    templateUrl: './login.component.html',
+    styleUrl: './login.component.css',
 })
-export class LoginComponent implements OnInit, OnDestroy {
-  loginForm: FormGroup;
+export class LoginComponent {
+    private readonly auth = inject(AuthService);
+    private readonly router = inject(Router);
+    private readonly route = inject(ActivatedRoute);
 
-  readonly isLoading = signal(false);
-  readonly errorMessage = signal('');
-  readonly successMessage = signal('');
-  readonly esModoRegistro = signal(false);
+    readonly modo = signal<Modo>('login');
+    readonly error = signal('');
+    readonly info = signal('');
+    readonly cargando = signal(false);
 
-  readonly tituloTipeado = signal('');
-  private readonly textoCompleto = '¡BIENVENIDO A JVNS VIDA CON PROPOSITO!';
-  private typingTimeout: any;
+    userName = '';
+    password = '';
+    confirmar = '';
 
-  private readonly MIN_LOADING_MS = 500;
-
-  constructor(
-    private fb: FormBuilder,
-    private router: Router,
-    private authService: AuthService,
-    private route: ActivatedRoute
-  ) {
-    this.loginForm = this.fb.group({
-      userName: ['', [Validators.required]],
-      password: ['', [Validators.required, Validators.minLength(4)]]
-    });
-  }
-
-  ngOnInit(): void {
-    this.iniciarEfectoTipeoLoop();
-  }
-
-  ngOnDestroy(): void {
-    if (this.typingTimeout) {
-      clearTimeout(this.typingTimeout);
-    }
-  }
-
-  private iniciarEfectoTipeoLoop(): void {
-    let index = 0;
-
-    const escribir = () => {
-      if (index <= this.textoCompleto.length) {
-        this.tituloTipeado.set(this.textoCompleto.substring(0, index));
-        index++;
-        this.typingTimeout = setTimeout(escribir, 60);
-      } else {
-        this.typingTimeout = setTimeout(() => {
-          index = 0;
-          escribir();
-        }, 3000);
-      }
-    };
-
-    escribir();
-  }
-
-  toggleModo(): void {
-    this.esModoRegistro.set(!this.esModoRegistro());
-    this.errorMessage.set('');
-    this.successMessage.set('');
-  }
-
-  private hideLoadingSmooth(startTime: number): void {
-    const elapsed = Date.now() - startTime;
-    const remaining = Math.max(this.MIN_LOADING_MS - elapsed, 0);
-    setTimeout(() => this.isLoading.set(false), remaining);
-  }
-
-  onSubmit(): void {
-    if (this.loginForm.invalid) {
-      this.loginForm.markAllAsTouched();
-      return;
+    volver(): void {
+        this.router.navigate(['/home']);
     }
 
-    this.isLoading.set(true);
-    this.errorMessage.set('');
-    this.successMessage.set('');
+    cambiarModo(modo: Modo): void {
+        this.modo.set(modo);
+        this.error.set('');
+        this.info.set('');
+        this.password = '';
+        this.confirmar = '';
+    }
 
-    const credentials = this.loginForm.value;
-    const startTime = Date.now();
+    enviar(): void {
+        if (this.modo() === 'login') {
+            this.entrar();
+        } else {
+            this.registrar();
+        }
+    }
 
-    if (this.esModoRegistro()) {
-      this.authService.registro(credentials)
-        .pipe(finalize(() => this.hideLoadingSmooth(startTime)))
-        .subscribe({
-          next: () => {
-            this.successMessage.set('¡Usuario creado con éxito! Ya podés ingresar.');
-            this.esModoRegistro.set(false);
-            this.loginForm.reset();
-          },
-          error: (err) => {
-            this.errorMessage.set(
-              err.name === 'TimeoutError'
-                ? 'El servidor no respondió a tiempo. Intentá de nuevo.'
-                : (err.error?.mensaje || 'Error al registrar el usuario.')
-            );
-          }
-        });
-    } else {
-      this.authService.login(credentials)
-        .pipe(finalize(() => this.hideLoadingSmooth(startTime)))
-        .subscribe({
-          next: (res) => {
-            if (res.token) {
-              localStorage.setItem('jwt_token', res.token);
-              localStorage.setItem('user_role', res.rol ?? '');
-            }
+    // Si venía de una pantalla protegida (ej. /devocional), vuelve ahí.
+    // Si no: el ADMIN va al panel y el resto al inicio.
+    private destinoTrasLogin(): string {
+        const pedido = this.route.snapshot.queryParamMap.get('returnUrl');
+        if (pedido && pedido.startsWith('/') && !pedido.startsWith('//')) {
+            return pedido;
+        }
+        return this.auth.isAdmin() ? '/admin/recursos' : '/home';
+    }
 
-            const esAdmin = res.rol === 'ADMIN' || res.rol === 'ROLE_ADMIN';
-            this.router.navigate([esAdmin ? '/admin/usuarios' : '/home']);
-          },
-          error: (err) => {
-            this.errorMessage.set(
-              err.name === 'TimeoutError'
-                ? 'El servidor no respondió a tiempo. Intentá de nuevo.'
-                : (err.error?.mensaje || 'Usuario o contraseña incorrectos.')
-            );
-          }
+    private entrar(): void {
+        this.error.set('');
+        this.info.set('');
+        this.cargando.set(true);
+        this.auth.login({ userName: this.userName, password: this.password }).subscribe({
+            next: () => this.router.navigateByUrl(this.destinoTrasLogin()),
+            error: e => {
+                this.cargando.set(false);
+                this.error.set(mensajeError(e));
+            },
         });
     }
-  }
+
+    private registrar(): void {
+        this.error.set('');
+        if (this.userName.trim().length < 3) {
+            this.error.set('El usuario debe tener al menos 3 caracteres.');
+            return;
+        }
+        if (this.password.length < 8) {
+            this.error.set('La contraseña debe tener al menos 8 caracteres.');
+            return;
+        }
+        if (this.password !== this.confirmar) {
+            this.error.set('Las contraseñas no coinciden.');
+            return;
+        }
+
+        this.cargando.set(true);
+        this.auth.registro({ userName: this.userName.trim(), password: this.password }).subscribe({
+            next: () => {
+                this.cargando.set(false);
+                this.userName = this.userName.trim();
+                this.password = '';
+                this.confirmar = '';
+                this.modo.set('login');
+                this.info.set('Cuenta creada. Ahora iniciá sesión.');
+            },
+            error: e => {
+                this.cargando.set(false);
+                this.error.set(mensajeError(e));
+            },
+        });
+    }
 }

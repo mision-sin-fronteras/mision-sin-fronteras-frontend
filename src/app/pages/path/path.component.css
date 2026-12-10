@@ -1,0 +1,4 @@
+.page { max-width: 760px; padding-top: 16px; }
+.lesson { padding: 16px 18px; transition: transform 0.15s, border-color 0.15s; }
+.lesson:hover { transform: translateY(-2px); border-color: var(--ac); }
+.lesson b { font-size: 17px; line-height: 1.3; }

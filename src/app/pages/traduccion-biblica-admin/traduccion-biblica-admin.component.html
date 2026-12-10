@@ -1,0 +1,46 @@
+<main class="page wide">
+  <app-admin-menu />
+  <h1>Traducciones bíblicas</h1>
+
+  <div class="card">
+    <b>{{ form().traduccionId ? 'Editar' : 'Nuevo' }}</b>
+    <label class="fld">Idioma<select class="input" [ngModel]="form().idioma?.idiomaId" (ngModelChange)="setRel('idioma', idiomas(), 'idiomaId', $event)">
+      <option [ngValue]="undefined">—</option>
+      @for (o of idiomas(); track o.idiomaId) { <option [ngValue]="o.idiomaId">{{ o.nombre }}</option> }
+    </select></label>
+    <label class="fld">Nombre<input class="input" [ngModel]="form().nombre" (ngModelChange)="set('nombre', $event)" /></label>
+    <label class="fld">Abreviatura<input class="input" [ngModel]="form().abreviatura" (ngModelChange)="set('abreviatura', $event)" /></label>
+    <label class="fld">Descripción<textarea class="input" rows="6" [ngModel]="form().descripcion" (ngModelChange)="set('descripcion', $event)"></textarea></label>
+    <label class="fld">Proveedor<input class="input" [ngModel]="form().proveedor" (ngModelChange)="set('proveedor', $event)" /></label>
+    <label class="fld">Código externo<input class="input" [ngModel]="form().codigoExterno" (ngModelChange)="set('codigoExterno', $event)" /></label>
+    <label class="fld">URL de la fuente<input class="input" [ngModel]="form().urlFuente" (ngModelChange)="set('urlFuente', $event)" /></label>
+    <label class="fld">Licencia<input class="input" [ngModel]="form().licencia" (ngModelChange)="set('licencia', $event)" /></label>
+    <label class="chk"><input type="checkbox" [ngModel]="form().activo" (ngModelChange)="set('activo', $event)" /> Activo</label>
+    @if (error()) { <p class="err">{{ error() }}</p> }
+    <div class="row">
+      <button class="btn" (click)="guardar()">Guardar</button>
+      @if (form().traduccionId) { <button class="btn s" (click)="nuevo()">Cancelar</button> }
+    </div>
+  </div>
+
+  <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Nombre</th><th>Abrev.</th><th>Idioma</th><th>Proveedor</th><th>Activo</th><th></th></tr></thead>
+      <tbody>
+        @for (r of items(); track r.traduccionId) {
+          <tr>
+            <td>{{ r.nombre }}</td>
+            <td>{{ r.abreviatura }}</td>
+            <td>{{ r.idioma?.nombre }}</td>
+            <td>{{ r.proveedor }}</td>
+            <td>{{ r.activo ? '✓' : '—' }}</td>
+            <td class="acc">
+              <button class="btn s sm" (click)="editar(r)">✏️</button>
+              <button class="btn s sm" (click)="quitar(r)">🚫</button>
+            </td>
+          </tr>
+        } @empty { <tr><td [attr.colspan]="6" class="mu">Sin registros</td></tr> }
+      </tbody>
+    </table>
+  </div>
+</main>

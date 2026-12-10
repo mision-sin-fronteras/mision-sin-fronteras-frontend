@@ -1,0 +1,47 @@
+<main class="page wide">
+  <app-admin-menu />
+  <h1>Idiomas</h1>
+  <button class="btn s" [disabled]="importando()" (click)="importar()">
+    {{ importando() ? 'Importando…' : '⬇ Importar idiomas' }}
+</button>
+@if (resultado(); as r) {
+    <p class="mu">
+        {{ r.idiomasNuevos }} idiomas nuevos · {{ r.asociacionesNuevas }} asociaciones país-idioma nuevas · {{ r.asociacionesExistentes }} ya existían
+    </p>
+}
+
+  <div class="card">
+    <b>{{ form().idiomaId ? 'Editar' : 'Nuevo' }}</b>
+    <label class="fld">Nombre (ej. Hindi)<input class="input" [ngModel]="form().nombre" (ngModelChange)="set('nombre', $event)" /></label>
+    <label class="fld">Nombre nativo (ej. हिन्दी)<input class="input" [ngModel]="form().nombreNativo" (ngModelChange)="set('nombreNativo', $event)" /></label>
+    <label class="fld">Código ISO (ej. hi)<input class="input" [ngModel]="form().codigoIso" (ngModelChange)="set('codigoIso', $event)" /></label>
+    <label class="fld">Código BCP47 (ej. hi-IN)<input class="input" [ngModel]="form().codigoBcp47" (ngModelChange)="set('codigoBcp47', $event)" /></label>
+    <label class="chk"><input type="checkbox" [ngModel]="form().activo" (ngModelChange)="set('activo', $event)" /> Activo</label>
+    @if (error()) { <p class="err">{{ error() }}</p> }
+    <div class="row">
+      <button class="btn" (click)="guardar()">Guardar</button>
+      @if (form().idiomaId) { <button class="btn s" (click)="nuevo()">Cancelar</button> }
+    </div>
+  </div>
+
+  <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Nombre</th><th>Nativo</th><th>ISO</th><th>BCP47</th><th>Activo</th><th></th></tr></thead>
+      <tbody>
+        @for (r of items(); track r.idiomaId) {
+          <tr>
+            <td>{{ r.nombre }}</td>
+            <td>{{ r.nombreNativo }}</td>
+            <td>{{ r.codigoIso }}</td>
+            <td>{{ r.codigoBcp47 }}</td>
+            <td>{{ r.activo ? '✓' : '—' }}</td>
+            <td class="acc">
+              <button class="btn s sm" (click)="editar(r)">✏️</button>
+              <button class="btn s sm" (click)="quitar(r)">🚫</button>
+            </td>
+          </tr>
+        } @empty { <tr><td [attr.colspan]="6" class="mu">Sin registros</td></tr> }
+      </tbody>
+    </table>
+  </div>
+</main>

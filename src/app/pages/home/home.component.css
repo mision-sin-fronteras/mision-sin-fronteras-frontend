@@ -1,205 +1,46 @@
-.section {
-  padding: 64px 24px;
-  scroll-margin-top: 64px; 
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start; 
+.hero {
+    min-height: 300px;
+    margin-top: 8px;
+    padding: 40px 32px;
+    display: flex;
+    align-items: center;
+    border-radius: 24px;
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(11, 37, 87, 0.92) 0%, rgba(11, 37, 87, 0.55) 60%, rgba(11, 37, 87, 0.2) 100%),
+        url('/assets/hero.jpg') center / cover no-repeat,
+        var(--card);
 }
 
-.section--hero {
-  padding: 0; 
-  scroll-margin-top: 0;
+.hero-text { max-width: 480px; }
+.hero h1 { font-size: clamp(30px, 5vw, 44px); margin-bottom: 10px; }
+.hero p { margin-bottom: 22px; font-size: 17px; opacity: 0.85; }
+
+.verse {
+    margin-top: 18px;
+    padding: 20px 24px;
+    border: 1px solid var(--ln);
+    border-radius: var(--radius);
+    background: var(--sf);
+    box-shadow: var(--shadow);
 }
+.verse .label { color: var(--ac); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; }
+.verse p { margin: 6px 0; font-size: 19px; font-weight: 600; line-height: 1.5; }
+.verse small { color: var(--mu); font-weight: 700; }
 
-.section--highlight {
-  padding: 0; 
+.cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.cat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 22px 12px;
+    border: 1px solid var(--ln);
+    border-radius: var(--radius);
+    background: var(--sf);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: transform 0.15s, border-color 0.15s;
 }
-
-.section--ubicacion {
-  padding: 0; 
-  align-items: center;
-  margin-top: 50px;
-  padding: 124px 24px;
-}
-
-.section__title-img {
-  display: block;
-  max-width: min(90%, 480px);
-  width: 100%;
-  height: auto;
-  margin: 0 0 32px; 
-}
-
-.section__text {
-  max-width: 780px;
-}
-
-.section__text p {
-  margin: 0 0 20px;
-  line-height: 1.6;
-}
-
-.section__text p:last-child {
-  margin-bottom: 0;
-}
-
-
-/* Seccion principal con el fondo "Rompe" */
-.section--predicadores {
-  background: url('/cielo_techo.jpeg') center/cover no-repeat;
-  padding: 80px 24px;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.orador-wrapper {
-  max-width: 950px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
-}
-
-/* Superposición exacta de las 3 capas */
-.orador__composition {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 1fr;
-  width: 100%;
-}
-
-.layer {
-  grid-area: 1 / 1;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  /* Fusión de negros en caso de usar JPEGs en lugar de PNGs transparentes */
-  mix-blend-mode: screen; 
-}
-
-/* Biografía estilizada debajo de la gráfica */
-.orador__bio-container {
-  max-width: 800px;
-  text-align: center;
-  padding: 0 16px;
-}
-
-.orador__bio {
-  color: #ffffff;
-  font-size: 1.15rem;
-  line-height: 1.7;
-  margin: -20px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8);
-}
-
-/* Animaciones escalonadas (Secuencia 00:00 -> 00:04) */
-.layer--bg {
-  animation: fadeInScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.layer--person {
-  opacity: 0;
-  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
-}
-
-.layer--title {
-  opacity: 0;
-  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
-}
-
-.orador__bio-container {
-  opacity: 0;
-  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
-}
-
-/* Keyframes */
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* --- Sección "Quiénes somos" con video de fondo --- */
-.quienes-somos {
-  position: relative;
-  overflow: hidden;
-  padding: 90px 24px;
-  align-items: center;
-}
-
-.quienes-somos__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-}
-
-.quienes-somos__overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: rgba(0, 0, 0, 0.6); /* ajustá la opacidad si el texto no se lee bien */
-}
-
-.quienes-somos__content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-.section__title-img {
-  display: flex;
-  margin-bottom: 32px;    /* Espacio entre la imagen del título y los textos */
-}
-
-.section__text {
-  max-width: 800px;       /* Evita que el texto se estire demasiado en pantallas grandes de PC, mejorando la lectura */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;              /* Esto agrega espacio entre los párrafos automáticamente */
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-  .section--predicadores {
-    padding: 48px 16px;
-  }
-
-  .orador__bio {
-    font-size: 1rem;
-  }
-
-  .section--ubicacion {
-    padding: 74px 24px;
-  }
-
-  .quienes-somos {
-    padding: 40px 24px; 
-  }
-}
+.cat span { font-size: 30px; }
+.cat:hover { border-color: var(--ac); transform: translateY(-2px); }

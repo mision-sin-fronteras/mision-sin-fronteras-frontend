@@ -1,151 +1,37 @@
-<div class="usuarios-admin">
-  <div class="header-admin">
-    <h1>Usuarios registrados</h1>
-    <div class="stats-container">
-      <div class="stat-card acreditados">
-        <span class="stat-label">Ya Acreditados</span>
-        <span class="stat-value">{{ totalAcreditados() }}</span>
-      </div>
-      <div class="stat-card no-acreditados">
-        <span class="stat-label">No Acreditados</span>
-        <span class="stat-value">{{ totalNoAcreditados() }}</span>
-      </div>
-      <div>
-        <button 
-      class="btn-export-excel" 
-      (click)="exportarExcel()" 
-      [disabled]="cargandoExcel()"
-      title="Exportar listado a Excel">
-      @if (cargandoExcel()) {
-        <span class="spinner"></span>
-        <span>Exportando...</span>
-      } @else {
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <path d="M8 13h2"/>
-          <path d="M8 17h8"/>
-          <path d="M14 13h2"/>
-        </svg>
-        <span>Exportar</span>
-      }
-    </button>
-      </div>
+<main class="page wide">
+  <app-admin-menu />
+  <h1>Usuarios</h1>
+
+  <div class="card">
+    <b>{{ form().usuarioId ? 'Editar' : 'Nuevo' }}</b>
+    <label class="fld">Nombre<input class="input" [ngModel]="form().nombre" (ngModelChange)="set('nombre', $event)" /></label>
+    <label class="fld">Email<input class="input" [ngModel]="form().email" (ngModelChange)="set('email', $event)" /></label>
+    <label class="fld">Rol (ej. ADMIN)<input class="input" [ngModel]="form().rol" (ngModelChange)="set('rol', $event)" /></label>
+    <label class="chk"><input type="checkbox" [ngModel]="form().activo" (ngModelChange)="set('activo', $event)" /> Activo</label>
+    @if (error()) { <p class="err">{{ error() }}</p> }
+    <div class="row">
+      <button class="btn" (click)="guardar()">Guardar</button>
+      @if (form().usuarioId) { <button class="btn s" (click)="nuevo()">Cancelar</button> }
     </div>
   </div>
 
-  <!-- RESTO DEL CÓDIGO (FORMULARIO, TABLA, ETC.) -->
-  <!-- FORMULARIO DE FILTROS -->
-  <form [formGroup]="filtroForm" class="filtros">
-    <div class="field">
-      <input type="text" formControlName="nombreCompleto" placeholder="Nombre completo" />
-    </div>
-
-    <div class="field">
-      <input type="number" formControlName="dni" placeholder="DNI" />
-    </div>
-
-    <div class="field">
-      <input type="text" formControlName="localidad" placeholder="Localidad" />
-    </div>
-
-    <div class="field">
-      <select formControlName="estado">
-        <option value="">Todos los estados</option>
-        @for (estado of estados; track estado) {
-          <option [value]="estado">{{ estado }}</option>
-        }
-      </select>
-    </div>
-
-    <!-- FILTRO: Ordenar por -->
-    <div class="field">
-      <select formControlName="orden">
-        <option value="" disabled selected>Ordenar por</option>
-        @for (opcion of opcionesOrden; track opcion.value) {
-          <option [value]="opcion.value">{{ opcion.label }}</option>
-        }
-      </select>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="btn-limpiar" (click)="limpiarFiltros()" [disabled]="isLoading()">Limpiar</button>
-    </div>
-  </form>
-
-  @if (errorMessage()) {
-    <div class="error-banner">
-      {{ errorMessage() }}
-    </div>
-  }
-
-  @if (isLoading()) {
-    <div class="loading">
-      <div class="spinner"></div>
-      <span>Buscando...</span>
-    </div>
-  }
-
-  @if (!isLoading()) {
-    @if (usuarios().length > 0) {
-      <div class="tabla-responsive">
-        <table class="tabla-usuarios">
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>DNI</th>
-              <th>Provincia</th>
-              <th>Estado</th>
-              <th>Iglesia</th>
-              <th>Cond. alim.</th>
-              <th>Observaciones</th>
-              <!--th>Acción</th-->
-            </tr>
-          </thead>
-          <tbody>
-            @for (usuario of usuarios(); track usuario.dni) {
-              <tr>
-                <td>{{ usuario.nombreCompleto }}</td>
-                <td>{{ usuario.dni }}</td>
-                <td>{{ usuario.provincia }}</td>
-                <td>{{ usuario.estado }}</td>
-                <td>{{ usuario.iglesia }}</td>
-                <td>{{ usuario.condicionAlimenticia ? 'Si' : 'No' }}</td>
-                <td>{{ usuario.observaciones }}</td>
-                <!--td class="acciones">
-                  @if (usuario.estado == EstadoTransaccion.NO_ACREDITADO) {
-                    <button
-                      type="button"
-                      class="btn-acreditar"
-                      (click)="acreditarUsuario(usuario)"
-                    >
-                      Acreditar
-                    </button>
-                  }
-                 
-                  
-                </td-->
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-    } @else {
-      <p class="sin-resultados">
-        No se encontraron usuarios con esos filtros.
-      </p>
-    }
-  }
-
-  @if (totalPaginas() > 1) {
-    <div class="paginacion">
-      <button (click)="paginaAnterior()" [disabled]="paginaActual() === 0 || isLoading()">
-        Anterior
-      </button>
-      <span>Página {{ paginaActual() + 1 }} de {{ totalPaginas() }} ({{ totalElementos() }} resultados)</span>
-      <button (click)="paginaSiguiente()" [disabled]="paginaActual() >= totalPaginas() - 1 || isLoading()">
-        Siguiente
-      </button>
-    </div>
-  }
-</div>
+  <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Nombre</th><th>Email</th><th>Rol</th><th>Activo</th><th></th></tr></thead>
+      <tbody>
+        @for (r of items(); track r.usuarioId) {
+          <tr>
+            <td>{{ r.nombre }}</td>
+            <td>{{ r.email }}</td>
+            <td>{{ r.rol }}</td>
+            <td>{{ r.activo ? '✓' : '—' }}</td>
+            <td class="acc">
+              <button class="btn s sm" (click)="editar(r)">✏️</button>
+              <button class="btn s sm" (click)="quitar(r)">🗑️</button>
+            </td>
+          </tr>
+        } @empty { <tr><td [attr.colspan]="5" class="mu">Sin registros</td></tr> }
+      </tbody>
+    </table>
+  </div>
+</main>

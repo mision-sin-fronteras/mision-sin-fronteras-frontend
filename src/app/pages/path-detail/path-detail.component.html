@@ -1,0 +1,24 @@
+@if (actual(); as r) {
+  <main class="page">
+    <a routerLink="/path" class="mu">← {{ i18n.nav()[1] }}</a>
+    <h2>{{ indice() + 1 }} / {{ lista().length }}</h2>
+    <h1>{{ r.titulo }}</h1>
+    <div class="tags">
+    @if (r.categoria?.catNombre) { <span class="badge">{{ r.categoria?.catNombre }}</span> }
+    <span class="badge green">{{ r.idioma?.nombre }}</span>
+</div>
+    @if (r.referenciaExterna) { <div class="vbox"><small style="margin:0">{{ r.referenciaExterna.toUpperCase() }}</small></div> }
+    @if (r.urlImagen) { <img class="cover" [src]="r.urlImagen" alt="" /> }
+    @for (p of parrafos(); track $index) { <p>{{ p }}</p> }
+    @if (r.fuente || r.licencia) {
+      <p class="mu">{{ i18n.t('source') }}: {{ r.fuente }} {{ r.licencia ? '· ' + r.licencia : '' }}</p>
+    }
+    <button class="btn s full" (click)="session.marcarLeido(r.recursoId!)">
+      {{ session.leidos().includes(r.recursoId!) ? '✓ ' : '' }}{{ i18n.t('read') }}
+    </button>
+    <div class="row">
+      @if (anterior(); as a) { <a class="btn s" [routerLink]="['/path', a.recursoId]">← {{ i18n.t('back') }}</a> }
+      @if (siguiente(); as n) { <a class="btn" [routerLink]="['/path', n.recursoId]">{{ i18n.t('next') }} →</a> }
+    </div>
+  </main>
+}

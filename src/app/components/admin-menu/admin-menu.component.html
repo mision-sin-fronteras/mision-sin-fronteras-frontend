@@ -1,0 +1,4 @@
+<div class="chips">
+  <a class="chip" routerLink="/home">← Sitio</a>
+  @for (l of links; track l.path) { <a class="chip" [routerLink]="l.path" routerLinkActive="on">{{ l.label }}</a> }
+</div>

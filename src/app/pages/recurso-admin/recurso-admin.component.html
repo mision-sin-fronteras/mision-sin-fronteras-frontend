@@ -1,0 +1,57 @@
+<main class="page wide">
+  <app-admin-menu />
+  <h1>Recursos</h1>
+
+  <div class="card">
+    <b>{{ form().recursoId ? 'Editar' : 'Nuevo' }}</b>
+    <label class="fld">Idioma<select class="input" [ngModel]="form().idioma?.idiomaId" (ngModelChange)="setRel('idioma', idiomas(), 'idiomaId', $event)">
+      <option [ngValue]="undefined">—</option>
+      @for (o of idiomas(); track o.idiomaId) { <option [ngValue]="o.idiomaId">{{ o.nombre }}</option> }
+    </select></label>
+    <label class="fld">Tipo de recurso<select class="input" [ngModel]="form().tipoRecurso?.tipoRecursoId" (ngModelChange)="setRel('tipoRecurso', tipos(), 'tipoRecursoId', $event)">
+      <option [ngValue]="undefined">—</option>
+      @for (o of tipos(); track o.tipoRecursoId) { <option [ngValue]="o.tipoRecursoId">{{ o.tipoNombre }}</option> }
+    </select></label>
+    <label class="fld">Categoría (opcional)<select class="input" [ngModel]="form().categoria?.categoriaId" (ngModelChange)="setRel('categoria', categorias(), 'categoriaId', $event)">
+      <option [ngValue]="undefined">—</option>
+      @for (o of categorias(); track o.categoriaId) { <option [ngValue]="o.categoriaId">{{ o.catNombre }}</option> }
+    </select></label>
+    <label class="fld">Título<input class="input" [ngModel]="form().titulo" (ngModelChange)="set('titulo', $event)" /></label>
+    <label class="fld">Descripción / texto (devocional o versículo)<textarea class="input" rows="6" [ngModel]="form().descripcion" (ngModelChange)="set('descripcion', $event)"></textarea></label>
+    <label class="fld">Referencia (ej. Juan 3:16)<input class="input" [ngModel]="form().referenciaExterna" (ngModelChange)="set('referenciaExterna', $event)" /></label>
+    <label class="fld">URL del contenido (video, etc.)<input class="input" [ngModel]="form().urlContenido" (ngModelChange)="set('urlContenido', $event)" /></label>
+    <label class="fld">URL de la imagen<input class="input" [ngModel]="form().urlImagen" (ngModelChange)="set('urlImagen', $event)" /></label>
+    <label class="fld">Fuente<input class="input" [ngModel]="form().fuente" (ngModelChange)="set('fuente', $event)" /></label>
+    <label class="fld">Licencia<input class="input" [ngModel]="form().licencia" (ngModelChange)="set('licencia', $event)" /></label>
+    <label class="fld">Estado<select class="input" [ngModel]="form().estado" (ngModelChange)="set('estado', $event)">
+      @for (e of estados; track e) { <option [ngValue]="e">{{ e }}</option> }
+    </select></label>
+    @if (error()) { <p class="err">{{ error() }}</p> }
+    <div class="row">
+      <button class="btn" (click)="guardar()">Guardar</button>
+      @if (form().recursoId) { <button class="btn s" (click)="nuevo()">Cancelar</button> }
+    </div>
+  </div>
+
+  <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Título</th><th>Tipo</th><th>Idioma</th><th>Categoría</th><th>Estado</th><th></th></tr></thead>
+      <tbody>
+        @for (r of items(); track r.recursoId) {
+          <tr>
+            <td>{{ r.titulo }}</td>
+            <td>{{ r.tipoRecurso?.tipoNombre }}</td>
+            <td>{{ r.idioma?.nombre }}</td>
+            <td>{{ r.categoria?.catNombre }}</td>
+            <td>{{ r.estado }}</td>
+            <td class="acc">
+              <button class="btn s sm" (click)="editar(r)">✏️</button>
+              <button class="btn s sm" (click)="quitar(r)">🗑️</button>
+              @if (r.estado !== 'PUBLICADO') { <button class="btn s sm" (click)="publicar(r)">📢</button> }
+            </td>
+          </tr>
+        } @empty { <tr><td [attr.colspan]="6" class="mu">Sin registros</td></tr> }
+      </tbody>
+    </table>
+  </div>
+</main>

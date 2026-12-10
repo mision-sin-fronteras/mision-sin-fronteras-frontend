@@ -1,0 +1,98 @@
+<main class="page notas">
+
+    <aside class="lista">
+        <button class="btn full" type="button" (click)="nueva()">＋ {{ i18n.t('newNote') }}</button>
+        <input class="input" type="search" [placeholder]="i18n.t('searchNotes')"
+               [ngModel]="busqueda()" (ngModelChange)="busqueda.set($event)" />
+        <ul>
+            @for (n of notas(); track n.id) {
+                <li>
+                    <button type="button" class="item" [class.on]="n.id === activaId()" (click)="abrir(n)">
+                        <b>{{ n.titulo || i18n.t('untitled') }}</b>
+                        <span>{{ resumen(n) }}</span>
+                        <small>{{ n.modificada | date: 'dd/MM/yyyy HH:mm' }}</small>
+                    </button>
+                </li>
+            } @empty {
+                <li class="mu vacio">{{ i18n.t('noNotes') }}</li>
+            }
+        </ul>
+    </aside>
+
+    <section class="hoja" [hidden]="!activaId()">
+
+        <div class="barra" role="toolbar" aria-label="Formato">
+            <div class="grupo">
+                <button type="button" title="Deshacer" (mousedown)="$event.preventDefault()" (click)="exec('undo')">↶</button>
+                <button type="button" title="Rehacer" (mousedown)="$event.preventDefault()" (click)="exec('redo')">↷</button>
+            </div>
+
+            <div class="grupo">
+                <select title="Tipo de letra" (change)="exec('fontName', valorDe($event))">
+                    <option value="" selected disabled>Fuente</option>
+                    @for (f of fuentes; track f) { <option [value]="f" [style.font-family]="f">{{ f }}</option> }
+                </select>
+                <select title="Tamaño" (change)="exec('fontSize', valorDe($event))">
+                    <option value="" selected disabled>Tamaño</option>
+                    @for (t of tamanos; track t.valor) { <option [value]="t.valor">{{ t.nombre }}</option> }
+                </select>
+            </div>
+
+            <div class="grupo">
+                <button type="button" title="Negrita" (mousedown)="$event.preventDefault()" (click)="exec('bold')"><b>B</b></button>
+                <button type="button" title="Cursiva" (mousedown)="$event.preventDefault()" (click)="exec('italic')"><i>I</i></button>
+                <button type="button" title="Subrayado" (mousedown)="$event.preventDefault()" (click)="exec('underline')"><u>U</u></button>
+                <button type="button" title="Tachado" (mousedown)="$event.preventDefault()" (click)="exec('strikeThrough')"><s>S</s></button>
+            </div>
+
+            <div class="grupo">
+                <label class="color" title="Color de letra">
+                    <span class="a">A</span>
+                    <input type="color" value="#0f1b3d" (change)="exec('foreColor', valorDe($event))" />
+                </label>
+                <label class="color" title="Resaltar">
+                    <span class="marca">🖍</span>
+                    <input type="color" value="#fde68a" (change)="exec('hiliteColor', valorDe($event))" />
+                </label>
+            </div>
+
+            <div class="grupo">
+                <button type="button" title="Alinear a la izquierda" (mousedown)="$event.preventDefault()" (click)="exec('justifyLeft')">⇤</button>
+                <button type="button" title="Centrar" (mousedown)="$event.preventDefault()" (click)="exec('justifyCenter')">↔</button>
+                <button type="button" title="Alinear a la derecha" (mousedown)="$event.preventDefault()" (click)="exec('justifyRight')">⇥</button>
+            </div>
+
+            <div class="grupo">
+                <button type="button" title="Título" (mousedown)="$event.preventDefault()" (click)="exec('formatBlock', 'h2')">H</button>
+                <button type="button" title="Lista con viñetas" (mousedown)="$event.preventDefault()" (click)="exec('insertUnorderedList')">•</button>
+                <button type="button" title="Lista numerada" (mousedown)="$event.preventDefault()" (click)="exec('insertOrderedList')">1.</button>
+                <button type="button" title="Cita" (mousedown)="$event.preventDefault()" (click)="exec('formatBlock', 'blockquote')">❝</button>
+                <button type="button" title="Quitar formato" (mousedown)="$event.preventDefault()" (click)="exec('removeFormat')">⌫</button>
+            </div>
+        </div>
+
+        <input class="titulo" dir="auto" [placeholder]="i18n.t('untitled')"
+               [ngModel]="titulo()" (ngModelChange)="alCambiarTitulo($event)" />
+
+        <div #editor class="editor" dir="auto" contenteditable="true" spellcheck="true"
+             [attr.data-placeholder]="i18n.t('writeHere')"
+             (input)="alEscribir()" (paste)="pegar($event)"></div>
+
+        @if (error()) { <p class="err">{{ error() }}</p> }
+
+        <footer class="pie">
+            <span class="mu">{{ palabras() }} {{ i18n.t('words') }} · {{ estado() === 'guardado' ? '✓ ' + i18n.t('saved') : i18n.t('saving') }}</span>
+            <span class="acciones">
+                <button type="button" class="btn s sm" (click)="exportar()">⬇ .txt</button>
+                <button type="button" class="btn s sm" (click)="eliminar()">🗑 {{ i18n.t('deleteNote') }}</button>
+            </span>
+        </footer>
+    </section>
+
+    @if (!activaId()) {
+        <section class="vacio-hoja">
+            <p>✍️</p>
+            <p class="mu">{{ i18n.t('noNotes') }}</p>
+        </section>
+    }
+</main>

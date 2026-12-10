@@ -1,0 +1,9 @@
+<main class="page">
+  <h1>{{ i18n.nav()[2] }}</h1>
+  @for (v of versiculos(); track v.recursoId) {
+    <div class="card">
+      <div class="vbox" style="margin-top:0">“{{ v.descripcion }}”<small>{{ v.referenciaExterna?.toUpperCase() }}</small></div>
+      <button class="btn wa full" (click)="compartir(v)">💬 {{ i18n.t('share') }}</button>
+    </div>
+  } @empty { <p class="mu">{{ i18n.t('empty') }}</p> }
+</main>

@@ -1,75 +1,43 @@
- <app-hero
-    id="inicio"
-    backgroundImageSrc="/cielo_techo2.png"
-    wordmarkSrc="/rompe_2026.png"
-    wordmarkAlt="Rompe '2026"
-  />
-
-  <app-highlight
-    scriptImgSrc="/crecer-y-multiplicar.png"
-  />
-
-  <app-info-evento />
-
-  <app-orador
-    nombre="Fernando"
-    apellido="Altare"
-    bio="Fernando es pastor de la Iglesia Brazos Abiertos en Santa Fe, Argentina. Con más de 22 años de experiencia trabajando con jóvenes, se ha formado ministerialmente en Estados Unidos y Singapur. Actualmente capacita líderes juveniles y participa como orador en distintos países de Latinoamérica."
-    personaImg="/oradores/fernando-recorte.png"
-    nombreImg="/oradores/nombre-texto.png"
-  />
-
-<section id="sobre-nosotros" class="section quienes-somos">
-  <video
-  #videoBackground
-  class="quienes-somos__video"
-  autoplay
-  loop
-  muted
-  playsinline
-  preload="auto"
-  poster="/poster_quienes_somos.jpg"
-  aria-hidden="true"
->
-  <!-- El navegador móvil solo descargará este -->
-  <source src="/quienes_somos_mobile.mp4" media="(max-width: 600px)" type="video/mp4" />
-  
-  <!-- El navegador de escritorio descargará este -->
-  <source src="/quienes_somos.mp4" type="video/mp4" />
-</video>
-
-  <div class="quienes-somos__overlay"></div>
-
-  <div class="quienes-somos__content">
-      <img
-        class="section__title-img"
-        src="/3-quienes-somos.png"
-        alt="¿Quiénes somos?"
-      />
-
-      <div class="section__text">
-        <p>
-          <strong>JVNS</strong> es el grupo de jóvenes de la
-          <strong>Iglesia Vida con Propósito</strong> , en Villa Carlos Paz, Córdoba, Argentina. Somos amigos, amamos a Jesús y queremos que otros también puedan conocerlo.
-        </p>
-        <p>
-          <strong>ROMPE</strong>  nace inspirado en <strong>Marcos 2:1-5</strong> cuando cuatro amigos llevaron a un paralítico hasta Jesús. Ellos sabían dónde estaba Jesús y estaban convencidos de que Él podía transformar la vida de su amigo. Cuando la multitud se convirtió en un obstáculo, no se detuvieron: rompieron el techo para acercarlo a Jesús
-        </p>
-        <p>
-          Queremos ser esa clase de jóvenes: una generación que sabe dónde está Jesús, que ama a sus amigos y que está dispuesta a 
-          <strong>romper obstáculos para mostrar el poder del Evangelio</strong>
-        </p>
-        <br>
-        <p>Nos encantaría compartir este día completo con vos 💙</p>
-      </div>
-    </div>
-  </section>
-
-<section id="ubicacion" class="section section--ubicacion">
-      <img
-        class="section__title-img"
-        src="/4-donde-nos-encontras.png"
-        alt="¿Dónde nos encontrás?"
-      />
-      <app-ubicacion />
+<main class="page">
+    <section class="hero">
+        <div class="hero-text">
+            <h1>{{ session.discreto() ? 'Daily Wisdom' : 'Misión Sin Fronteras' }}</h1>
+            <p>{{ i18n.t('heroSub') }}</p>
+            <a class="btn" routerLink="/path">{{ i18n.t('start') }} →</a>
+        </div>
     </section>
+
+    @if (versiculo(); as v) {
+        <section class="verse">
+            <span class="label">{{ i18n.t('vd') }}</span>
+            <p>“{{ v.descripcion }}”</p>
+            <small>{{ v.referenciaExterna }}</small>
+        </section>
+    }
+
+    <h2>{{ i18n.t('explore') }}</h2>
+    <div class="cats">
+        <a class="cat" routerLink="/path"><span>🕊️</span><b>{{ i18n.nav()[1] }}</b></a>
+        <a class="cat" routerLink="/verses"><span>📖</span><b>{{ i18n.nav()[2] }}</b></a>
+        <a class="cat" routerLink="/videos"><span>🎬</span><b>{{ i18n.nav()[3] }}</b></a>
+    </div>
+
+    <h2>{{ i18n.t('featured') }}</h2>
+    <div class="res-grid">
+        @for (r of destacados(); track r.recursoId) {
+            <a class="res-card" [routerLink]="['/path', r.recursoId]">
+                @if (r.urlImagen) { <img class="res-img" [src]="r.urlImagen" alt="" /> } @else { <div class="res-img">✝</div> }
+                <div class="res-body">
+                    <h3>{{ r.titulo }}</h3>
+                    <div class="tags">
+                        @if (r.categoria?.catNombre) { <span class="badge">{{ r.categoria?.catNombre }}</span> }
+                        <span class="badge green">{{ r.idioma?.nombre }}</span>
+                    </div>
+                    <span class="btn s">{{ i18n.t('detail') }}</span>
+                </div>
+            </a>
+        } @empty {
+            <p class="mu">{{ i18n.t('empty') }}</p>
+        }
+    </div>
+</main>

@@ -1,0 +1,20 @@
+<main class="page">
+    <h1>{{ i18n.nav()[3] }}</h1>
+    <div class="res-grid">
+        @for (v of videos(); track v.recursoId) {
+            <article class="res-card">
+                @if (v.urlImagen) { <img class="res-img" [src]="v.urlImagen" alt="" /> } @else { <div class="res-img">▶</div> }
+                <div class="res-body">
+                    <h3>{{ v.titulo }}</h3>
+                    <div class="tags">
+                        @if (v.categoria?.catNombre) { <span class="badge">{{ v.categoria?.catNombre }}</span> }
+                        <span class="badge green">{{ v.idioma?.nombre }}</span>
+                    </div>
+                    <a class="btn" [href]="v.urlContenido" target="_blank" rel="noopener">{{ i18n.t('watch') }}</a>
+                </div>
+            </article>
+        } @empty {
+            <p class="mu">{{ i18n.t('empty') }}</p>
+        }
+    </div>
+</main>

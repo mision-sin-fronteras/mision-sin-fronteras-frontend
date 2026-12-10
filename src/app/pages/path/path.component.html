@@ -1,0 +1,12 @@
+<main class="page">
+  <h1>{{ i18n.nav()[1] }}</h1>
+  <p class="mu">{{ i18n.t('pathSub') }}</p>
+  <div class="bar"><i [style.width.%]="progreso()"></i></div>
+  <p class="mu">{{ hechos() }}/{{ lista().length }}</p>
+  @for (r of lista(); track r.recursoId; let i = $index) {
+    <a class="card lesson" [routerLink]="['/path', r.recursoId]">
+      <div class="num" [class.ok]="session.leidos().includes(r.recursoId!)">{{ session.leidos().includes(r.recursoId!) ? '✓' : i + 1 }}</div>
+      <div><b>{{ r.titulo }}</b><span class="mu">{{ r.referenciaExterna }}</span></div>
+    </a>
+  } @empty { <p class="mu">{{ i18n.t('empty') }}</p> }
+</main>

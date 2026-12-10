@@ -1,0 +1,35 @@
+<main class="page wide">
+  <app-admin-menu />
+  <h1>Tipos de recurso</h1>
+
+  <div class="card">
+    <b>{{ form().tipoRecursoId ? 'Editar' : 'Nuevo' }}</b>
+    <label class="fld">Nombre (ej. Devocional, Versículo, Video)<input class="input" [ngModel]="form().tipoNombre" (ngModelChange)="set('tipoNombre', $event)" /></label>
+    <label class="fld">Descripción<textarea class="input" rows="6" [ngModel]="form().tipoDescripcion" (ngModelChange)="set('tipoDescripcion', $event)"></textarea></label>
+    <label class="chk"><input type="checkbox" [ngModel]="form().tipoActivo" (ngModelChange)="set('tipoActivo', $event)" /> Activo</label>
+    @if (error()) { <p class="err">{{ error() }}</p> }
+    <div class="row">
+      <button class="btn" (click)="guardar()">Guardar</button>
+      @if (form().tipoRecursoId) { <button class="btn s" (click)="nuevo()">Cancelar</button> }
+    </div>
+  </div>
+
+  <div class="scroll">
+    <table class="tbl">
+      <thead><tr><th>Nombre</th><th>Descripción</th><th>Activo</th><th></th></tr></thead>
+      <tbody>
+        @for (r of items(); track r.tipoRecursoId) {
+          <tr>
+            <td>{{ r.tipoNombre }}</td>
+            <td>{{ r.tipoDescripcion }}</td>
+            <td>{{ r.tipoActivo ? '✓' : '—' }}</td>
+            <td class="acc">
+              <button class="btn s sm" (click)="editar(r)">✏️</button>
+              <button class="btn s sm" (click)="quitar(r)">🚫</button>
+            </td>
+          </tr>
+        } @empty { <tr><td [attr.colspan]="4" class="mu">Sin registros</td></tr> }
+      </tbody>
+    </table>
+  </div>
+</main>

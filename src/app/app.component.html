@@ -1,10 +1,58 @@
-<app-navbar *ngIf="mostrarLayoutGeneral"></app-navbar>
+<div class="app-layout">
+    @if (showNav()) {
+        <header class="top-navbar">
+            <!-- Logo y Marca -->
+            <div class="nav-brand">
+                <div class="logo-icon">✝</div>
+                <span class="brand-text">{{ session.discreto() ? 'Daily Wisdom' : 'Misión Sin Fronteras' }}</span>
+            </div>
 
-<app-toast></app-toast>
+            <!-- Links de Navegación -->
+            <nav class="nav-links">
+                @for (l of links; track l.path) {
+                    @if (l.soloLogueado && !auth.isLoggedIn()) {
+                        <a class="off" role="link" aria-disabled="true" tabindex="0"
+                           (click)="avisar()" (keyup.enter)="avisar()">{{ texto(l) }}</a>
+                    } @else {
+                        <a [routerLink]="l.path" routerLinkActive="on">{{ texto(l) }}</a>
+                    }
+                }
+            </nav>
 
-<main class="main-content">
-  <router-outlet></router-outlet>
-  <app-social-bubbles />
-</main>
+            <!-- Acciones a la derecha (Idioma) -->
+            <div class="nav-actions">
+                <a class="lang-btn" routerLink="/welcome">
+                    🌐 {{ session.idioma()?.nombreNativo || session.idioma()?.nombre }}
+                </a>
+            </div>
+        </header>
+    }
 
-<app-footer *ngIf="mostrarLayoutGeneral"></app-footer>
+    <main class="content" [class.with-nav]="showNav()">
+        <div class="route-container">
+            <router-outlet />
+        </div>
+    </main>
+
+    <!-- EL AVISO AHORA ESTÁ ACÁ AFUERA, FLOTANDO SOBRE TODO -->
+    @if (aviso()) {
+        <div class="aviso" role="alert">
+            <div class="aviso-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <span class="aviso-text">{{ i18n.t('loginRequired') }}</span>
+            <div class="aviso-actions">
+                <button type="button" class="btn-login" (click)="irALogin()">{{ i18n.t('login') }}</button>
+                <button type="button" class="btn-close" (click)="cerrarAviso()" aria-label="Cerrar">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    }
+</div>

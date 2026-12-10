@@ -1,0 +1,14 @@
+<main class="page">
+  <h1>{{ i18n.nav()[4] }}</h1>
+  <p class="mu">{{ session.pais()?.nombre }} · {{ session.idioma()?.nombreNativo || session.idioma()?.nombre }}</p>
+  <a class="btn s full" routerLink="/welcome" (click)="session.limpiar()">🌐 {{ i18n.t('changeLang') }}</a>
+  <button class="btn s full" style="margin-top:10px" (click)="session.discreto.set(!session.discreto())">
+    🔒 {{ i18n.t('discreet') }}: {{ session.discreto() ? 'ON' : 'OFF' }}
+  </button>
+  @if (auth.isLoggedIn()) {
+    @if (auth.isAdmin()) { <a class="btn s full" style="margin-top:10px" routerLink="/admin/recursos">⚙ Admin</a> }
+    <button class="btn s full" style="margin-top:10px" (click)="auth.logout()">{{ i18n.t('logout') }}</button>
+  } @else {
+    <a class="btn s full" style="margin-top:10px" routerLink="/login">{{ i18n.t('login') }}</a>
+  }
+</main>
