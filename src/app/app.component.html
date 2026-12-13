@@ -21,6 +21,25 @@
 
             <!-- Acciones a la derecha (Idioma) -->
             <div class="nav-actions">
+                <button
+                    type="button"
+                    class="theme-switch"
+                    role="switch"
+                    [attr.aria-checked]="temaOscuro()"
+                    [attr.aria-label]="temaOscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+                    (click)="cambiarTema()">
+                    <span class="theme-switch-track" [class.dark]="temaOscuro()">
+                        <span class="theme-switch-thumb">
+                            @if (temaOscuro()) {
+                                <span aria-hidden="true">☾</span>
+                            } @else {
+                                <span aria-hidden="true">☀</span>
+                            }
+                        </span>
+                    </span>
+                    <span class="theme-switch-label">{{ temaOscuro() ? 'Oscuro' : 'Claro' }}</span>
+                </button>
+
                 <a class="lang-btn" routerLink="/welcome">
                     🌐 {{ session.idioma()?.nombreNativo || session.idioma()?.nombre }}
                 </a>

@@ -1,6 +1,12 @@
 <main class="page wide">
   <app-admin-menu />
   <h1>Traducciones bíblicas</h1>
+  <button class="btn s" [disabled]="sincronizando()" (click)="sincronizar()">
+    {{ sincronizando() ? 'Sincronizando…' : '⬇ Sincronizar con API.Bible' }}
+</button>
+@if (resultado(); as r) {
+    <p class="mu">{{ r.traduccionesNuevas }} nuevas · {{ r.traduccionesExistentes }} ya existían · {{ r.idiomasNoEncontrados }} sin idioma en tu base · {{ r.totalRecibidas }} recibidas</p>
+}
 
   <div class="card">
     <b>{{ form().traduccionId ? 'Editar' : 'Nuevo' }}</b>

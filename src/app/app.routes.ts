@@ -19,6 +19,7 @@ import { adminGuard } from './guard/admin.guard';
 import { sesionGuard } from './guard/sesion.guard';
 import { authGuard } from './guard/auth.guard';
 import { DevocionalComponent } from './pages/devocional/devocional.component';
+import { BibliaComponent } from './pages/biblia/biblia.component';
 
 
 export const routes: Routes = [
@@ -32,7 +33,9 @@ export const routes: Routes = [
   { path: 'path', component: PathComponent, canActivate: [sesionGuard] },
   { path: 'path/:id', component: PathDetailComponent, canActivate: [sesionGuard] },
   { path: 'verses', component: VersesComponent, canActivate: [sesionGuard] },
+    { path: 'biblia', component: BibliaComponent, canActivate: [sesionGuard] },
   { path: 'videos', component: VideosComponent, canActivate: [sesionGuard] },
+
   { path: 'more', component: MoreComponent, canActivate: [sesionGuard] },
     { path: 'devocional', component: DevocionalComponent, canActivate: [authGuard] },
   { path: 'login', component: LoginComponent },
@@ -48,4 +51,5 @@ export const routes: Routes = [
   { path: 'admin/usuarios', component: UsuariosAdminComponent, canActivate: [adminGuard] },
 
   { path: '**', redirectTo: 'home' },
+
 ];

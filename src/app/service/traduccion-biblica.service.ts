@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { timeout } from 'rxjs/operators';
 import { environment } from '../enviroments/environment.development';
 import { TraduccionBiblica } from '../model';
+import { SincronizacionTraducciones } from '../model/SincronizaciónTraducciones';
 
 
 @Injectable({
@@ -51,4 +52,13 @@ export class TraduccionBiblicaService {
       .get<TraduccionBiblica[]>(`${this.baseUrl}/idioma/${idiomaId}`, { withCredentials: true })
       .pipe(timeout(this.REQUEST_TIMEOUT_MS));
   }
+  sincronizar(): Observable<SincronizacionTraducciones> {
+  return this.http
+    .post<SincronizacionTraducciones>(
+      environment.misionURL + '/biblias/sincronizar',
+      {},
+      { withCredentials: true }
+    )
+    .pipe(timeout(this.REQUEST_TIMEOUT_MS));
+}
 }

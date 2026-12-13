@@ -116,3 +116,66 @@ p { margin: 0 0 12px; }
 .res-body h3 { margin: 0; font-size: 16px; line-height: 1.3; }
 .res-body .btn { margin-top: auto; }
 
+
+
+/* ====== TEMA OSCURO ====== */
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #080b12;
+    --sf: #111827;
+    --card: #0b2557;
+    --ct: #ffffff;
+    --tx: #f1f5f9;
+    --mu: #a3afc2;
+    --ac: #6092ff;
+    --ln: #273449;
+    --ok: #4ade80;
+    --ok-bg: #123522;
+    --info: #93c5fd;
+    --info-bg: #172b4d;
+    --warn: #fbbf24;
+    --warn-bg: #422f12;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme='dark'] body {
+    background: var(--bg);
+    color: var(--tx);
+}
+
+:root[data-theme='dark'] .btn.s,
+:root[data-theme='dark'] .chip,
+:root[data-theme='dark'] .input {
+    background: var(--sf);
+    color: var(--tx);
+    border-color: var(--ln);
+}
+
+:root[data-theme='dark'] .tbl th,
+:root[data-theme='dark'] .tbl td {
+    border-color: var(--ln);
+}
+
+:root[data-theme='dark'] ::placeholder {
+    color: #8290a5;
+    opacity: 1;
+}
+
+:root[data-theme='dark'] select,
+:root[data-theme='dark'] option {
+    background-color: var(--sf);
+    color: var(--tx);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body,
+    .card,
+    .res-card,
+    .input,
+    .chip,
+    .btn,
+    .top-navbar,
+    .lang-btn {
+        transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+}
