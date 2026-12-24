@@ -1,17 +1,59 @@
 <main class="biblia">
 
     <header class="barra">
-        <button type="button" class="selector" (click)="abrirLibros()" [disabled]="libros().length === 0">
-            {{ capitulo()?.reference || i18n.t('bible') }} <span aria-hidden="true">▾</span>
-        </button>
-        <button type="button" class="selector version" (click)="abrirVersiones()" [disabled]="traducciones().length === 0">
-            {{ traduccion()?.abreviatura || '…' }} <span aria-hidden="true">▾</span>
-        </button>
-        <span class="tamano">
-            <button type="button" aria-label="Letra más chica" (click)="cambiarTamano(-1)">A−</button>
-            <button type="button" aria-label="Letra más grande" (click)="cambiarTamano(1)">A+</button>
-        </span>
-    </header>
+    <button type="button"
+            class="selector"
+            (click)="abrirLibros()"
+            [disabled]="libros().length === 0">
+        {{ capitulo()?.reference || i18n.t('bible') }}
+        <span aria-hidden="true">▾</span>
+    </button>
+
+    <button type="button"
+            class="selector version"
+            (click)="abrirVersiones()"
+            [disabled]="traducciones().length === 0">
+        {{ traduccion()?.abreviatura || '…' }}
+        <span aria-hidden="true">▾</span>
+    </button>
+
+    <a routerLink="/devocional" class="btn-devocional">
+        <span aria-hidden="true">✦</span>
+        Hacer devocional
+    </a>
+
+    <span class="tamano">
+        <button type="button" (click)="cambiarTamano(-1)">A−</button>
+        <button type="button" (click)="cambiarTamano(1)">A+</button>
+    </span>
+</header>
+    @if (capitulo()) {
+        <section class="audio-biblia" aria-label="Audio de la Biblia">
+            <div class="audio-heading">
+                <span class="audio-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 9l12-2M5 19a3 2 0 1 0 0 4 3 2 0 0 0 0-4Zm12-3a3 2 0 1 0 0 4 3 2 0 0 0 0-4Z"/></svg>
+                </span>
+                <div><strong>Escuchar la Biblia</strong><small>{{ capitulo()?.reference }}</small></div>
+            </div>
+            @if (audios().length > 0) {
+                <div class="audio-controls">
+                    <select aria-label="Versión de audio" [ngModel]="audioElegido()?.id ?? ''" (ngModelChange)="elegirAudio($event)">
+                        <option value="">Elegir narración</option>
+                        @for (a of audios(); track a.id) { <option [value]="a.id">{{ a.nameLocal || a.name || a.abbreviationLocal || a.id }}</option> }
+                    </select>
+                    <button type="button" class="audio-play" (click)="cargarAudio()" [disabled]="!audioElegido()">{{ audioUrl() ? 'Cargar capítulo' : 'Reproducir capítulo' }}</button>
+                    <select aria-label="Velocidad de reproducción" [ngModel]="velocidadAudio()" (ngModelChange)="cambiarVelocidadAudio($event)">
+                        <option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+                    </select>
+                </div>
+                @if (audioUrl()) { <audio controls preload="metadata" [src]="audioUrl()" [playbackRate]="velocidadAudio()" (play)="reproduciendoAudio.set(true)" (pause)="reproduciendoAudio.set(false)" (ended)="reproduciendoAudio.set(false)" (ratechange)="reproduciendoAudio.set(true)"></audio> }
+            } @else {
+                <p class="audio-empty">No hay narraciones disponibles para esta cuenta o idioma. Revisá que API.Bible tenga habilitada la licencia Audio Bibles.</p>
+            }
+            @if (audioError()) { <p class="audio-error">{{ audioError() }}</p> }
+            <small class="audio-legal">El audio depende de las traducciones y licencias disponibles.</small>
+        </section>
+    }
 
     @if (!enMiIdioma() && traducciones().length > 0) {
         <p class="aviso-idioma">{{ i18n.t('otherLangs') }}</p>
@@ -30,7 +72,8 @@
             <i></i><i></i><i></i><i></i><i></i>
         </div>
     } @else if (capitulo()) {
-        <article class="lector" [style.font-size.px]="tamano()" dir="auto">
+        <article class="lector" [style.font-size.px]="tamano()" [style.line-height]="prefsSrv.prefs().interlineado" dir="auto">
+            <h1 class="capitulo-titulo">{{ capitulo()?.reference }}</h1>
             @for (p of parrafos(); track $index) {
                 @switch (p.clase) {
                     @case ('titulo') { <h3 class="b-titulo">{{ textoDe(p) }}</h3> }
@@ -40,10 +83,11 @@
                         <p class="b-parrafo" [class.poesia]="p.clase === 'poesia'" [style.padding-inline-start.em]="p.sangria * 1.2">
                             @for (x of p.partes; track $index) {
                                 @if (x.numero) {
-                                    <sup class="num">{{ x.texto }}</sup>
+                                    <sup class="numero-versiculo">{{ x.texto }}</sup>
                                 } @else {
-                                    <span class="v" [class.sel]="!!x.id && seleccion().includes(x.id)" [class.jesus]="x.jesus"
-                                          [style.background-color]="x.id ? marcas()[x.id] : null"
+                                    <span class="v" [class.sel]="!!x.id && seleccion().includes(x.id)"
+                                          [style.color]="colorJesus(x.jesus)"
+                                          [style.background-color]="colorDe(x.id)"
                                           (click)="alternar(x.id)">{{ x.texto }}</span>
                                 }
                             }
@@ -70,12 +114,19 @@
     @if (seleccion().length > 0) {
         <div class="acciones" role="toolbar">
             <b>{{ referenciaSeleccion() }}</b>
+            @if (avisoLogin()) {
+                <p class="aviso-login">
+                    Ingresá para resaltar y guardar versículos.
+                    <a routerLink="/login" [queryParams]="{ returnUrl: '/biblia' }">Ingresar</a>
+                </p>
+            }
             <span class="colores">
-                @for (c of colores; track c) {
-                    <button type="button" class="color" [style.background]="c" aria-label="Resaltar" (click)="marcar(c)"></button>
+                @for (c of paleta(); track c) {
+                    <button type="button" class="color" [style.background]="c" aria-label="Resaltar" (click)="resaltar(c)"></button>
                 }
-                <button type="button" class="color quitar" aria-label="Quitar resaltado" (click)="marcar(null)">✕</button>
+                <button type="button" class="color quitar" aria-label="Quitar resaltado" (click)="quitarResaltado()">✕</button>
             </span>
+            <button type="button" class="btn s sm" (click)="alternarGuardado()">{{ todosGuardados() ? '★ Guardado' : '☆ Guardar' }}</button>
             <button type="button" class="btn s sm" (click)="copiar()">{{ copiado() ? i18n.t('copied') : i18n.t('copy') }}</button>
             <button type="button" class="btn wa sm" (click)="compartir()">WhatsApp</button>
         </div>

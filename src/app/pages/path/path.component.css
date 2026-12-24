@@ -1,4 +1,364 @@
-.page { max-width: 760px; padding-top: 16px; }
-.lesson { padding: 16px 18px; transition: transform 0.15s, border-color 0.15s; }
-.lesson:hover { transform: translateY(-2px); border-color: var(--ac); }
-.lesson b { font-size: 17px; line-height: 1.3; }
+
+/* =========================================
+   CONOCE A JESÚS
+========================================= */
+
+.conoce-page {
+    max-width: 900px;
+    padding-top: 34px;
+}
+
+.conoce-hero {
+    padding: clamp(24px, 5vw, 44px);
+    border: 1px solid var(--ln);
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            ellipse at 90% 0%,
+            color-mix(in srgb, var(--ac) 16%, transparent),
+            transparent 48%
+        ),
+        var(--sf);
+}
+
+.eyebrow {
+    display: block;
+    color: var(--mu);
+    font-size: .68rem;
+    font-weight: 750;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.conoce-hero h1 {
+    margin: 9px 0 8px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -.045em;
+}
+
+.conoce-intro {
+    max-width: 54ch;
+    margin: 0;
+    color: var(--mu);
+    line-height: 1.7;
+}
+
+/* =========================================
+   PROGRESO GENERAL
+========================================= */
+
+.progreso-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    max-width: 520px;
+    margin-top: 30px;
+    padding: 18px;
+
+    border: 1px solid var(--ln);
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+}
+
+.progreso-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    color: var(--mu);
+    font-size: .82rem;
+}
+
+.progreso-meta strong {
+    color: var(--tx);
+    font-weight: 650;
+}
+
+.bar {
+    height: 5px;
+    margin: 0;
+    border-radius: 99px;
+    background: var(--ln);
+    overflow: hidden;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ac);
+    transition: width .65s cubic-bezier(.2, .8, .2, 1);
+}
+
+.progreso-pct {
+    margin: 0;
+    color: var(--mu);
+    font-size: .72rem;
+}
+
+/* =========================================
+   FINALIZACIÓN DEL DEVOCIONAL
+========================================= */
+
+.finalizacion-card {
+    margin: 0;
+    padding: 25px;
+
+    border: 1px solid color-mix(in srgb, var(--ac) 35%, var(--ln));
+    border-radius: 17px;
+
+    background: color-mix(in srgb, var(--ac) 9%, var(--sf));
+
+    animation: aparecerFinalizacion .5s ease both;
+}
+
+.finalizacion-icono {
+    display: inline-grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ac) 16%, var(--sf));
+    color: var(--ac);
+    font-size: 1.35rem;
+}
+
+.finalizacion-card h2 {
+    margin: 14px 0 8px;
+    color: var(--tx);
+    font-size: 1.3rem;
+    letter-spacing: -.025em;
+}
+
+.finalizacion-card p {
+    max-width: 55ch;
+    margin: 0;
+    color: var(--mu);
+    font-size: .9rem;
+    line-height: 1.65;
+}
+
+.btn-biblia {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    margin-top: 19px;
+    padding: 12px 18px;
+
+    border: 1px solid var(--ac);
+    border-radius: 10px;
+
+    background: var(--ac);
+    color: white;
+
+    font-size: .88rem;
+    font-weight: 650;
+    text-decoration: none;
+
+    transition: transform .2s ease, filter .2s ease;
+}
+
+.btn-biblia:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.btn-biblia:focus-visible {
+    outline: 3px solid var(--tx);
+    outline-offset: 3px;
+}
+
+@keyframes aparecerFinalizacion {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   LISTA DE LECCIONES
+========================================= */
+
+.lecciones-section {
+    margin-top: 38px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    margin: 5px 0 0;
+    color: var(--tx);
+    font-size: 1.25rem;
+    letter-spacing: -.025em;
+    text-transform: none;
+}
+
+.total-lecciones {
+    color: var(--mu);
+    font-size: .78rem;
+}
+
+.lecciones-lista {
+    display: grid;
+    gap: 10px;
+}
+
+.leccion-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    min-height: 84px;
+    padding: 16px 19px;
+
+    border: 1px solid var(--ln);
+    border-radius: 15px;
+
+    background: var(--sf);
+    color: var(--tx);
+    text-decoration: none;
+
+    transition:
+        transform .22s ease,
+        border-color .22s ease,
+        background .22s ease;
+}
+
+.leccion-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--ac) 65%, var(--ln));
+    background: color-mix(in srgb, var(--sf) 92%, var(--ac));
+}
+
+.leccion-numero {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+
+    border: 1px solid var(--ln);
+    border-radius: 50%;
+
+    color: var(--mu);
+    font-size: .78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.leccion-card.completada .leccion-numero {
+    border-color: color-mix(in srgb, var(--ok) 40%, var(--ln));
+    color: var(--ok);
+    background: color-mix(in srgb, var(--ok-bg) 70%, transparent);
+}
+
+.leccion-contenido {
+    display: grid;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+}
+
+.leccion-titulo {
+    font-size: .98rem;
+    font-weight: 650;
+    line-height: 1.35;
+}
+
+.leccion-ref {
+    color: var(--mu);
+    font-size: .78rem;
+}
+
+.leccion-flecha {
+    color: var(--mu);
+    font-size: 1.15rem;
+    transition: transform .2s ease, color .2s ease;
+}
+
+.leccion-card:hover .leccion-flecha {
+    color: var(--tx);
+    transform: translateX(3px);
+}
+
+/* =========================================
+   ESTADO VACÍO
+========================================= */
+
+.estado-vacio {
+    padding: 44px 20px;
+    border: 1px dashed var(--ln);
+    border-radius: 16px;
+    color: var(--mu);
+    text-align: center;
+}
+
+.vacio-linea {
+    display: block;
+    width: 30px;
+    height: 1px;
+    margin: 0 auto 14px;
+    background: var(--mu);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .conoce-page {
+        padding-top: 18px;
+    }
+
+    .progreso-card {
+        gap: 17px;
+        padding: 15px;
+    }
+
+    .progreso-meta {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .finalizacion-card {
+        padding: 19px;
+    }
+
+    .leccion-card {
+        min-height: 76px;
+        padding: 13px;
+        gap: 12px;
+    }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .leccion-card,
+    .leccion-flecha,
+    .bar i,
+    .finalizacion-card,
+    .btn-biblia {
+        transition: none;
+        animation: none;
+    }
+}

@@ -3,23 +3,22 @@
         <div class="hero-text">
             <h1>{{ session.discreto() ? 'Daily Wisdom' : 'Misión Sin Fronteras' }}</h1>
             <p>{{ i18n.t('heroSub') }}</p>
-            <a class="btn" routerLink="/path">{{ i18n.t('start') }} →</a>
+            <a class="btn" routerLink="/biblia">Abrir la Biblia →</a>
         </div>
     </section>
 
-    @if (versiculo(); as v) {
-        <section class="verse">
-            <span class="label">{{ i18n.t('vd') }}</span>
-            <p>“{{ v.descripcion }}”</p>
-            <small>{{ v.referenciaExterna }}</small>
-        </section>
-    }
+
+    <section class="home-bible" routerLink="/biblia" tabindex="0" role="link">
+        <span class="home-bible-kicker">TU ENCUENTRO CON LA PALABRA</span>
+        <h2>La Biblia, siempre cerca.</h2>
+        <p>Leé, escuchá, guardá y resaltá tus pasajes favoritos.</p>
+        <span class="home-bible-link">Continuar leyendo <span aria-hidden="true">→</span></span>
+    </section>
 
     <h2>{{ i18n.t('explore') }}</h2>
     <div class="cats">
-        <a class="cat" routerLink="/path"><span>🕊️</span><b>{{ i18n.nav()[1] }}</b></a>
-        <a class="cat" routerLink="/verses"><span>📖</span><b>{{ i18n.nav()[2] }}</b></a>
-        <a class="cat" routerLink="/videos"><span>🎬</span><b>{{ i18n.nav()[3] }}</b></a>
+        <a class="cat" routerLink="/path"><span aria-hidden="true">✧</span><b>{{ i18n.nav()[1] }}</b></a>
+        <a class="cat" routerLink="/devocional"><span aria-hidden="true">✎</span><b>Devocionales</b></a>
     </div>
 
     <h2>{{ i18n.t('featured') }}</h2>

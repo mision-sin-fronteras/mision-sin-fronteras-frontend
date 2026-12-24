@@ -1,15 +1,20 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { forkJoin } from 'rxjs';
 
 
 import { AuthService } from '../../service/auth.service';
-import { BibliaService } from '../../service/biblia.service';
+import { AudioBiblia, AudioCapitulo, BibliaService } from '../../service/biblia.service';
 import { I18nService } from '../../service/i18n.service';
+import { PreferenciasService } from '../../service/preferencias.service';
 import { SessionService } from '../../service/session.service';
 import { TraduccionBiblicaService } from '../../service/traduccion-biblica.service';
+import { VersiculoService } from '../../service/versiculo.service';
+import { BloqueApi, CapituloBiblico, CapituloResumen, EnlaceCapitulo } from '../../model/CapituloBiblico';
 import { mensajeError, TraduccionBiblica } from '../../model';
 import { LibroBiblico } from '../../model/LibroBiblico';
-import { BloqueApi, CapituloBiblico, CapituloResumen, EnlaceCapitulo } from '../../model/CapituloBiblico';
+import { VersiculoMarcado } from '../../model/VersiculoMarcado';
 
 interface Parte {
     texto: string;
@@ -33,6 +38,7 @@ const NO_LIBROS = new Set(['FRT', 'INT', 'BAK', 'CNC', 'GLO', 'TDX', 'NDX', 'OTH
     'XXA', 'XXB', 'XXC', 'XXD', 'XXE', 'XXF', 'XXG']);
 const ESTILOS_TITULO = new Set(['s', 's1', 's2', 's3', 'ms', 'ms1', 'ms2', 'mt', 'mt1', 'mt2', 'mt3']);
 const ESTILOS_NOTA = new Set(['r', 'sr', 'mr', 'd', 'rem', 'cl']);
+const PALETA = ['#B388E3', '#75B9EA', '#80CFA5', '#F4C66A', '#F18B91'];
 
 const sinAcentos = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const numeroDe = (verseId: string) => Number(verseId.split('.').pop());
@@ -51,6 +57,21 @@ function aRangos(nums: number[]): string {
         i = j + 1;
     }
     return partes.join(', ');
+}
+
+// [16, 17, 18, 20] -> [[16, 18], [20, 20]]
+function agruparConsecutivos(nums: number[]): [number, number][] {
+    const orden = [...new Set(nums)].sort((a, b) => a - b);
+    const rangos: [number, number][] = [];
+    for (const n of orden) {
+        const ultimo = rangos[rangos.length - 1];
+        if (ultimo && n === ultimo[1] + 1) {
+            ultimo[1] = n;
+        } else {
+            rangos.push([n, n]);
+        }
+    }
+    return rangos;
 }
 
 function recoger(items: BloqueApi[], jesus: boolean): Parte[] {
@@ -102,7 +123,7 @@ function construirParrafos(bloques: BloqueApi[]): Parrafo[] {
     selector: 'app-biblia',
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FormsModule],
+    imports: [FormsModule, RouterLink],
     templateUrl: './biblia.component.html',
     styleUrl: './biblia.component.css',
 })
@@ -111,9 +132,10 @@ export class BibliaComponent implements OnInit {
     private readonly api = inject(BibliaService);
     private readonly tradApi = inject(TraduccionBiblicaService);
     private readonly session = inject(SessionService);
-    private readonly auth = inject(AuthService);
-
-    readonly colores = ['#fde68a', '#bbf7d0', '#bfdbfe', '#fbcfe8'];
+    readonly auth = inject(AuthService);
+    private readonly route = inject(ActivatedRoute);
+    private readonly versiculoApi = inject(VersiculoService);
+    readonly prefsSrv = inject(PreferenciasService);
 
     readonly traducciones = signal<TraduccionBiblica[]>([]);
     readonly enMiIdioma = signal(true);
@@ -131,9 +153,36 @@ export class BibliaComponent implements OnInit {
     readonly busquedaVersion = signal('');
 
     readonly seleccion = signal<string[]>([]);
-    readonly marcas = signal<Record<string, string>>({});
-    readonly tamano = signal(19);
     readonly copiado = signal(false);
+
+    // Marcas del usuario en el capítulo abierto (se guardan en la base de datos)
+    readonly resaltados = signal<Record<number, string>>({});
+    readonly guardadosCap = signal<VersiculoMarcado[]>([]);
+    readonly avisoLogin = signal(false);
+
+    readonly audios = signal<AudioBiblia[]>([]);
+    readonly audioElegido = signal<AudioBiblia | null>(null);
+    readonly audioUrl = signal('');
+    readonly audioError = signal('');
+    readonly velocidadAudio = signal(1);
+    readonly marcasAudio = signal<AudioCapitulo['timecodes']>([]);
+    readonly reproduciendoAudio = signal(false);
+
+
+    private readonly tamanoLocal = signal(21);
+    readonly tamano = computed(() => (this.auth.isLoggedIn() ? this.prefsSrv.prefs().tamanoLetra : this.tamanoLocal()));
+
+    // El color elegido en la configuración va primero
+    readonly paleta = computed(() => {
+        const preferido = this.prefsSrv.prefs().colorResaltado;
+        return [preferido, ...PALETA.filter(c => c.toLowerCase() !== preferido.toLowerCase())];
+    });
+
+    readonly numerosSeleccion = computed(() => this.seleccion().map(numeroDe).sort((a, b) => a - b));
+    readonly todosGuardados = computed(() => {
+        const nums = this.numerosSeleccion();
+        return nums.length > 0 && nums.every(n => this.guardadosCap().some(g => n >= g.versiculoInicio && n <= g.versiculoFin));
+    });
 
     readonly versionesFiltradas = computed(() => {
         const q = sinAcentos(this.busquedaVersion().trim());
@@ -156,9 +205,21 @@ export class BibliaComponent implements OnInit {
     });
 
     ngOnInit(): void {
-        this.tamano.set(this.leer<number>('biblia:fuente', 19));
-        this.marcas.set(this.leer<Record<string, string>>(this.claveMarcas(), {}));
+        this.tamanoLocal.set(this.leer<number>('biblia:fuente', 21));
+        this.api.audiosDisponibles('spa').subscribe({ next: a => this.audios.set(a ?? []), error: () => this.audios.set([]) });
 
+        if (this.auth.isLoggedIn()) {
+            // Primero las preferencias (versión predeterminada, colores...) y después las versiones
+            this.prefsSrv.obtener().subscribe({
+                next: () => this.cargarTraducciones(),
+                error: () => this.cargarTraducciones(),
+            });
+        } else {
+            this.cargarTraducciones();
+        }
+    }
+
+    private cargarTraducciones(): void {
         const idiomaId = this.session.idioma()?.idiomaId;
         if (!idiomaId) {
             return;
@@ -190,7 +251,8 @@ export class BibliaComponent implements OnInit {
             next: libros => {
                 this.libros.set(libros.filter(l => !NO_LIBROS.has(l.id)));
                 const ultimo = this.leer<{ bibleId?: string; capituloId?: string }>('biblia:ultimo', {});
-                const destino = this.capitulo()?.id ?? (inicial ? ultimo.capituloId : undefined) ?? 'JHN.1';
+                const pedido = inicial ? this.route.snapshot.queryParamMap.get('c') : null;
+                const destino = this.capitulo()?.id ?? pedido ?? (inicial ? ultimo.capituloId : undefined) ?? 'JHN.1';
                 this.cargarCapitulo(destino, true);
             },
             error: e => {
@@ -242,6 +304,7 @@ export class BibliaComponent implements OnInit {
                 this.cargando.set(false);
                 this.guardar('biblia:ultimo', { bibleId: this.bibleId(), capituloId: cap.id });
                 this.api.reportarFums(cap.fumsToken);
+                this.cargarMarcas(cap);
                 window.scrollTo({ top: 0 });
             },
             error: e => {
@@ -262,8 +325,22 @@ export class BibliaComponent implements OnInit {
     }
 
     cambiarTamano(paso: number): void {
-        this.tamano.update(t => Math.min(30, Math.max(15, t + paso)));
-        this.guardar('biblia:fuente', this.tamano());
+        const nuevo = Math.min(30, Math.max(15, this.tamano() + paso));
+        if (this.auth.isLoggedIn()) {
+            this.prefsSrv.guardar({ ...this.prefsSrv.prefs(), tamanoLetra: nuevo }).subscribe({ error: () => undefined });
+        } else {
+            this.tamanoLocal.set(nuevo);
+            this.guardar('biblia:fuente', nuevo);
+        }
+    }
+
+    colorDe(id?: string): string | null {
+        return id ? this.resaltados()[numeroDe(id)] ?? null : null;
+    }
+
+    colorJesus(jesus?: boolean): string | null {
+        const p = this.prefsSrv.prefs();
+        return jesus && p.palabrasJesusActivadas ? p.colorPalabrasJesus : null;
     }
 
     // ---------- versículos tocados ----------
@@ -274,20 +351,95 @@ export class BibliaComponent implements OnInit {
         this.seleccion.update(s => (s.includes(id) ? s.filter(x => x !== id) : [...s, id]));
     }
 
-    marcar(color: string | null): void {
-        this.marcas.update(m => {
-            const nuevo = { ...m };
-            this.seleccion().forEach(id => {
-                if (color) {
-                    nuevo[id] = color;
-                } else {
-                    delete nuevo[id];
-                }
-            });
-            return nuevo;
+    private requiereLogin(): boolean {
+        if (this.auth.isLoggedIn()) {
+            return true;
+        }
+        this.avisoLogin.set(true);
+        return false;
+    }
+
+    private cargarMarcas(cap: CapituloBiblico): void {
+        this.resaltados.set({});
+        this.guardadosCap.set([]);
+        this.avisoLogin.set(false);
+        if (!this.auth.isLoggedIn()) {
+            return;
+        }
+        const capitulo = Number(cap.number);
+        this.versiculoApi.resaltados(cap.bookId, capitulo).subscribe({
+            next: lista => {
+                const mapa: Record<number, string> = {};
+                lista.forEach(r => {
+                    for (let n = r.versiculoInicio; n <= r.versiculoFin; n++) {
+                        mapa[n] = r.color ?? '';
+                    }
+                });
+                this.resaltados.set(mapa);
+            },
+            error: () => undefined,
         });
-        this.guardar(this.claveMarcas(), this.marcas());
-        this.seleccion.set([]);
+        this.versiculoApi.guardados(cap.bookId, capitulo).subscribe({
+            next: lista => this.guardadosCap.set(lista),
+            error: () => undefined,
+        });
+    }
+
+    resaltar(color: string): void {
+        const cap = this.capitulo();
+        const t = this.traduccion();
+        if (!cap || !t || !this.requiereLogin()) {
+            return;
+        }
+        this.versiculoApi.resaltar({
+            traduccionId: t.traduccionId!,
+            libroCodigo: cap.bookId,
+            capitulo: Number(cap.number),
+            versiculos: this.numerosSeleccion(),
+            color,
+        }).subscribe({
+            next: () => { this.cargarMarcas(cap); this.seleccion.set([]); },
+            error: e => this.error.set(mensajeError(e)),
+        });
+    }
+
+    quitarResaltado(): void {
+        const cap = this.capitulo();
+        if (!cap || !this.requiereLogin()) {
+            return;
+        }
+        this.versiculoApi.quitarResaltados(cap.bookId, Number(cap.number), this.numerosSeleccion()).subscribe({
+            next: () => { this.cargarMarcas(cap); this.seleccion.set([]); },
+            error: e => this.error.set(mensajeError(e)),
+        });
+    }
+
+    // Si todo lo elegido ya estaba guardado, lo quita; si no, lo guarda (en rangos de versículos seguidos)
+    alternarGuardado(): void {
+        const cap = this.capitulo();
+        const t = this.traduccion();
+        if (!cap || !t || !this.requiereLogin()) {
+            return;
+        }
+        const nums = this.numerosSeleccion();
+        const terminar = () => { this.cargarMarcas(cap); this.seleccion.set([]); };
+        const fallo = (e: unknown) => this.error.set(mensajeError(e));
+
+        if (this.todosGuardados()) {
+            const ids = this.guardadosCap()
+                .filter(g => nums.some(n => n >= g.versiculoInicio && n <= g.versiculoFin))
+                .map(g => g.id);
+            forkJoin(ids.map(id => this.versiculoApi.quitarGuardado(id))).subscribe({ next: terminar, error: fallo });
+        } else {
+            const rangos = agruparConsecutivos(nums);
+            forkJoin(rangos.map(([ini, fin]) => this.versiculoApi.guardar({
+                traduccionId: t.traduccionId!,
+                libroCodigo: cap.bookId,
+                capitulo: Number(cap.number),
+                versiculoInicio: ini,
+                versiculoFin: fin,
+            }))).subscribe({ next: terminar, error: fallo });
+        }
     }
 
     async copiar(): Promise<void> {
@@ -321,6 +473,34 @@ export class BibliaComponent implements OnInit {
         return `“${texto}” — ${this.referenciaSeleccion()} (${this.traduccion()?.abreviatura ?? ''})`;
     }
 
+    cargarAudio(): void {
+        const audio = this.audioElegido();
+        const libro = this.libroElegido();
+        const cap = this.capitulo();
+        if (!audio || !libro || !cap) { this.audioError.set('Seleccioná una Biblia con audio.'); return; }
+        this.audioError.set('');
+        this.api.librosAudio(audio.id).subscribe({
+            next: libros => {
+                const libroAudio = libros.find(l => l.id === libro.id) ?? libros.find(l => l.name?.toLowerCase() === libro.name.toLowerCase());
+                if (!libroAudio) { this.audioError.set('Este libro no está disponible en la grabación seleccionada.'); return; }
+                this.api.capitulosAudio(audio.id, libroAudio.id).subscribe({
+                    next: caps => {
+                        const capAudio = caps.find(c => c.number === cap.number);
+                        if (!capAudio) { this.audioError.set('Este capítulo no tiene audio disponible.'); return; }
+                        this.api.capituloAudio(audio.id, capAudio.id).subscribe({
+                            next: data => { this.audioUrl.set(data.resourceUrl); this.marcasAudio.set(data.timecodes ?? []); this.reproduciendoAudio.set(false); },
+                            error: () => this.audioError.set('No se pudo obtener el audio del capítulo.')
+                        });
+                    }, error: () => this.audioError.set('No se pudieron consultar los capítulos de audio.')
+                });
+            }, error: () => this.audioError.set('No se pudieron consultar los libros de audio.')
+        });
+    }
+
+    elegirAudio(id: string): void { this.audioElegido.set(this.audios().find(a => a.id === id) ?? null); this.audioUrl.set(''); this.audioError.set(''); }
+
+    cambiarVelocidadAudio(valor: string): void { this.velocidadAudio.set(Number(valor) || 1); }
+
     // ---------- utilidades ----------
     bibleId(): string {
         return this.traduccion()?.codigoExterno ?? '';
@@ -332,17 +512,19 @@ export class BibliaComponent implements OnInit {
         if (lista.length === 0) {
             return;
         }
+        // Prioridad: la pedida por la URL, la predeterminada del usuario, la última leída, la primera
         const ultimo = this.leer<{ bibleId?: string }>('biblia:ultimo', {});
-        const elegida = lista.find(t => t.codigoExterno === ultimo.bibleId) ?? lista[0];
+        const pedida = Number(this.route.snapshot.queryParamMap.get('t'));
+        const predeterminada = this.auth.isLoggedIn() ? this.prefsSrv.prefs().versionPredeterminadaId : null;
+        const elegida = lista.find(t => t.traduccionId === pedida)
+            ?? lista.find(t => t.traduccionId === predeterminada)
+            ?? lista.find(t => t.codigoExterno === ultimo.bibleId)
+            ?? lista[0];
         this.elegirTraduccion(elegida, true);
     }
 
     private enlaceValido(e?: EnlaceCapitulo): EnlaceCapitulo | null {
         return e && esNumero(e.number) ? e : null;
-    }
-
-    private claveMarcas(): string {
-        return `biblia:marcas:${this.auth.userName() ?? 'anonimo'}`;
     }
 
     private leer<T>(clave: string, porDefecto: T): T {

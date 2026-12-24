@@ -32,11 +32,9 @@ export class AppComponent {
     readonly temaOscuro = signal(false);
 
     readonly links: EnlaceMenu[] = [
+        { path: '/biblia', key: 'bible' },
         { path: '/home', nav: 0 },
         { path: '/path', nav: 1 },
-        { path: '/verses', nav: 2 },
-        { path: '/biblia', key: 'bible' },
-        { path: '/videos', nav: 3 },
         { path: '/devocional', key: 'myDevotional', soloLogueado: true },
         { path: '/more', nav: 4 },
     ];

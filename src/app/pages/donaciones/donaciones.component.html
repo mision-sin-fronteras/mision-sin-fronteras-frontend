@@ -1,0 +1,200 @@
+
+<main class="donaciones-page">
+
+  <header class="donaciones-header">
+    <a routerLink="/perfil" class="volver-perfil" aria-label="Volver al perfil">
+      <span class="material-icons" aria-hidden="true">arrow_back</span>
+      <span>Volver al perfil</span>
+    </a>
+
+    <div class="hero-contenido">
+      <div class="hero-icono">
+        <span class="material-icons" aria-hidden="true">volunteer_activism</span>
+      </div>
+
+      <span class="hero-etiqueta">MISIÓN SIN FRONTERAS</span>
+
+      <h1>Tu aporte hace la diferencia</h1>
+
+      <p>
+        Cada contribución nos ayuda a seguir creciendo, mejorando
+        y compartiendo la Palabra de Dios con más personas.
+      </p>
+    </div>
+  </header>
+
+  <section class="donaciones-contenido">
+
+    <div class="agradecimiento">
+      <div class="agradecimiento-icono">
+        <span class="material-icons" aria-hidden="true">favorite</span>
+      </div>
+
+      <div class="agradecimiento-texto">
+        <h2>Gracias por acompañar esta misión</h2>
+        <p>
+          Tu generosidad nos permite continuar desarrollando este espacio
+          y acercar herramientas bíblicas a personas de todo el mundo.
+        </p>
+      </div>
+    </div>
+
+    <section class="medios-donacion">
+      <div class="seccion-titulo">
+        <span class="seccion-etiqueta">APOYÁ EL PROYECTO</span>
+        <h2>Elegí cómo querés colaborar</h2>
+        <p>Seleccioná el medio de pago que prefieras.</p>
+      </div>
+
+      <div class="medios-grid">
+
+        <article class="medio-card mercado-pago">
+          <div class="medio-card-superior">
+            <div class="medio-logo mp-logo" aria-hidden="true">
+              <span class="material-icons">account_balance_wallet</span>
+            </div>
+            <span class="medio-disponible">
+              <span class="estado-punto"></span>
+              Disponible
+            </span>
+          </div>
+
+          <div class="medio-info">
+            <h3>Mercado Pago</h3>
+            <p>
+              Colaborá de forma sencilla y segura utilizando
+              Mercado Pago.
+            </p>
+          </div>
+
+          <div class="medio-detalle">
+            <span class="material-icons" aria-hidden="true">payments</span>
+            <span>Elegí el importe que quieras aportar.</span>
+          </div>
+
+          <a
+            [href]="mercadoPagoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="medio-boton boton-mp"
+          >
+            Donar con Mercado Pago
+            <span class="material-icons" aria-hidden="true">arrow_outward</span>
+          </a>
+        </article>
+
+        <article class="medio-card paypal">
+          <div class="medio-card-superior">
+            <div class="medio-logo paypal-logo" aria-hidden="true">
+              <span class="material-icons">account_balance</span>
+            </div>
+            <span class="medio-disponible">
+              <span class="estado-punto"></span>
+              Disponible
+            </span>
+          </div>
+
+          <div class="medio-info">
+            <h3>PayPal</h3>
+            <p>
+              Si estás en otro país, también podés colaborar
+              mediante PayPal.
+            </p>
+          </div>
+
+          <div class="medio-detalle">
+            <span class="material-icons" aria-hidden="true">public</span>
+            <span>Donaciones internacionales en dólares (USD).</span>
+          </div>
+
+          <a
+            [href]="paypalUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="medio-boton boton-paypal"
+          >
+            Donar con PayPal
+            <span class="material-icons" aria-hidden="true">arrow_outward</span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="destino-aportes">
+      <div class="destino-encabezado">
+        <div class="destino-icono">
+          <span class="material-icons" aria-hidden="true">volunteer_activism</span>
+        </div>
+
+        <div>
+          <span class="seccion-etiqueta">TRANSPARENCIA</span>
+          <h2>¿A dónde se destina tu aporte?</h2>
+        </div>
+      </div>
+
+      <p class="destino-descripcion">
+        Todo el dinero donado será destinado a seguir mejorando
+        <strong>Misión Sin Fronteras</strong>, ampliar sus recursos
+        y sostener el funcionamiento de la plataforma.
+      </p>
+
+      <div class="destino-lista">
+        <div class="destino-item">
+          <div class="destino-item-icono">
+            <span class="material-icons" aria-hidden="true">build</span>
+          </div>
+          <div>
+            <h3>Mejoras del sistema</h3>
+            <p>Desarrollo de nuevas funcionalidades y mejoras continuas.</p>
+          </div>
+        </div>
+
+        <div class="destino-item">
+          <div class="destino-item-icono">
+            <span class="material-icons" aria-hidden="true">translate</span>
+          </div>
+          <div>
+            <h3>Nuevas traducciones bíblicas</h3>
+            <p>Incorporación de más idiomas para llegar a nuevas comunidades.</p>
+          </div>
+        </div>
+
+        <div class="destino-item">
+          <div class="destino-item-icono">
+            <span class="material-icons" aria-hidden="true">menu_book</span>
+          </div>
+          <div>
+            <h3>Nuevas versiones de la Biblia</h3>
+            <p>Ampliación de las versiones disponibles para los lectores.</p>
+          </div>
+        </div>
+
+        <div class="destino-item">
+          <div class="destino-item-icono">
+            <span class="material-icons" aria-hidden="true">dns</span>
+          </div>
+          <div>
+            <h3>Mantenimiento de la plataforma</h3>
+            <p>Gastos de infraestructura y servicios necesarios para sostener el sistema.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="destino-cierre">
+        <span class="material-icons" aria-hidden="true">favorite</span>
+        <p>
+          Cada aporte, sin importar su tamaño, nos ayuda a continuar
+          con esta misión. <strong>¡Gracias por ser parte!</strong>
+        </p>
+      </div>
+    </section>
+
+    <footer class="donaciones-footer">
+      <span class="material-icons" aria-hidden="true">auto_awesome</span>
+      <p>Compartiendo la Palabra, construyendo esperanza.</p>
+      <span class="footer-marca">MISIÓN SIN FRONTERAS</span>
+    </footer>
+
+  </section>
+</main>

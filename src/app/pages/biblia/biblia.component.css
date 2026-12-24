@@ -1,7 +1,7 @@
 .biblia {
-    max-width: 760px;
+    width: min(100%, 1120px);
     margin: 0 auto;
-    padding: 0 18px 120px;
+    padding: 0 clamp(18px, 3vw, 32px) 120px;
 }
 
 /* ---------- barra superior ---------- */
@@ -56,20 +56,50 @@
 .vacio { padding: 30px 0; text-align: center; }
 
 /* ---------- lectura ---------- */
-.lector { padding: 6px 0 20px; line-height: 1.85; }
+.lector {
+    max-width: 570px;
+    margin: 0 auto;
+    padding: 18px 0 36px;
+    line-height: 1.72;
+    letter-spacing: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--tx);
+}
 
-.b-titulo { margin: 1.6em 0 0.4em; font-size: 1.15em; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--tx); }
+.capitulo-titulo {
+    margin: 18px 0 46px;
+    color: var(--tx);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.78em;
+    font-weight: 700;
+    line-height: 1.18;
+    text-align: center;
+    letter-spacing: -0.025em;
+}
+
+.b-titulo { margin: 1.55em 0 0.48em; font-size: 1.08em; font-weight: 800; letter-spacing: 0; text-transform: none; color: var(--tx); }
 .b-nota { margin: 0 0 0.6em; color: var(--mu); font-size: 0.8em; font-style: italic; }
 .b-vacio { height: 0.8em; }
 .b-parrafo { margin: 0 0 0.9em; }
 .b-parrafo.poesia { margin-bottom: 0.1em; }
 
-.num {
-    margin-inline-end: 3px;
-    color: var(--ac);
-    font-size: 0.62em;
-    font-weight: 800;
+/* Número de versículo: clase propia para evitar conflicto con .num global */
+.numero-versiculo {
+    display: inline !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 3px 0 0;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--mu);
+    font-size: 0.56em;
+    font-weight: 600;
+    line-height: 0;
     vertical-align: super;
+    box-shadow: none !important;
 }
 
 .v { border-radius: 4px; cursor: pointer; transition: background-color 0.15s; }
@@ -132,10 +162,11 @@
     bottom: 0;
     z-index: 31;
     width: min(640px, 100%);
-    max-height: 82vh;
+    max-height: min(82vh, 820px);
     transform: translateX(-50%);
     display: flex;
     flex-direction: column;
+    border: 1px solid var(--ln);
     border-radius: 22px 22px 0 0;
     background: var(--sf);
     box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.25);
@@ -153,8 +184,43 @@
 .hoja-cab b { flex: 1; text-align: center; }
 .icono { width: 36px; height: 36px; border: 0; border-radius: 10px; background: var(--bg); color: var(--tx); font: inherit; font-size: 16px; cursor: pointer; }
 
-.hoja-cuerpo { padding: 14px 16px 24px; overflow-y: auto; }
-.hoja-cuerpo h4 { margin: 18px 0 6px; color: var(--mu); font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; }
+.hoja-cuerpo { padding: 16px 18px 28px; overflow-y: auto; overscroll-behavior: contain; }
+.hoja-cuerpo h4 {
+    position: sticky;
+    top: -16px;
+    z-index: 1;
+    margin: 22px -2px 10px;
+    padding: 10px 2px 8px;
+    border-bottom: 1px solid var(--ln);
+    background: var(--sf);
+    color: var(--mu);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.25px;
+    text-transform: uppercase;
+}
+
+.libros-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.fila.libro {
+    min-height: 48px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 10px 12px;
+    border: 1px solid var(--ln);
+    border-radius: 11px;
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: border-color .15s ease, background-color .15s ease, transform .15s ease;
+}
+.fila.libro:hover { border-color: var(--ac); background: var(--info-bg); }
+.fila.libro:active { transform: scale(.985); }
 
 .fila {
     width: 100%;
@@ -190,4 +256,263 @@
 
 @media (min-width: 900px) {
     .acciones { bottom: 24px; }
+    .lector { max-width: 680px; }
+    .capitulo-titulo { margin-top: 24px; margin-bottom: 48px; }
+    .hoja {
+        left: auto;
+        right: clamp(18px, 3vw, 48px);
+        top: 88px;
+        bottom: 20px;
+        width: min(440px, calc(100vw - 36px));
+        max-height: none;
+        transform: none;
+        border-radius: 18px;
+        box-shadow: 0 18px 55px rgba(0, 0, 0, .32);
+    }
+    .hoja-cab { padding: 16px 18px; }
+    .hoja-cuerpo { padding: 18px 20px 26px; }
+    .hoja-cuerpo h4 { top: -18px; }
+}
+
+@media (max-width: 480px) {
+    .biblia {
+        padding-inline: 14px;
+    }
+
+    .barra {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .selector {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .btn-devocional {
+        min-height: 35px;
+        padding-inline: 10px;
+        font-size: 11px;
+    }
+
+    .tamano {
+        margin-inline-start: auto;
+    }
+
+    .tamano button {
+        min-width: 36px;
+        height: 36px;
+    }
+
+    .lector {
+        line-height: 1.72;
+    }
+
+    .libros-grid {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .fila.libro {
+        min-height: 44px;
+    }
+}
+
+/* Reproductor integrado: superficies y texto heredan el tema global. */
+.audio-biblia { width:min(680px,100%); margin: 14px auto 4px; padding: 12px 14px; border: 1px solid var(--ln); border-radius: 14px; background: var(--sf); color: var(--tx); animation: audio-in .22s ease-out; }
+.audio-heading { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.audio-heading div { display:flex; flex-direction:column; gap:2px; }
+.audio-heading small,.audio-legal { color:var(--mu); font-size:12px; }
+.audio-icon { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:color-mix(in srgb,var(--ac) 12%,var(--sf)); color:var(--ac); }
+.audio-icon svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.audio-controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.audio-controls select,.audio-play { min-height:38px; border:1px solid var(--ln); border-radius:10px; padding:7px 11px; background:var(--bg); color:var(--tx); }
+.audio-play { background:var(--ac); color:white; border-color:var(--ac); cursor:pointer; }
+.audio-play:disabled { opacity:.45; cursor:not-allowed; }
+.audio-biblia audio { width:100%; margin-top:12px; }
+.audio-empty { margin:4px 0; color:var(--mu); font-size:13px; line-height:1.45; }
+.audio-error { color:#c44; font-size:13px; }
+.audio-legal { display:block; margin-top:9px; }
+@keyframes audio-in { from { opacity:0; transform:translateY(5px) } to { opacity:1; transform:none } }
+@media (prefers-reduced-motion:reduce) { .audio-biblia { animation:none; } }
+
+/* ---------- mejoras visuales de controles ---------- */
+
+.btn-devocional {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+    background: var(--sf);
+    color: var(--tx);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s ease, border-color .2s ease,
+                color .2s ease, transform .2s ease;
+}
+
+.btn-devocional > span {
+    color: var(--ac);
+}
+
+.btn-devocional:hover {
+    background: color-mix(in srgb, var(--ac) 9%, var(--sf));
+    border-color: var(--ac);
+    color: var(--tx);
+    transform: translateY(-1px);
+}
+
+.btn-devocional:active {
+    transform: scale(.97);
+}
+
+.selector,
+.tamano button,
+.icono,
+.cap,
+.fila,
+.audio-controls select {
+    transition: background-color .18s ease,
+                border-color .18s ease,
+                color .18s ease,
+                transform .18s ease;
+}
+
+.selector:hover:not(:disabled),
+.tamano button:hover,
+.icono:hover,
+.cap:hover {
+    background: color-mix(in srgb, var(--ac) 9%, var(--sf));
+    border-color: var(--ac);
+    color: var(--tx);
+}
+
+.selector:active:not(:disabled),
+.tamano button:active,
+.icono:active,
+.cap:active {
+    transform: scale(.97);
+}
+
+.fila:hover {
+    background: color-mix(in srgb, var(--ac) 8%, var(--sf));
+    color: var(--tx);
+}
+
+.fila.on {
+    background: color-mix(in srgb, var(--ac) 12%, var(--sf));
+    color: var(--tx);
+}
+
+.fila:active {
+    background: color-mix(in srgb, var(--ac) 16%, var(--sf));
+}
+
+.selector:focus-visible,
+.tamano button:focus-visible,
+.icono:focus-visible,
+.cap:focus-visible,
+.fila:focus-visible,
+.btn-devocional:focus-visible,
+.audio-controls select:focus-visible,
+.audio-play:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 3px;
+}
+
+/* Mantener el texto legible en los paneles */
+.hoja {
+    color: var(--tx);
+}
+
+.hoja-cab {
+    color: var(--tx);
+}
+
+.hoja-cab button {
+    color: var(--tx);
+}
+
+/* Barra flotante de selección */
+.acciones {
+    background: var(--sf);
+    color: var(--tx);
+    border: 1px solid var(--ln);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .16);
+}
+
+.acciones .color {
+    border-color: var(--ln);
+}
+
+.color.quitar {
+    color: var(--tx);
+    border-color: var(--ln);
+    background: var(--bg);
+}
+
+.acciones .btn {
+    color: var(--tx);
+}
+
+.acciones .btn:hover {
+    filter: brightness(.96);
+}
+
+/* Accesibilidad y movimiento */
+@media (prefers-reduced-motion: reduce) {
+    .btn-devocional,
+    .selector,
+    .tamano button,
+    .icono,
+    .cap,
+    .fila {
+        transition: none;
+    }
+}
+.btn-devocional {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    gap: 7px;
+
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 0 13px;
+
+    border: 1px solid var(--ln);
+    border-radius: 10px;
+    background: var(--sf);
+    color: var(--tx);
+
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: background .2s ease,
+                border-color .2s ease,
+                transform .2s ease;
+}
+
+.btn-devocional:hover {
+    border-color: var(--ac);
+    background: color-mix(in srgb, var(--ac) 8%, var(--sf));
+}
+
+.btn-devocional:active {
+    transform: scale(.97);
+}
+
+.btn-devocional:focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 3px;
 }

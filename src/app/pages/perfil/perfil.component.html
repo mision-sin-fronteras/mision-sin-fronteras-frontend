@@ -1,0 +1,107 @@
+<main class="page perfil perfil-redesign">
+    <section class="profile-head">
+        <div class="cabecera">
+            <div class="avatar">
+                @if (foto()) {
+                    <img [src]="foto()" alt="Foto de perfil" />
+                } @else {
+                    <span>{{ inicial() }}</span>
+                }
+            </div>
+            <div class="datos">
+                <h1>{{ nombre() }}</h1>
+                <p class="mu">&#64;{{ perfil()?.userName }}</p>
+            </div>
+        </div>
+        <input #archivo type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="elegirFoto($event)" />
+        <button type="button" class="photo-action" [disabled]="subiendo()" (click)="archivo.click()">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            {{ subiendo() ? 'Subiendo foto…' : 'Cambiar foto' }}
+        </button>
+    </section>
+
+    @if (error()) { <p class="err">{{ error() }}</p> }
+    @if (info()) { <p class="ok">{{ info() }}</p> }
+
+    @if (!editando()) {
+        @if (perfil()?.biografia) { <p class="bio">{{ perfil()?.biografia }}</p> }
+        @if (perfil()?.fechaNacimiento) {
+            <p class="profile-detail"><span>Fecha de nacimiento</span><strong>{{ perfil()?.fechaNacimiento }}</strong></p>
+        }
+        <button type="button" class="edit-profile" (click)="editar()">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z"/></svg>
+            Editar perfil
+        </button>
+    } @else {
+        <div class="card form">
+            <label class="fld">Nombre público
+                <input class="input" maxlength="150" [(ngModel)]="nombrePublico" name="nombre" />
+            </label>
+            <label class="fld">Sobre mí
+                <textarea class="input" rows="4" maxlength="1000" [(ngModel)]="biografia" name="bio"></textarea>
+            </label>
+            <label class="fld">Fecha de nacimiento
+                <input class="input" type="date" [(ngModel)]="fechaNacimiento" name="nacimiento" />
+            </label>
+            <div class="row">
+                <button type="button" class="btn" [disabled]="guardando()" (click)="guardar()">{{ guardando() ? 'Guardando…' : 'Guardar cambios' }}</button>
+                <button type="button" class="btn s" (click)="cancelar()">Cancelar</button>
+            </div>
+        </div>
+    }
+
+    <section class="bible-section">
+        <div class="section-heading">
+            <p class="eyebrow">TU ESPACIO PERSONAL</p>
+            <h2>Mi Biblia</h2>
+            <p class="section-subtitle">Todo lo que guardaste en tu recorrido de lectura.</p>
+        </div>
+        <nav class="atajos" aria-label="Mi Biblia">
+            <a class="atajo" routerLink="/perfil/resaltados">
+                <span class="atajo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4 16 9-9 4 4-9 9H4zM13 7l2-2a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3l-2 2"/><path d="m4 20 4-1"/></svg></span>
+                <span class="atajo-text"><strong>Resaltados</strong><small>Pasajes destacados</small></span>
+                <svg class="atajo-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="atajo" routerLink="/perfil/guardados">
+                <span class="atajo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.8L6 21z"/></svg></span>
+                <span class="atajo-text"><strong>Versículos guardados</strong><small>Tu colección personal</small></span>
+                <svg class="atajo-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="atajo" routerLink="/perfil/lectura">
+                <span class="atajo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4"/><circle cx="12" cy="12" r="4"/></svg></span>
+                <span class="atajo-text"><strong>Configuración de lectura</strong><small>Personalizá tu lectura</small></span>
+                <svg class="atajo-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="atajo" routerLink="/devocional">
+                <span class="atajo-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 19.5 6.2 15 16.8 4.4a2.1 2.1 0 0 1 3 3L9.2 18zM5 19.5l4.2-1.2M14.5 6.7l2.8 2.8"/><path d="M4 4h5M4 8h3"/></svg></span>
+                <span class="atajo-text"><strong>Mi devocional</strong><small>Notas y reflexiones</small></span>
+                <svg class="atajo-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            
+<a routerLink="/donaciones" class="perfil-donaciones">
+  <span class="donaciones-icono">
+    <span class="material-icons" aria-hidden="true">volunteer_activism</span>
+  </span>
+
+  <span class="donaciones-contenido">
+    <strong>Apoyar la misión</strong>
+    <span>Ayudanos a seguir compartiendo la Palabra de Dios.</span>
+    <small>
+      <span class="material-icons" aria-hidden="true">favorite</span>
+      Tu aporte ayuda a que sigamos creciendo
+    </small>
+  </span>
+
+  <span class="donaciones-flecha">
+    <span class="material-icons" aria-hidden="true">arrow_forward</span>
+  </span>
+</a>
+
+        </nav>
+    </section>
+
+    <button type="button" class="signout-button" (click)="cerrarSesion()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 16l4-4-4-4m4 4H9"/></svg>
+        Cerrar sesión
+    </button>
+</main>

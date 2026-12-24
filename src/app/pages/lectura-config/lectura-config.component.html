@@ -1,0 +1,283 @@
+
+<main class="page config config-redesign">
+    <a routerLink="/perfil" class="volver">
+        <span aria-hidden="true">←</span>
+        Mi perfil
+    </a>
+
+    <header class="config-header">
+        <div class="header-icon" aria-hidden="true">
+            <span>Aa</span>
+        </div>
+
+        <span class="eyebrow">TU EXPERIENCIA DE LECTURA</span>
+        <h1>Configuración</h1>
+        <p>Personalizá cada detalle para disfrutar de tu lectura.</p>
+    </header>
+
+    @if (guardado()) {
+        <div class="mensaje estado-ok">
+            <span aria-hidden="true">✓</span>
+            Tus preferencias se guardaron correctamente.
+        </div>
+    }
+
+    @if (error()) {
+        <div class="mensaje estado-error">{{ error() }}</div>
+    }
+
+    <!-- VISTA PREVIA -->
+    <section class="preview-card">
+        <div class="section-top">
+            <div>
+                <span class="eyebrow">EXPERIENCIA EN VIVO</span>
+                <h2>Vista previa</h2>
+            </div>
+            <span class="preview-status">
+                <span class="status-dot"></span>
+                En tiempo real
+            </span>
+        </div>
+
+        <div class="preview-paper">
+            <div class="preview-reference">
+                <span>JUAN 3:16</span>
+                <span class="preview-book">Biblia</span>
+            </div>
+
+            <div class="muestra"
+                 [style.font-size.px]="prefs().tamanoLetra"
+                 [style.line-height]="prefs().interlineado">
+
+                <sup class="n">16</sup>
+                <span class="texto-resaltado"
+                      [style.background-color]="prefs().colorResaltado">
+                    Porque de tal manera amó Dios al mundo,
+                </span>
+                que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.
+
+                <div class="preview-separator"></div>
+
+                <sup class="n">6</sup>
+                <span [style.color]="prefs().palabrasJesusActivadas ? prefs().colorPalabrasJesus : null">
+                    Yo soy el camino, y la verdad, y la vida.
+                </span>
+            </div>
+        </div>
+
+        <p class="preview-caption">
+            La vista previa se actualiza mientras personalizás tu lectura.
+        </p>
+    </section>
+
+    <!-- RESALTADO -->
+    <section class="config-group">
+        <div class="group-heading">
+            <div class="group-icon highlight-icon">✦</div>
+            <div>
+                <h2>Resaltado de versículos</h2>
+                <p>Guardá y destacá los pasajes que más te inspiran.</p>
+            </div>
+        </div>
+
+        <div class="config-card">
+            <div class="control-top">
+                <div>
+                    <strong class="control-title">Color de resaltado</strong>
+                    <small class="control-description">
+                        Elegí tu color favorito.
+                    </small>
+                </div>
+                <span class="selection-indicator">
+                    Personalizado
+                </span>
+            </div>
+
+            <div class="colores">
+                @for (c of coloresResaltado; track c) {
+                    <button type="button"
+                            class="color"
+                            [class.on]="prefs().colorResaltado === c"
+                            [style.background]="c"
+                            [attr.aria-label]="'Color ' + c"
+                            [attr.aria-pressed]="prefs().colorResaltado === c"
+                            (click)="cambiar({ colorResaltado: c })">
+                        @if (prefs().colorResaltado === c) {
+                            <span aria-hidden="true">✓</span>
+                        }
+                    </button>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- PALABRAS DE JESÚS -->
+    <section class="config-group">
+        <div class="group-heading">
+            <div class="group-icon jesus-icon">♡</div>
+            <div>
+                <h2>Palabras de Jesús</h2>
+                <p>Distinguí visualmente sus palabras durante la lectura.</p>
+            </div>
+        </div>
+
+        <div class="config-card">
+            <label class="switch-row">
+                <span class="switch-text">
+                    <strong>Destacar palabras de Jesús</strong>
+                    <small>Aplicar un color especial en la Biblia.</small>
+                </span>
+
+                <span class="switch">
+                    <input type="checkbox"
+                           [checked]="prefs().palabrasJesusActivadas"
+                           (change)="cambiar({ palabrasJesusActivadas: !prefs().palabrasJesusActivadas })"
+                           aria-label="Destacar palabras de Jesús"/>
+                    <span class="switch-track">
+                        <span class="switch-thumb"></span>
+                    </span>
+                </span>
+            </label>
+
+            @if (prefs().palabrasJesusActivadas) {
+                <div class="subcontrol">
+                    <div class="control-top">
+                        <div>
+                            <strong class="control-title">Color de las palabras</strong>
+                            <small class="control-description">
+                                Seleccioná el tono que más te guste.
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="colores">
+                        @for (c of coloresJesus; track c) {
+                            <button type="button"
+                                    class="color"
+                                    [class.on]="prefs().colorPalabrasJesus === c"
+                                    [style.background]="c"
+                                    [attr.aria-label]="'Color ' + c"
+                                    [attr.aria-pressed]="prefs().colorPalabrasJesus === c"
+                                    (click)="cambiar({ colorPalabrasJesus: c })">
+                                @if (prefs().colorPalabrasJesus === c) {
+                                    <span aria-hidden="true">✓</span>
+                                }
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="info-note">
+                    <span aria-hidden="true">ⓘ</span>
+                    Solo se nota en las versiones que marcan las palabras de Jesús.
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- VISUALIZACIÓN -->
+    <section class="config-group">
+        <div class="group-heading">
+            <div class="group-icon text-icon">Aa</div>
+            <div>
+                <h2>Visualización del texto</h2>
+                <p>Encontrá el equilibrio ideal para leer cómodamente.</p>
+            </div>
+        </div>
+
+        <div class="config-card">
+            <label class="fld">
+                <span class="range-heading">
+                    <span class="range-info">
+                        <strong>Tamaño de letra</strong>
+                        <small>Modificá el tamaño del texto bíblico.</small>
+                    </span>
+                    <span class="range-value">
+                        {{ prefs().tamanoLetra }} <small>px</small>
+                    </span>
+                </span>
+
+                <input class="range-modern"
+                       type="range"
+                       min="15" max="30" step="1"
+                       [value]="prefs().tamanoLetra"
+                       (change)="cambiar({ tamanoLetra: numero($event) })"
+                       aria-label="Tamaño de letra"/>
+
+                <span class="range-limits">
+                    <small>Aa</small>
+                    <small class="range-large">Aa</small>
+                </span>
+            </label>
+
+            <div class="control-divider"></div>
+
+            <label class="fld">
+                <span class="range-heading">
+                    <span class="range-info">
+                        <strong>Interlineado</strong>
+                        <small>Espacio entre las líneas del texto.</small>
+                    </span>
+                    <span class="range-value">
+                        {{ prefs().interlineado }}
+                    </span>
+                </span>
+
+                <input class="range-modern"
+                       type="range"
+                       min="1.2" max="2.2" step="0.1"
+                       [value]="prefs().interlineado"
+                       (change)="cambiar({ interlineado: numero($event) })"
+                       aria-label="Interlineado"/>
+
+                <span class="range-limits">
+                    <small>Compacto</small>
+                    <small>Espaciado</small>
+                </span>
+            </label>
+        </div>
+    </section>
+
+    <!-- VERSIÓN BÍBLICA -->
+    <section class="config-group">
+        <div class="group-heading">
+            <div class="group-icon bible-icon">▤</div>
+            <div>
+                <h2>Versión bíblica</h2>
+                <p>Elegí tu traducción preferida para comenzar a leer.</p>
+            </div>
+        </div>
+
+        <div class="config-card">
+            <label class="fld">
+                <strong class="control-title">Versión predeterminada</strong>
+                <small class="control-description">
+                    Se utilizará al abrir la Biblia.
+                </small>
+
+                <div class="select-wrapper">
+                    <select class="input select-modern"
+                            [ngModel]="prefs().versionPredeterminadaId ?? null"
+                            (ngModelChange)="cambiar({ versionPredeterminadaId: $event })">
+                        <option [ngValue]="null">La última que leí</option>
+                        @for (t of versiones(); track t.traduccionId) {
+                            <option [ngValue]="t.traduccionId">
+                                {{ t.abreviatura }} · {{ t.nombre }}
+                            </option>
+                        }
+                    </select>
+                    <span class="select-arrow" aria-hidden="true">⌄</span>
+                </div>
+            </label>
+        </div>
+    </section>
+
+    <a routerLink="/biblia" class="volver-biblia">
+        <span class="bible-link-icon" aria-hidden="true">▤</span>
+        <span>
+            <strong>Volver a la Biblia</strong>
+            <small>Continuar con tu lectura</small>
+        </span>
+        <span class="link-arrow" aria-hidden="true">→</span>
+    </a>
+</main>

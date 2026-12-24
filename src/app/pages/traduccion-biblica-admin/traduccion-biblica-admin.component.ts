@@ -8,6 +8,7 @@ import { Idioma, mensajeError, TraduccionBiblica } from '../../model';
 import { SincronizacionTraducciones } from '../../model/SincronizaciónTraducciones';
 import { BibliaService } from '../../service/biblia.service';
 
+
 @Component({
     selector: 'app-traduccion-biblica-admin',
     standalone: true,

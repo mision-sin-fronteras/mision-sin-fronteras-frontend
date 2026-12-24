@@ -1,0 +1,145 @@
+<main class="biblia">
+
+    <header class="barra">
+        <button type="button" class="selector" (click)="abrirLibros()" [disabled]="libros().length === 0">
+            {{ capitulo()?.reference || i18n.t('bible') }} <span aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="selector version" (click)="abrirVersiones()" [disabled]="traducciones().length === 0">
+            {{ traduccion()?.abreviatura || '…' }} <span aria-hidden="true">▾</span>
+        </button>
+        <span class="tamano">
+            <button type="button" aria-label="Letra más chica" (click)="cambiarTamano(-1)">A−</button>
+            <button type="button" aria-label="Letra más grande" (click)="cambiarTamano(1)">A+</button>
+        </span>
+    </header>
+
+    @if (!enMiIdioma() && traducciones().length > 0) {
+        <p class="aviso-idioma">{{ i18n.t('otherLangs') }}</p>
+    }
+
+    @if (error()) {
+        <p class="err">{{ error() }}</p>
+    }
+
+    @if (traducciones().length === 0 && !error()) {
+        <p class="mu vacio">{{ i18n.t('noVersions') }}</p>
+    }
+
+    @if (cargando()) {
+        <div class="cargando" aria-busy="true">
+            <i></i><i></i><i></i><i></i><i></i>
+        </div>
+    } @else if (capitulo()) {
+        <article class="lector" [style.font-size.px]="tamano()" dir="auto">
+            @for (p of parrafos(); track $index) {
+                @switch (p.clase) {
+                    @case ('titulo') { <h3 class="b-titulo">{{ textoDe(p) }}</h3> }
+                    @case ('nota') { <p class="b-nota">{{ textoDe(p) }}</p> }
+                    @case ('vacio') { <div class="b-vacio"></div> }
+                    @default {
+                        <p class="b-parrafo" [class.poesia]="p.clase === 'poesia'" [style.padding-inline-start.em]="p.sangria * 1.2">
+                            @for (x of p.partes; track $index) {
+                                @if (x.numero) {
+                                    <sup class="num">{{ x.texto }}</sup>
+                                } @else {
+                                    <span class="v" [class.sel]="!!x.id && seleccion().includes(x.id)" [class.jesus]="x.jesus"
+                                          [style.background-color]="x.id ? marcas()[x.id] : null"
+                                          (click)="alternar(x.id)">{{ x.texto }}</span>
+                                }
+                            }
+                        </p>
+                    }
+                }
+            }
+
+            <nav class="pasar">
+                @if (previo(); as p) {
+                    <button type="button" class="btn s" (click)="irA(p)">← {{ i18n.t('back') }}</button>
+                } @else { <span></span> }
+                @if (siguiente(); as n) {
+                    <button type="button" class="btn" (click)="irA(n)">{{ i18n.t('next') }} →</button>
+                }
+            </nav>
+
+            @if (capitulo()?.copyright) {
+                <p class="derechos">{{ capitulo()?.copyright }}</p>
+            }
+        </article>
+    }
+
+    @if (seleccion().length > 0) {
+        <div class="acciones" role="toolbar">
+            <b>{{ referenciaSeleccion() }}</b>
+            <span class="colores">
+                @for (c of colores; track c) {
+                    <button type="button" class="color" [style.background]="c" aria-label="Resaltar" (click)="marcar(c)"></button>
+                }
+                <button type="button" class="color quitar" aria-label="Quitar resaltado" (click)="marcar(null)">✕</button>
+            </span>
+            <button type="button" class="btn s sm" (click)="copiar()">{{ copiado() ? i18n.t('copied') : i18n.t('copy') }}</button>
+            <button type="button" class="btn wa sm" (click)="compartir()">WhatsApp</button>
+        </div>
+    }
+
+    @if (panel() !== 'ninguno') {
+        <div class="velo" (click)="panel.set('ninguno')"></div>
+        <section class="hoja" role="dialog" aria-modal="true">
+            <header class="hoja-cab">
+                @if (panel() === 'capitulos') {
+                    <button type="button" class="icono" aria-label="Volver" (click)="panel.set('libros')">←</button>
+                }
+                <b>
+                    @switch (panel()) {
+                        @case ('versiones') { {{ i18n.t('versions') }} }
+                        @case ('libros') { {{ i18n.t('books') }} }
+                        @default { {{ libroElegido()?.name }} }
+                    }
+                </b>
+                <button type="button" class="icono" aria-label="Cerrar" (click)="panel.set('ninguno')">✕</button>
+            </header>
+
+            <div class="hoja-cuerpo">
+                @switch (panel()) {
+                    @case ('versiones') {
+                        <input class="input" type="search" [placeholder]="i18n.t('searchVersion')"
+                               [ngModel]="busquedaVersion()" (ngModelChange)="busquedaVersion.set($event)" />
+                        @for (t of versionesFiltradas(); track t.traduccionId) {
+                            <button type="button" class="fila" [class.on]="t.traduccionId === traduccion()?.traduccionId"
+                                    (click)="elegirTraduccion(t)">
+                                <b>{{ t.abreviatura }}</b>
+                                <span>{{ t.nombre }}</span>
+                            </button>
+                        }
+                    }
+                    @case ('libros') {
+                        <input class="input" type="search" [placeholder]="i18n.t('searchBook')"
+                               [ngModel]="busquedaLibro()" (ngModelChange)="busquedaLibro.set($event)" />
+                        @if (antiguo().length > 0) {
+                            <h4>{{ i18n.t('oldT') }}</h4>
+                            <div class="libros-grid">
+                                @for (l of antiguo(); track l.id) {
+                                    <button type="button" class="fila libro" (click)="abrirLibro(l)">{{ l.name }}</button>
+                                }
+                            </div>
+                        }
+                        @if (nuevo().length > 0) {
+                            <h4>{{ i18n.t('newT') }}</h4>
+                            <div class="libros-grid">
+                                @for (l of nuevo(); track l.id) {
+                                    <button type="button" class="fila libro" (click)="abrirLibro(l)">{{ l.name }}</button>
+                                }
+                            </div>
+                        }
+                    }
+                    @default {
+                        <div class="cuadricula">
+                            @for (c of capitulos(); track c.id) {
+                                <button type="button" class="cap" (click)="elegirCapitulo(c)">{{ c.number }}</button>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        </section>
+    }
+</main>

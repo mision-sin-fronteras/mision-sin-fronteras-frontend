@@ -3,8 +3,6 @@ import { WelcomeComponent } from './pages/welcome/welcome.component';
 import { HomeComponent } from './pages/home/home.component';
 import { PathComponent } from './pages/path/path.component';
 import { PathDetailComponent } from './pages/path-detail/path-detail.component';
-import { VersesComponent } from './pages/verses/verses.component';
-import { VideosComponent } from './pages/videos/videos.component';
 import { MoreComponent } from './pages/more/more.component';
 import { LoginComponent } from './pages/login/login.component';
 import { RecursoAdminComponent } from './pages/recurso-admin/recurso-admin.component';
@@ -20,6 +18,10 @@ import { sesionGuard } from './guard/sesion.guard';
 import { authGuard } from './guard/auth.guard';
 import { DevocionalComponent } from './pages/devocional/devocional.component';
 import { BibliaComponent } from './pages/biblia/biblia.component';
+import { VersiculosMarcadosComponent } from './pages/versiculos-marcados/versiculos-marcados.component';
+import { LecturaConfigComponent } from './pages/lectura-config/lectura-config.component';
+import { PerfilComponent } from './pages/perfil/perfil.component';
+import { DonacionesComponent } from './pages/donaciones/donaciones.component';
 
 
 export const routes: Routes = [
@@ -32,9 +34,8 @@ export const routes: Routes = [
   { path: 'home', component: HomeComponent, canActivate: [sesionGuard] },
   { path: 'path', component: PathComponent, canActivate: [sesionGuard] },
   { path: 'path/:id', component: PathDetailComponent, canActivate: [sesionGuard] },
-  { path: 'verses', component: VersesComponent, canActivate: [sesionGuard] },
+  { path: 'verses', redirectTo: 'biblia', pathMatch: 'full' },
     { path: 'biblia', component: BibliaComponent, canActivate: [sesionGuard] },
-  { path: 'videos', component: VideosComponent, canActivate: [sesionGuard] },
 
   { path: 'more', component: MoreComponent, canActivate: [sesionGuard] },
     { path: 'devocional', component: DevocionalComponent, canActivate: [authGuard] },
@@ -48,8 +49,14 @@ export const routes: Routes = [
   { path: 'admin/paises', component: PaisAdminComponent, canActivate: [adminGuard] },
   { path: 'admin/paises-idiomas', component: PaisIdiomaAdminComponent, canActivate: [adminGuard] },
   { path: 'admin/traducciones-biblicas', component: TraduccionBiblicaAdminComponent, canActivate: [adminGuard] },
+  { path: 'donaciones', component: DonacionesComponent },
   { path: 'admin/usuarios', component: UsuariosAdminComponent, canActivate: [adminGuard] },
+  { path: 'perfil', component: PerfilComponent, canActivate: [authGuard] },
+  { path: 'perfil/lectura', component: LecturaConfigComponent, canActivate: [authGuard] },
+  { path: 'perfil/guardados', component: VersiculosMarcadosComponent, canActivate: [authGuard], data: { tipo: 'guardados' } },
+  { path: 'perfil/resaltados', component: VersiculosMarcadosComponent, canActivate: [authGuard], data: { tipo: 'resaltados' } },
 
   { path: '**', redirectTo: 'home' },
+   
 
 ];

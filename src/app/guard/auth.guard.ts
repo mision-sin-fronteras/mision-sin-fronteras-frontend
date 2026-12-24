@@ -13,17 +13,14 @@ function tokenVencido(token: string): boolean {
 }
 
 export const authGuard: CanActivateFn = (_route, state) => {
-  const router = inject(Router);
   const auth = inject(AuthService);
-  const token = localStorage.getItem('jwt_token');
+  const router = inject(Router);
 
-  if (token && !tokenVencido(token)) {
+  if (auth.isLoggedIn() && auth.token()) {
     return true;
   }
 
-   if (auth.isLoggedIn()) {
-    return true;
-  }
-
-  return inject(Router).createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+  return router.createUrlTree(['/login'], {
+    queryParams: { returnUrl: state.url }
+  });
 };

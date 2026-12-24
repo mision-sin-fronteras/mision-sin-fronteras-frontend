@@ -1,0 +1,39 @@
+<main class="page marcados">
+    <a routerLink="/perfil" class="mu">← Mi perfil</a>
+    <h1>{{ tipo === 'resaltados' ? 'Resaltados' : 'Versículos guardados' }}</h1>
+
+    @if (libros().length > 1) {
+        <select class="input filtro" [ngModel]="libroFiltro()" (ngModelChange)="libroFiltro.set($event)" aria-label="Filtrar por libro">
+            <option value="">📖 Todos los libros</option>
+            @for (l of libros(); track l.codigo) { <option [value]="l.codigo">{{ l.nombre }}</option> }
+        </select>
+    }
+
+    @if (error()) { <p class="err">{{ error() }}</p> }
+
+    @if (cargando()) {
+        <p class="mu">Cargando…</p>
+    } @else if (visibles().length === 0) {
+        <p class="mu vacio">
+            @if (tipo === 'resaltados') { Todavía no resaltaste ningún versículo. Tocá un versículo en la Biblia y elegí un color. }
+            @else { Todavía no guardaste ningún versículo. Tocá un versículo en la Biblia y elegí ☆ Guardar. }
+        </p>
+    }
+
+    @for (g of visibles(); track g.clave) {
+        <article class="tarjeta">
+            <p class="acto">{{ tipo === 'resaltados' ? 'Resaltaste' : 'Guardaste' }} <b>{{ referenciaDe(g) }} {{ g.abreviatura }}</b></p>
+            <blockquote [style.border-color]="g.color || 'var(--ac)'">
+                @if (textoDe(g)) { {{ textoDe(g) }} } @else { <span class="mu">…</span> }
+            </blockquote>
+            <footer>
+                <a class="btn s sm" routerLink="/biblia" [queryParams]="{ t: g.traduccionId, c: g.capituloId }">Leer capítulo</a>
+                <button type="button" class="btn s sm" (click)="quitar(g)">🗑 Quitar</button>
+            </footer>
+        </article>
+    }
+
+    @for (d of derechos(); track d) {
+        <p class="derechos">{{ d }}</p>
+    }
+</main>

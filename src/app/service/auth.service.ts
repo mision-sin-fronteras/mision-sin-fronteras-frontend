@@ -1,6 +1,6 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { CanActivateFn, Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { catchError, tap, timeout } from 'rxjs/operators';
 import { environment } from '../enviroments/environment.development';
@@ -12,8 +12,17 @@ export interface UsuarioLogin {
   password: string;
 }
 
-// El backend usa sesión (cookie JSESSIONID, por eso withCredentials) y además devuelve un JWT,
-// que se guarda por si más adelante se valida en el servidor.
+export const adminGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+
+  if (auth.isAdmin()) {
+    return true;
+  }
+
+  return router.createUrlTree(['/login']);
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -68,4 +77,6 @@ export class AuthService {
       .post<LoginResponse>(`${this.baseUrl}/registro`, credentials, { withCredentials: true })
       .pipe(timeout(this.REQUEST_TIMEOUT_MS));
   }
+
+  
 }

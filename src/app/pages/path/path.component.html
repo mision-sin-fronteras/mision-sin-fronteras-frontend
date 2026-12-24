@@ -1,12 +1,68 @@
-<main class="page">
-  <h1>{{ i18n.nav()[1] }}</h1>
-  <p class="mu">{{ i18n.t('pathSub') }}</p>
-  <div class="bar"><i [style.width.%]="progreso()"></i></div>
-  <p class="mu">{{ hechos() }}/{{ lista().length }}</p>
-  @for (r of lista(); track r.recursoId; let i = $index) {
-    <a class="card lesson" [routerLink]="['/path', r.recursoId]">
-      <div class="num" [class.ok]="session.leidos().includes(r.recursoId!)">{{ session.leidos().includes(r.recursoId!) ? '✓' : i + 1 }}</div>
-      <div><b>{{ r.titulo }}</b><span class="mu">{{ r.referenciaExterna }}</span></div>
+<main class="page conoce-page">
+  <header class="conoce-hero">
+    <span class="eyebrow">TU CAMINO DE FE</span>
+    <h1>{{ i18n.nav()[1] }}</h1>
+    <p class="conoce-intro">{{ i18n.t('pathSub') }}</p>
+    <div class="progreso-card">
+
+@if (recorridoCompletado()) {
+  <div class="finalizacion-card">
+    <span class="finalizacion-icono">✦</span>
+
+    <h2>¡Devocional terminado!</h2>
+
+    <p>
+      Completaste todas las lecciones de este recorrido.
+      Ahora te invitamos a seguir creciendo y conocer más
+      profundamente la Palabra de Dios.
+    </p>
+
+    <a routerLink="/biblia" class="btn-biblia">
+      <span>Conocer la Palabra de Dios</span>
+      <span aria-hidden="true">→</span>
     </a>
-  } @empty { <p class="mu">{{ i18n.t('empty') }}</p> }
+  </div>
+}
+
+      <div class="progreso-meta">
+        <span>Tu progreso</span>
+        <strong>{{ hechos() }} de {{ lista().length }} lecciones</strong>
+      </div>
+      <div class="bar" role="progressbar" [attr.aria-valuenow]="progreso()" aria-valuemin="0" aria-valuemax="100">
+        <i [style.width.%]="progreso()"></i>
+      </div>
+      <span class="progreso-pct">{{ progreso() }}% completado</span>
+    </div>
+  </header>
+
+  <section class="lecciones-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">EMPEZÁ A DESCUBRIR</span>
+        <h2>Tu recorrido</h2>
+      </div>
+      <span class="total-lecciones">{{ lista().length }} lecciones</span>
+    </div>
+
+    <div class="lecciones-lista">
+      @for (r of lista(); track r.recursoId; let i = $index) {
+        <a class="leccion-card" [routerLink]="['/path', r.recursoId]" [class.completada]="session.leidos().includes(r.recursoId!)">
+          <span class="leccion-numero">
+            @if (session.leidos().includes(r.recursoId!)) { <span class="check-mark" aria-label="Completada">✓</span> }
+            @else { {{ i + 1 }} }
+          </span>
+          <span class="leccion-contenido">
+            <span class="leccion-titulo">{{ r.titulo }}</span>
+            @if (r.referenciaExterna) { <span class="leccion-ref">{{ r.referenciaExterna }}</span> }
+          </span>
+          <span class="leccion-flecha" aria-hidden="true">→</span>
+        </a>
+      } @empty {
+        <div class="estado-vacio">
+          <span class="vacio-linea"></span>
+          <p>{{ i18n.t('empty') }}</p>
+        </div>
+      }
+    </div>
+  </section>
 </main>
