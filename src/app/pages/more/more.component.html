@@ -1,54 +1,98 @@
+
 <main class="page more-page">
   <header class="more-header">
     <p class="eyebrow">CUENTA</p>
     <h1>{{ i18n.nav()[4] }}</h1>
-    <p class="mu">{{ session.pais()?.nombre }} <span aria-hidden="true">·</span> {{ session.idioma()?.nombreNativo || session.idioma()?.nombre }}</p>
+    <p class="mu">
+      {{ session.pais()?.nombre }}
+      <span aria-hidden="true">·</span>
+      {{ session.idioma()?.nombreNativo || session.idioma()?.nombre }}
+    </p>
   </header>
 
   <nav class="more-options" aria-label="Más opciones">
+
     <a class="more-option" routerLink="/welcome" (click)="session.limpiar()">
       <span class="option-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.2 2.4 3.2 5.4 3.2 9s-1 6.6-3.2 9c-2.2-2.4-3.2-5.4-3.2-9S9.8 5.4 12 3Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3.5 12h17M12 3c2.2 2.4 3.2 5.4 3.2 9s-1 6.6-3.2 9c-2.2-2.4-3.2-5.4-3.2-9S9.8 5.4 12 3Z"/>
+        </svg>
       </span>
-      <span class="option-copy"><strong>{{ i18n.t('changeLang') }}</strong><small>País e idioma</small></span>
-      <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      <span class="option-copy">
+        <strong>{{ i18n.t('changeLang') }}</strong>
+        <small>País e idioma</small>
+      </span>
+      <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m9 18 6-6-6-6"/>
+      </svg>
     </a>
 
     <a class="more-option" routerLink="/perfil">
       <span class="option-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.7-3.5 3.2-5.5 7.2-5.5s6.5 2 7.2 5.5"/></svg>
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="8" r="3.5"/>
+          <path d="M4.8 20c.7-3.5 3.2-5.5 7.2-5.5s6.5 2 7.2 5.5"/>
+        </svg>
       </span>
-      <span class="option-copy"><strong>Mi perfil</strong><small>Tu información y actividad</small></span>
-      <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      <span class="option-copy">
+        <strong>Mi perfil</strong>
+        <small>Tu información y actividad</small>
+      </span>
+      <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m9 18 6-6-6-6"/>
+      </svg>
     </a>
-
-    <button class="more-option discreet-option" type="button" role="switch" [attr.aria-checked]="session.discreto()" [class.is-active]="session.discreto()" (click)="session.discreto.set(!session.discreto())">
-      <span class="option-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v2"/></svg>
-      </span>
-      <span class="option-copy"><strong>{{ i18n.t('discreet') }}</strong><small>{{ session.discreto() ? 'Activado' : 'Desactivado' }}</small></span>
-      <span class="switch-track" aria-hidden="true"><span></span></span>
-    </button>
 
     @if (auth.isLoggedIn()) {
       @if (auth.isAdmin()) {
         <a class="more-option" routerLink="/admin/recursos">
-          <span class="option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg></span>
-          <span class="option-copy"><strong>Administración</strong><small>Gestionar recursos</small></span>
-          <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span class="option-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/>
+              <circle cx="12" cy="12" r="4"/>
+            </svg>
+          </span>
+          <span class="option-copy">
+            <strong>Administración</strong>
+            <small>Gestionar recursos</small>
+          </span>
+          <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
         </a>
       }
+
       <button class="more-option logout-option" type="button" (click)="auth.logout()">
-        <span class="option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 16l4-4-4-4m4 4H9"/></svg></span>
-        <span class="option-copy"><strong>{{ i18n.t('logout') }}</strong><small>Cerrar tu sesión</small></span>
-        <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <span class="option-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 16l4-4-4-4m4 4H9"/>
+          </svg>
+        </span>
+        <span class="option-copy">
+          <strong>{{ i18n.t('logout') }}</strong>
+          <small>Cerrar tu sesión</small>
+        </span>
+        <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
       </button>
     } @else {
       <a class="more-option" routerLink="/login">
-        <span class="option-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M10 16l-4-4 4-4m-4 4h11"/></svg></span>
-        <span class="option-copy"><strong>{{ i18n.t('login') }}</strong><small>Ingresar a tu cuenta</small></span>
-        <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        <span class="option-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M10 16l-4-4 4-4m-4 4h11"/>
+          </svg>
+        </span>
+        <span class="option-copy">
+          <strong>{{ i18n.t('login') }}</strong>
+          <small>Ingresar a tu cuenta</small>
+        </span>
+        <svg class="option-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="m9 18 6-6-6-6"/>
+        </svg>
       </a>
     }
+
   </nav>
 </main>

@@ -1,41 +1,111 @@
+
 <button class="btn-volver" type="button" (click)="volver()" aria-label="Volver al inicio">
-  <svg class="btn-volver__icon" width="18" height="18" viewBox="0 0 24 24"
-       fill="none" stroke="currentColor" stroke-width="2"
-       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M19 12H5" />
-    <path d="M12 19l-7-7 7-7" />
-  </svg>
-  <span>Volver</span>
+    <svg class="btn-volver__icon" width="18" height="18" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5" />
+        <path d="M12 19l-7-7 7-7" />
+    </svg>
+    <span>Volver</span>
 </button>
 
 <div class="gate">
     <h1>{{ modo() === 'login' ? 'Ingresar' : 'Crear cuenta' }}</h1>
 
-    @if (info()) { <p class="ok">{{ info() }}</p> }
-
-    <input class="input" placeholder="Usuario" [(ngModel)]="userName" name="u" autocomplete="username" />
-
-    <input class="input" type="password" placeholder="Contraseña" [(ngModel)]="password" name="p"
-           [autocomplete]="modo() === 'login' ? 'current-password' : 'new-password'"
-           (keyup.enter)="modo() === 'login' && enviar()" />
-
-    @if (modo() === 'registro') {
-        <input class="input" type="password" placeholder="Repetir contraseña" [(ngModel)]="confirmar" name="c"
-               autocomplete="new-password" (keyup.enter)="enviar()" />
-        <p class="mu">Mínimo 8 caracteres.</p>
+    @if (info()) {
+        <p class="ok">{{ info() }}</p>
     }
 
-    @if (error()) { <p class="err">{{ error() }}</p> }
+    <input
+        class="input"
+        placeholder="Usuario"
+        [(ngModel)]="userName"
+        name="u"
+        autocomplete="username"
+    />
 
-    <button class="btn full" [disabled]="cargando()" (click)="enviar()">
+    <input
+        class="input"
+        type="password"
+        placeholder="Contraseña"
+        [(ngModel)]="password"
+        name="p"
+        [autocomplete]="modo() === 'login' ? 'current-password' : 'new-password'"
+        (keyup.enter)="modo() === 'login' && enviar()"
+    />
+
+    @if (modo() === 'login') {
+        <div class="recuperar-password">
+            <button type="button" class="link">
+                ¿Olvidaste tu contraseña?
+            </button>
+        </div>
+    }
+
+    @if (modo() === 'registro') {
+        <div class="password-requisitos">
+            <p class="requisitos-titulo">Tu contraseña debe contener:</p>
+
+            <span [class.cumplido]="cumpleLongitud">
+                <span class="requisito-icono">{{ cumpleLongitud ? '✓' : '○' }}</span>
+                Al menos 8 caracteres
+            </span>
+
+            <span [class.cumplido]="cumpleNumero">
+                <span class="requisito-icono">{{ cumpleNumero ? '✓' : '○' }}</span>
+                Al menos un número
+            </span>
+
+            <span [class.cumplido]="cumpleEspecial">
+                <span class="requisito-icono">{{ cumpleEspecial ? '✓' : '○' }}</span>
+                Al menos un carácter especial
+            </span>
+            @if (modo() === 'registro') {
+    <input
+        class="input"
+        type="email"
+        placeholder="Correo electrónico"
+        [(ngModel)]="email"
+        name="email"
+        autocomplete="email"
+    />
+}
+        </div>
+
+        <input
+            class="input"
+            type="password"
+            placeholder="Repetir contraseña"
+            [(ngModel)]="confirmar"
+            name="c"
+            autocomplete="new-password"
+            (keyup.enter)="enviar()"
+        />
+    }
+
+    @if (error()) {
+        <p class="err">{{ error() }}</p>
+    }
+
+    <button
+        class="btn full"
+        [disabled]="cargando() || (modo() === 'registro' && !passwordValida)"
+        (click)="enviar()"
+    >
         {{ modo() === 'login' ? 'Entrar' : 'Crear cuenta' }}
     </button>
 
     <p class="switch">
         @if (modo() === 'login') {
-            ¿No tenés cuenta? <button type="button" class="link" (click)="cambiarModo('registro')">Crear cuenta</button>
+            ¿No tenés cuenta?
+            <button type="button" class="link" (click)="cambiarModo('registro')">
+                Crear cuenta
+            </button>
         } @else {
-            ¿Ya tenés cuenta? <button type="button" class="link" (click)="cambiarModo('login')">Iniciar sesión</button>
+            ¿Ya tenés cuenta?
+            <button type="button" class="link" (click)="cambiarModo('login')">
+                Iniciar sesión
+            </button>
         }
     </p>
 </div>

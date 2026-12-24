@@ -94,3 +94,68 @@ h1 { margin-bottom: 18px; text-align: center; }
     font-weight: 700;
     cursor: pointer;
 }
+
+/* Recuperación de contraseña */
+
+.recuperar-password {
+    display: flex;
+    justify-content: flex-end;
+    margin: -2px 0 14px;
+}
+
+.recuperar-password .link {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Requisitos de contraseña */
+
+.password-requisitos {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 0 0 14px;
+    padding: 12px 13px;
+    border: 1px solid var(--ln);
+    border-radius: 11px;
+    background: var(--bg);
+}
+
+.requisitos-titulo {
+    margin: 0 0 2px;
+    color: var(--mu);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.password-requisitos > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--mu);
+    font-size: 11px;
+    transition: color .2s ease;
+}
+
+.password-requisitos > span.cumplido {
+    color: var(--ok);
+}
+
+.requisito-icono {
+    display: inline-grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.password-requisitos > span.cumplido .requisito-icono {
+    background: var(--ok-bg);
+}
+
+.gate .btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}

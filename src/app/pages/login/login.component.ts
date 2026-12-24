@@ -1,3 +1,4 @@
+
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -28,6 +29,23 @@ export class LoginComponent {
     userName = '';
     password = '';
     confirmar = '';
+    email = '';
+    // Reglas de contraseña
+    get cumpleLongitud(): boolean {
+        return this.password.length >= 8;
+    }
+
+    get cumpleNumero(): boolean {
+        return /[0-9]/.test(this.password);
+    }
+
+    get cumpleEspecial(): boolean {
+        return /[^\p{L}\p{N}\s]/u.test(this.password);
+    }
+
+    get passwordValida(): boolean {
+        return this.cumpleLongitud && this.cumpleNumero && this.cumpleEspecial;
+    }
 
     volver(): void {
         this.router.navigate(['/home']);
@@ -39,6 +57,7 @@ export class LoginComponent {
         this.info.set('');
         this.password = '';
         this.confirmar = '';
+        this.email = '';
     }
 
     enviar(): void {
@@ -49,13 +68,13 @@ export class LoginComponent {
         }
     }
 
-    // Si venía de una pantalla protegida (ej. /devocional), vuelve ahí.
-    // Si no: el ADMIN va al panel y el resto al inicio.
     private destinoTrasLogin(): string {
         const pedido = this.route.snapshot.queryParamMap.get('returnUrl');
+
         if (pedido && pedido.startsWith('/') && !pedido.startsWith('//')) {
             return pedido;
         }
+
         return this.auth.isAdmin() ? '/admin/recursos' : '/home';
     }
 
@@ -63,7 +82,11 @@ export class LoginComponent {
         this.error.set('');
         this.info.set('');
         this.cargando.set(true);
-        this.auth.login({ userName: this.userName, password: this.password }).subscribe({
+
+        this.auth.login({
+            userName: this.userName,
+            password: this.password
+        }).subscribe({
             next: () => this.router.navigateByUrl(this.destinoTrasLogin()),
             error: e => {
                 this.cargando.set(false);
@@ -73,34 +96,49 @@ export class LoginComponent {
     }
 
     private registrar(): void {
-        this.error.set('');
-        if (this.userName.trim().length < 3) {
-            this.error.set('El usuario debe tener al menos 3 caracteres.');
-            return;
-        }
-        if (this.password.length < 8) {
-            this.error.set('La contraseña debe tener al menos 8 caracteres.');
-            return;
-        }
-        if (this.password !== this.confirmar) {
-            this.error.set('Las contraseñas no coinciden.');
-            return;
-        }
+    this.error.set('');
 
-        this.cargando.set(true);
-        this.auth.registro({ userName: this.userName.trim(), password: this.password }).subscribe({
-            next: () => {
-                this.cargando.set(false);
-                this.userName = this.userName.trim();
-                this.password = '';
-                this.confirmar = '';
-                this.modo.set('login');
-                this.info.set('Cuenta creada. Ahora iniciá sesión.');
-            },
-            error: e => {
-                this.cargando.set(false);
-                this.error.set(mensajeError(e));
-            },
-        });
+    if (this.userName.trim().length < 3) {
+        this.error.set('El usuario debe tener al menos 3 caracteres.');
+        return;
     }
+
+    if (!this.email.trim() ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim())) {
+        this.error.set('Ingresá un correo electrónico válido.');
+        return;
+    }
+
+    if (!this.passwordValida) {
+        this.error.set('La contraseña debe cumplir todos los requisitos indicados.');
+        return;
+    }
+
+    if (this.password !== this.confirmar) {
+        this.error.set('Las contraseñas no coinciden.');
+        return;
+    }
+
+    this.cargando.set(true);
+
+    this.auth.registro({
+        userName: this.userName.trim(),
+        email: this.email.trim().toLowerCase(),
+        password: this.password
+    }).subscribe({
+        next: () => {
+            this.cargando.set(false);
+            this.userName = this.userName.trim();
+            this.email = '';
+            this.password = '';
+            this.confirmar = '';
+            this.modo.set('login');
+            this.info.set('Cuenta creada. Ahora iniciá sesión.');
+        },
+        error: e => {
+            this.cargando.set(false);
+            this.error.set(mensajeError(e));
+        }
+    });
+}
 }
