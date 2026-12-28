@@ -1,37 +1,39 @@
+
 <main class="page conoce-page">
   <header class="conoce-hero">
     <span class="eyebrow">TU CAMINO DE FE</span>
     <h1>{{ i18n.nav()[1] }}</h1>
     <p class="conoce-intro">{{ i18n.t('pathSub') }}</p>
+
     <div class="progreso-card">
-
-@if (recorridoCompletado()) {
-  <div class="finalizacion-card">
-    <span class="finalizacion-icono">✦</span>
-
-    <h2>¡Devocional terminado!</h2>
-
-    <p>
-      Completaste todas las lecciones de este recorrido.
-      Ahora te invitamos a seguir creciendo y conocer más
-      profundamente la Palabra de Dios.
-    </p>
-
-    <a routerLink="/biblia" class="btn-biblia">
-      <span>Conocer la Palabra de Dios</span>
-      <span aria-hidden="true">→</span>
-    </a>
-  </div>
-}
+      @if (recorridoCompletado()) {
+        <div class="finalizacion-card">
+          <span class="finalizacion-icono">✦</span>
+          <h2>¡Devocional terminado!</h2>
+          <p>
+            Completaste todas las lecciones de este recorrido.
+            Ahora te invitamos a seguir creciendo y conocer más
+            profundamente la Palabra de Dios.
+          </p>
+          <a routerLink="/biblia" class="btn-biblia">
+            <span>Conocer la Palabra de Dios</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      }
 
       <div class="progreso-meta">
         <span>Tu progreso</span>
         <strong>{{ hechos() }} de {{ lista().length }} lecciones</strong>
       </div>
-      <div class="bar" role="progressbar" [attr.aria-valuenow]="progreso()" aria-valuemin="0" aria-valuemax="100">
+
+      <div class="bar" role="progressbar"
+           [attr.aria-valuenow]="progreso()"
+           aria-valuemin="0" aria-valuemax="100">
         <i [style.width.%]="progreso()"></i>
       </div>
-      <span class="progreso-pct">{{ progreso() }}% completado</span>
+
+      <span class="progreso-pct">{{ progreso() | number:'1.0-0' }}% completado</span>
     </div>
   </header>
 
@@ -46,15 +48,25 @@
 
     <div class="lecciones-lista">
       @for (r of lista(); track r.recursoId; let i = $index) {
-        <a class="leccion-card" [routerLink]="['/path', r.recursoId]" [class.completada]="session.leidos().includes(r.recursoId!)">
+        <a class="leccion-card"
+           [routerLink]="['/path', r.recursoId]"
+           [class.completada]="session.leidos().includes(r.recursoId!)">
+
           <span class="leccion-numero">
-            @if (session.leidos().includes(r.recursoId!)) { <span class="check-mark" aria-label="Completada">✓</span> }
-            @else { {{ i + 1 }} }
+            @if (session.leidos().includes(r.recursoId!)) {
+              <span class="check-mark" aria-label="Completada">✓</span>
+            } @else {
+              {{ i + 1 }}
+            }
           </span>
+
           <span class="leccion-contenido">
             <span class="leccion-titulo">{{ r.titulo }}</span>
-            @if (r.referenciaExterna) { <span class="leccion-ref">{{ r.referenciaExterna }}</span> }
+            @if (r.referenciaExterna) {
+              <span class="leccion-ref">{{ r.referenciaExterna }}</span>
+            }
           </span>
+
           <span class="leccion-flecha" aria-hidden="true">→</span>
         </a>
       } @empty {
@@ -65,4 +77,43 @@
       }
     </div>
   </section>
+
+  
+@if (extra(); as e) {
+  <section class="lecciones-section extra-section">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">PARA SEGUIR CRECIENDO</span>
+        <h2>Una reflexión extra</h2>
+      </div>
+      <span class="total-lecciones">Complementario</span>
+    </div>
+
+    <div class="lecciones-lista">
+      <a
+        class="leccion-card"
+        [routerLink]="['/path', e.recursoId]"
+        [class.completada]="session.leidos().includes(e.recursoId!)">
+
+        <span class="leccion-numero">
+          @if (session.leidos().includes(e.recursoId!)) {
+            <span class="check-mark" aria-label="Completada">✓</span>
+          } @else {
+            ✦
+          }
+        </span>
+
+        <span class="leccion-contenido">
+          <span class="leccion-titulo">{{ e.titulo }}</span>
+          <span class="leccion-ref">
+            {{ e.referenciaExterna || 'Devocional complementario' }}
+          </span>
+        </span>
+
+        <span class="leccion-flecha" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+}
+
 </main>

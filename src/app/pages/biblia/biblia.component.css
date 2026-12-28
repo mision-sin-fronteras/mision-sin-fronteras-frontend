@@ -102,13 +102,23 @@
     box-shadow: none !important;
 }
 
-.v { border-radius: 4px; cursor: pointer; transition: background-color 0.15s; }
-.v:hover { background-color: color-mix(in srgb, var(--ac) 10%, transparent); }
+.v {
+    cursor: pointer;
+    border-radius: 2px;
+    padding: 0 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-color 0.15s ease;
+}
+
+.v:hover {
+    background-color: color-mix(in srgb, var(--ac) 18%, transparent);
+}
+
+/* Versículos seleccionados */
 .v.sel {
-    text-decoration: underline;
-    text-decoration-color: var(--ac);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
+    text-decoration: none;
+    background-color: color-mix(in srgb, var(--ac) 38%, transparent);
 }
 .v.jesus { color: #b91c1c; }
 

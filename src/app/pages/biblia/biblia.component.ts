@@ -385,23 +385,54 @@ export class BibliaComponent implements OnInit {
         });
     }
 
-    resaltar(color: string): void {
-        const cap = this.capitulo();
-        const t = this.traduccion();
-        if (!cap || !t || !this.requiereLogin()) {
-            return;
-        }
-        this.versiculoApi.resaltar({
-            traduccionId: t.traduccionId!,
-            libroCodigo: cap.bookId,
-            capitulo: Number(cap.number),
-            versiculos: this.numerosSeleccion(),
-            color,
-        }).subscribe({
-            next: () => { this.cargarMarcas(cap); this.seleccion.set([]); },
-            error: e => this.error.set(mensajeError(e)),
-        });
+   resaltar(color: string): void {
+    const cap = this.capitulo();
+    const t = this.traduccion();
+
+    if (!cap || !t || !this.requiereLogin()) {
+        return;
     }
+
+    const numeros = this.numerosSeleccion();
+    const seleccionAnterior = [...this.seleccion()];
+    const marcasAnteriores = { ...this.resaltados() };
+
+    // 1. Mostrar el resaltado inmediatamente, sin esperar al servidor.
+    this.resaltados.update(marcas => {
+        const nuevas = { ...marcas };
+
+        numeros.forEach(numero => {
+            nuevas[numero] = color;
+        });
+
+        return nuevas;
+    });
+
+    // Limpiar la selección visual inmediatamente.
+    this.seleccion.set([]);
+
+    // 2. Guardar en la base de datos en segundo plano.
+    this.versiculoApi.resaltar({
+        traduccionId: t.traduccionId!,
+        libroCodigo: cap.bookId,
+        capitulo: Number(cap.number),
+        versiculos: numeros,
+        color,
+    }).subscribe({
+        next: () => {
+            // El resaltado ya está aplicado. No hace falta recargarlo.
+        },
+        error: e => {
+            // Si falla el servidor, restaurar el estado anterior.
+            if (this.capitulo()?.id === cap.id) {
+                this.resaltados.set(marcasAnteriores);
+                this.seleccion.set(seleccionAnterior);
+            }
+
+            this.error.set(mensajeError(e));
+        },
+    });
+}
 
     quitarResaltado(): void {
         const cap = this.capitulo();

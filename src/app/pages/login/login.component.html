@@ -24,6 +24,17 @@
         autocomplete="username"
     />
 
+    @if (modo() === 'registro') {
+        <input
+            class="input"
+            type="email"
+            placeholder="Correo electrónico"
+            [(ngModel)]="email"
+            name="email"
+            autocomplete="email"
+        />
+    }
+
     <input
         class="input"
         type="password"
@@ -36,7 +47,11 @@
 
     @if (modo() === 'login') {
         <div class="recuperar-password">
-            <button type="button" class="link">
+            <button
+                type="button"
+                class="link"
+                (click)="recuperarPassword()"
+            >
                 ¿Olvidaste tu contraseña?
             </button>
         </div>
@@ -60,16 +75,6 @@
                 <span class="requisito-icono">{{ cumpleEspecial ? '✓' : '○' }}</span>
                 Al menos un carácter especial
             </span>
-            @if (modo() === 'registro') {
-    <input
-        class="input"
-        type="email"
-        placeholder="Correo electrónico"
-        [(ngModel)]="email"
-        name="email"
-        autocomplete="email"
-    />
-}
         </div>
 
         <input

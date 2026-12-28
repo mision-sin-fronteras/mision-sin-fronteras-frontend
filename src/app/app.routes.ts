@@ -22,6 +22,8 @@ import { VersiculosMarcadosComponent } from './pages/versiculos-marcados/versicu
 import { LecturaConfigComponent } from './pages/lectura-config/lectura-config.component';
 import { PerfilComponent } from './pages/perfil/perfil.component';
 import { DonacionesComponent } from './pages/donaciones/donaciones.component';
+import { RecuperarPasswordComponent } from './pages/recuperar-password/recuperar-password.component';
+import { RestablecerPasswordComponent } from './pages/restablecer-password/restablecer-password.component';
 
 
 export const routes: Routes = [
@@ -35,11 +37,13 @@ export const routes: Routes = [
   { path: 'path', component: PathComponent, canActivate: [sesionGuard] },
   { path: 'path/:id', component: PathDetailComponent, canActivate: [sesionGuard] },
   { path: 'verses', redirectTo: 'biblia', pathMatch: 'full' },
-    { path: 'biblia', component: BibliaComponent, canActivate: [sesionGuard] },
+  { path: 'biblia', component: BibliaComponent, canActivate: [sesionGuard] },
 
   { path: 'more', component: MoreComponent, canActivate: [sesionGuard] },
-    { path: 'devocional', component: DevocionalComponent, canActivate: [authGuard] },
+  { path: 'devocional', component: DevocionalComponent, canActivate: [authGuard] },
   { path: 'login', component: LoginComponent },
+  { path: 'recuperar-password', component: RecuperarPasswordComponent },
+  { path: 'restablecer-password', component: RestablecerPasswordComponent },
 
   // Administración (rol ADMIN): un CRUD por tabla
   { path: 'admin/recursos', component: RecursoAdminComponent, canActivate: [adminGuard] },

@@ -362,3 +362,35 @@
         animation: none;
     }
 }
+
+/* =========================================
+   DEVOCIONAL EXTRA
+========================================= */
+
+
+/* =========================================
+   DEVOCIONAL COMPLEMENTARIO
+========================================= */
+
+.extra-section {
+    margin-top: 38px;
+    padding-top: 30px;
+    border-top: 1px solid var(--ln);
+}
+
+.extra-section .leccion-card {
+    border-color: color-mix(in srgb, var(--ac) 40%, var(--ln));
+}
+
+.extra-section .leccion-card:hover {
+    border-color: var(--ac);
+}
+
+@media (max-width: 600px) {
+    .extra-section {
+        margin-top: 30px;
+        padding-top: 24px;
+    }
+}
+
+

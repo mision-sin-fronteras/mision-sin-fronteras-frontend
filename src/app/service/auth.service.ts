@@ -16,6 +16,20 @@ export interface UsuarioRegistro extends UsuarioLogin {
     email: string;
 }
 
+export interface SolicitarRecuperacion {
+    email: string;
+}
+
+export interface RestablecerPassword {
+    token: string;
+    nuevaPassword: string;
+}
+
+export interface RespuestaRecuperacion {
+    mensaje: string;
+}
+
+
 export const adminGuard: CanActivateFn = () => {
     const auth = inject(AuthService);
     const router = inject(Router);
@@ -101,4 +115,26 @@ export class AuthService {
                 this.router.navigate(['/home']);
             });
     }
+
+solicitarRecuperacion(email: string): Observable<RespuestaRecuperacion> {
+    return this.http
+        .post<RespuestaRecuperacion>(
+            `${this.baseUrl}/recuperar-password`,
+            { email: email.trim().toLowerCase() }
+        )
+        .pipe(timeout(this.REQUEST_TIMEOUT_MS));
+}
+
+restablecerPassword(
+    token: string,
+    nuevaPassword: string
+): Observable<RespuestaRecuperacion> {
+    return this.http
+        .post<RespuestaRecuperacion>(
+            `${this.baseUrl}/restablecer-password`,
+            { token, nuevaPassword }
+        )
+        .pipe(timeout(this.REQUEST_TIMEOUT_MS));
+}
+
 }

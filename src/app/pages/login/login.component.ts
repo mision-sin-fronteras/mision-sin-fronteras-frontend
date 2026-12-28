@@ -141,4 +141,9 @@ export class LoginComponent {
         }
     });
 }
+recuperarPassword(): void {
+    this.error.set('');
+    this.info.set('');
+    this.router.navigate(['/recuperar-password']);
+}
 }

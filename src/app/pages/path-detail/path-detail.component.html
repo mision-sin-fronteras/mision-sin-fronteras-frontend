@@ -1,43 +1,200 @@
+
 @if (actual(); as r) {
   <main class="page conoce-detalle">
-    <a routerLink="/path" class="volver-recorrido"><span aria-hidden="true">←</span> {{ i18n.nav()[1] }}</a>
+    <a routerLink="/path" class="volver-recorrido">
+      <span aria-hidden="true">←</span> {{ i18n.nav()[1] }}
+    </a>
 
     <header class="detalle-cabecera">
       <div class="detalle-meta">
-        <span class="eyebrow">LECCIÓN {{ indice() + 1 }}</span>
-        <span class="contador">{{ indice() + 1 }} / {{ lista().length }}</span>
+        @if (esDevocionalExtra()) {
+          <span class="eyebrow">REFLEXIÓN COMPLEMENTARIA</span>
+          <span class="contador">DEVOCIONAL EXTRA</span>
+        } @else {
+          <span class="eyebrow">LECCIÓN {{ indice() + 1 }}</span>
+          <span class="contador">{{ indice() + 1 }} / {{ lista().length }}</span>
+        }
       </div>
-      <div class="detalle-progreso"><span [style.width.%]="lista().length ? ((indice() + 1) / lista().length) * 100 : 0"></span></div>
+
+      @if (!esDevocionalExtra()) {
+        <div class="detalle-progreso">
+          <span [style.width.%]="lista().length ? ((indice() + 1) / lista().length) * 100 : 0"></span>
+        </div>
+      }
+
       <h1>{{ r.titulo }}</h1>
-      @if (r.referenciaExterna) { <p class="detalle-referencia">{{ r.referenciaExterna }}</p> }
+
+      @if (r.referenciaExterna) {
+        <p class="detalle-referencia">{{ r.referenciaExterna }}</p>
+      }
+
       <div class="tags">
-        @if (r.categoria?.catNombre) { <span class="badge">{{ r.categoria?.catNombre }}</span> }
+        @if (r.categoria?.catNombre) {
+          <span class="badge">{{ r.categoria?.catNombre }}</span>
+        }
         <span class="badge green">{{ r.idioma?.nombre }}</span>
       </div>
     </header>
 
-    @if (r.urlImagen) { <img class="detalle-imagen" [src]="r.urlImagen" [alt]="r.titulo" /> }
+    @if (r.urlImagen) {
+      <img class="detalle-imagen" [src]="r.urlImagen" [alt]="r.titulo" />
+    }
 
-    <article class="contenido-leccion">
-      @for (p of parrafos(); track $index) { <p>{{ p }}</p> }
-      @if (r.fuente || r.licencia) {
-        <p class="detalle-fuente">{{ i18n.t('source') }}: {{ r.fuente }} {{ r.licencia ? '· ' + r.licencia : '' }}</p>
+    
+<article class="contenido-leccion">
+  @for (parrafo of parrafos(); track $index) {
+    <p>
+      @for (parte of parrafo.partes; track $index) {
+        @if (parte.resaltar && esDevocionalExtra()) {
+          <mark class="frase-jesus">{{ parte.texto }}</mark>
+        } @else {
+          {{ parte.texto }}
+        }
       }
-    </article>
+    </p>
+  }
+
+  @if (r.fuente || r.licencia) {
+    <p class="detalle-fuente">
+      {{ i18n.t('source') }}: {{ r.fuente }}
+      {{ r.licencia ? '· ' + r.licencia : '' }}
+    </p>
+  }
+</article>
+
+
+    @if (mostrarAceptacion()) {
+      <section class="aceptacion-cta">
+        <span class="aceptacion-icono">♡</span>
+        <h2>¿Tomaste una decisión por Cristo?</h2>
+        <p>
+          Si creíste en Jesús y decidiste confiar en Él como tu Señor y Salvador,
+          ¡hay fiesta en el cielo!.
+        </p>
+        <button
+          type="button"
+          class="btn-aceptacion"
+          (click)="abrirModalAceptacion()">
+          ¡He Aceptado a Cristo Hoy!
+        </button>
+      </section>
+    }
 
     <section class="marcar-leccion">
       <div>
-        <strong>{{ session.leidos().includes(r.recursoId!) ? 'Lección completada' : '¿Terminaste esta lectura?' }}</strong>
-        <span>{{ session.leidos().includes(r.recursoId!) ? 'Tu progreso quedó actualizado.' : 'Marcala como leída para continuar tu recorrido.' }}</span>
+        <strong>
+          {{ session.leidos().includes(r.recursoId!) ? 'Lección completada' : '¿Terminaste esta lectura?' }}
+        </strong>
+        <span>
+          {{ session.leidos().includes(r.recursoId!) ? 'Tu progreso quedó actualizado.' : 'Marcala como leída para continuar tu recorrido.' }}
+        </span>
       </div>
-      <button class="btn s" [class.leida]="session.leidos().includes(r.recursoId!)" (click)="session.marcarLeido(r.recursoId!)">
+
+      <button
+        class="btn s"
+        [class.leida]="session.leidos().includes(r.recursoId!)"
+        (click)="session.marcarLeido(r.recursoId!)">
         {{ session.leidos().includes(r.recursoId!) ? '✓ Completada' : 'Marcar como leída' }}
       </button>
     </section>
 
     <nav class="navegacion-lecciones" aria-label="Navegación entre lecciones">
-      @if (anterior(); as a) { <a class="nav-leccion anterior" [routerLink]="['/path', a.recursoId]"><span>ANTERIOR</span><strong>← {{ a.titulo }}</strong></a> }
-      @if (siguiente(); as n) { <a class="nav-leccion siguiente" [routerLink]="['/path', n.recursoId]"><span>SIGUIENTE</span><strong>{{ n.titulo }} →</strong></a> }
+      @if (anterior(); as a) {
+        <a class="nav-leccion anterior" [routerLink]="['/path', a.recursoId]">
+          <span>ANTERIOR</span>
+          <strong>← {{ a.titulo }}</strong>
+        </a>
+      }
+
+      @if (siguiente(); as n) {
+        <a class="nav-leccion siguiente" [routerLink]="['/path', n.recursoId]">
+          <span>SIGUIENTE</span>
+          <strong>{{ n.titulo }} →</strong>
+        </a>
+      }
+
+      @if (esDevocionalExtra()) {
+        <a class="nav-leccion anterior" routerLink="/path">
+          <span>VOLVER AL RECORRIDO</span>
+          <strong>← Ver todos los devocionales</strong>
+        </a>
+      }
     </nav>
   </main>
+}
+
+@if (modalAceptacion()) {
+  <div class="modal-overlay" (click)="cerrarModalAceptacion()">
+    <section
+      class="modal-aceptacion"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-aceptacion"
+      (click)="$event.stopPropagation()">
+
+      <button
+        type="button"
+        class="modal-cerrar"
+        aria-label="Cerrar"
+        (click)="cerrarModalAceptacion()">
+        ×
+      </button>
+
+      <div class="modal-emblema">✦</div>
+
+      <span class="modal-eyebrow">UN NUEVO COMIENZO</span>
+      <h2 id="titulo-aceptacion">¡Bienvenido a la familia de Dios!</h2>
+
+      <div class="modal-contenido">
+        <p>
+          ¡Si realmente creíste, ahora eres hijo de Dios!
+          <strong>Juan 1:12:</strong>
+          «Mas a cuantos lo recibieron, a los que creen en su nombre,
+          les dio el derecho de ser hechos hijos de Dios».
+        </p>
+
+        <p>
+          ¡Y ahora eres una nueva criatura!
+          <strong>2 Corintios 5:17:</strong>
+          «De modo que si alguno está en Cristo, nueva criatura es;
+          las cosas viejas pasaron; he aquí todas son hechas nuevas».
+        </p>
+
+        <p>
+          ¡Eres parte de esta gran familia de Dios, eres adoptado por medio
+          de Jesús y sos nuevo ciudadano del reino de los cielos! Como hijos
+          de Dios, ¡son innumerables las bendiciones y privilegios que vas a
+          ir descubriendo a medida que vayas teniendo tu relación con Jesús
+          y leas la Biblia; y, mediante eso, Dios te irá capacitando para sus
+          planes y propósitos en tu vida!
+        </p>
+
+        <p>
+          ¡Bienvenido! ¡Ahora hay una carrera por delante que correr y una
+          batalla que pelear, pero no estás solo!: el Espíritu Santo estará
+          contigo para acompañarte si se lo pides, para que al final de tus
+          días puedas decir —como dice <strong>2 Timoteo 4:7</strong>—:
+          «¡He peleado la buena batalla, he acabado la carrera, he guardado la fe!».
+        </p>
+
+        <p>
+          ¡Y al final poder escuchar, en
+          <strong>Mateo 25:21:</strong>
+          «Su señor respondió: “¡Hiciste bien, siervo bueno y fiel! En lo poco
+          has sido fiel; te pondré a cargo de mucho más. ¡Ven a compartir la
+          felicidad de tu señor!”»!
+        </p>
+      </div>
+
+      <div class="modal-pie">
+        <span>Tu camino con Jesús continúa.</span>
+        <button
+          type="button"
+          class="btn-modal-final"
+          (click)="cerrarModalAceptacion()">
+          Amén. ¡Gracias, Dios!
+        </button>
+      </div>
+    </section>
+  </div>
 }

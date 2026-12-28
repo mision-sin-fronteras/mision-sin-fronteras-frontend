@@ -28,3 +28,266 @@
 .nav-leccion.siguiente { text-align: end; }
 @media (max-width: 620px) { .marcar-leccion { align-items: stretch; flex-direction: column; } .marcar-leccion .btn { width: 100%; } .navegacion-lecciones { grid-template-columns: 1fr; } .nav-leccion.siguiente { text-align: start; } }
 @media (prefers-reduced-motion: reduce) { .volver-recorrido, .detalle-progreso span, .marcar-leccion, .nav-leccion { transition: none; } }
+
+/* =========================================
+   INVITACIÓN A ACEPTAR A CRISTO
+========================================= */
+
+.aceptacion-cta {
+    margin-top: 38px;
+    padding: 30px 24px;
+    border: 1px solid color-mix(in srgb, var(--ac) 38%, var(--ln));
+    border-radius: 18px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            color-mix(in srgb, var(--ac) 13%, transparent),
+            transparent 75%
+        ),
+        var(--sf);
+    text-align: center;
+}
+
+.aceptacion-icono {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 14px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--ac);
+    background: color-mix(in srgb, var(--ac) 13%, var(--sf));
+    font-size: 1.5rem;
+}
+
+.aceptacion-cta h2 {
+    margin: 0 0 9px;
+    color: var(--tx);
+    font-size: 1.3rem;
+    letter-spacing: -.025em;
+}
+
+.aceptacion-cta p {
+    max-width: 52ch;
+    margin: 0 auto;
+    color: var(--mu);
+    font-size: .88rem;
+    line-height: 1.7;
+}
+
+.btn-aceptacion {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 22px;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--ac);
+    color: white;
+    font-size: .92rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: transform .2s ease, filter .2s ease;
+}
+
+.btn-aceptacion:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+}
+
+.btn-aceptacion:focus-visible,
+.btn-modal-final:focus-visible,
+.modal-cerrar:focus-visible {
+    outline: 3px solid var(--tx);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   MODAL DE BIENVENIDA
+========================================= */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgb(0 0 0 / 65%);
+    backdrop-filter: blur(7px);
+    animation: modalFondo .2s ease both;
+}
+
+.modal-aceptacion {
+    position: relative;
+    width: min(100%, 650px);
+    max-height: min(88vh, 850px);
+    overflow-y: auto;
+    padding: clamp(24px, 5vw, 40px);
+    border: 1px solid var(--ln);
+    border-radius: 22px;
+    background: var(--sf);
+    color: var(--tx);
+    box-shadow: 0 25px 90px rgb(0 0 0 / 30%);
+    animation: modalEntrada .3s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid var(--ln);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--tx);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.modal-cerrar:hover {
+    background: color-mix(in srgb, var(--ac) 12%, var(--sf));
+}
+
+.modal-emblema {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 17px;
+    place-items: center;
+    border-radius: 17px;
+    background: color-mix(in srgb, var(--ac) 14%, var(--sf));
+    color: var(--ac);
+    font-size: 1.7rem;
+}
+
+.modal-eyebrow {
+    color: var(--ac);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .15em;
+}
+
+.modal-aceptacion h2 {
+    max-width: 480px;
+    margin: 9px 0 24px;
+    font-size: clamp(1.65rem, 4vw, 2.15rem);
+    line-height: 1.15;
+    letter-spacing: -.04em;
+}
+
+.modal-contenido {
+    color: var(--tx);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+.modal-contenido p {
+    margin: 0 0 19px;
+}
+
+.modal-contenido strong {
+    color: var(--ac);
+    font-weight: 750;
+}
+
+.modal-pie {
+    display: grid;
+    gap: 13px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ln);
+}
+
+.modal-pie > span {
+    color: var(--mu);
+    font-size: .85rem;
+    text-align: center;
+}
+
+.btn-modal-final {
+    width: 100%;
+    padding: 14px 20px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--ac);
+    color: white;
+    font-size: .92rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: filter .2s ease;
+}
+
+.btn-modal-final:hover {
+    filter: brightness(1.1);
+}
+
+@keyframes modalFondo {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .aceptacion-cta {
+        padding: 24px 17px;
+    }
+
+    .btn-aceptacion {
+        width: 100%;
+    }
+
+    .modal-overlay {
+        align-items: flex-end;
+        padding: 10px;
+    }
+
+    .modal-aceptacion {
+        max-height: 90dvh;
+        padding: 26px 20px;
+        border-radius: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay,
+    .modal-aceptacion,
+    .btn-aceptacion,
+    .btn-modal-final {
+        animation: none;
+        transition: none;
+    }
+}
+
+/* =========================================
+   RESALTADO DE LAS FRASES SOBRE JESÚS
+========================================= */
+
+.contenido-leccion .frase-jesus {
+    display: inline;
+    padding: 2px 5px;
+    border: 0;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--ac) 19%, var(--sf));
+    color: var(--tx);
+    font-weight: 750;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
