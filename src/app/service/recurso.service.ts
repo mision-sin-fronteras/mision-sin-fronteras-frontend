@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 import { timeout } from 'rxjs/operators';
-import { environment } from '../enviroments/environment.development';
+import { environment } from '../enviroments/environment';
 import { Page, Recurso, TipoRecurso } from '../model';
 
 @Injectable({

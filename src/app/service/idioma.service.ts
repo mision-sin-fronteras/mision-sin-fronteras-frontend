@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { timeout } from 'rxjs/operators';
-import { environment } from '../enviroments/environment.development';
+import { environment } from '../enviroments/environment';
 import { Idioma } from '../model';
 import { ImportacionIdiomas } from '../model/importacionIdiomas';
 

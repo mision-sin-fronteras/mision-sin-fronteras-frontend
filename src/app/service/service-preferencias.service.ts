@@ -2,7 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { tap, timeout } from 'rxjs/operators';
-import { environment } from '../enviroments/environment.development';
+import { environment } from '../enviroments/environment';
 import { PreferenciasLectura } from '../model/PreferenciasLectura';
 
 

@@ -39,7 +39,7 @@
               "fileReplacements": [
                 {
                   "replace": "src/app/enviroments/environment.ts",
-                  "with": "src/app/enviroments/environment.development.ts"
+                  "with": "src/app/enviroments/environment.ts"
                 }
               ]
             },

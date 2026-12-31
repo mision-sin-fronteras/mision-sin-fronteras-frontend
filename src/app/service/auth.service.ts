@@ -4,7 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { CanActivateFn, Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { catchError, tap, timeout } from 'rxjs/operators';
-import { environment } from '../enviroments/environment.development';
+import { environment } from '../enviroments/environment';
 import { LoginResponse } from '../model';
 
 export interface UsuarioLogin {

@@ -1,5 +1,4 @@
-
 export const environment = {
   production: true,
-  misionURL: 'https://URL-PUBLICA-DE-TU-BACKEND/api',
+  misionURL: 'https://mision-sin-fronteras-backend-production.up.railway.app/api',
 };
