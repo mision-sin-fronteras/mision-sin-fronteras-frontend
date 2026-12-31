@@ -1,3 +1,6 @@
+@import 'flag-icons/css/flag-icons.min.css';
+
+
 :root {
     --bg: #f7f8fa;
     --sf: #ffffff;
@@ -273,4 +276,4 @@ select, textarea {
 :root:not([data-theme='dark']) a:hover { color:var(--tx); }
 :root:not([data-theme='dark']) .btn:hover:not(:disabled) { background:color-mix(in srgb,var(--ac) 10%,var(--sf)); border-color:var(--ac); }
 
-@import 'flag-icons/css/flag-icons.min.css';
+
