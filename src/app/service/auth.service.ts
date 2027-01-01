@@ -122,7 +122,7 @@ solicitarRecuperacion(email: string): Observable<RespuestaRecuperacion> {
             `${this.baseUrl}/recuperar-password`,
             { email: email.trim().toLowerCase() }
         )
-        .pipe(timeout(this.REQUEST_TIMEOUT_MS));
+        .pipe(timeout(30000));
 }
 
 restablecerPassword(
