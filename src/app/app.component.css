@@ -357,3 +357,194 @@
     .nav-links a { padding: 8px 11px; }
     .nav-actions { justify-content: center; }
 }
+
+/* ===== NAVEGACIÓN HAMBURGUESA ===== */
+
+.hamburger-btn {
+    display: none;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid var(--ln);
+    border-radius: 12px;
+    background: var(--sf);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.hamburger-btn:hover {
+    background: var(--bg);
+    border-color: var(--ac);
+}
+
+.hamburger-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 4px;
+    background: var(--tx);
+    transition: transform .25s ease, opacity .2s ease;
+}
+
+.hamburger-btn.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-btn.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ===== DISEÑO PARA MÓVILES ===== */
+
+@media (max-width: 900px) {
+
+    .top-navbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 68px;
+        padding: 10px 14px;
+    }
+
+    .nav-brand {
+        justify-content: flex-start;
+        flex: 1;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .brand-text {
+        font-size: .88rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .logo-icon {
+        flex-shrink: 0;
+    }
+
+    /* Idioma y tema siguen visibles */
+    .nav-actions {
+        width: auto;
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+
+    .theme-switch {
+        padding: 5px;
+        gap: 0;
+    }
+
+    .theme-switch-label {
+        display: none;
+    }
+
+    .lang-btn {
+        padding: 7px;
+        font-size: .8rem;
+        border-radius: 10px;
+    }
+
+    /* Botón hamburguesa */
+    .hamburger-btn {
+        display: flex;
+    }
+
+    /* Menú desplegable */
+    .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        z-index: 99;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 5px;
+
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        opacity: 0;
+        padding: 0 16px;
+
+        background: var(--sf);
+        border-bottom: 1px solid transparent;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+
+        transition:
+            max-height .3s ease,
+            opacity .2s ease,
+            padding .3s ease,
+            visibility .3s ease;
+    }
+
+    .nav-links.menu-open {
+        max-height: 450px;
+        visibility: visible;
+        opacity: 1;
+        padding: 14px 16px 18px;
+        border-bottom-color: var(--ln);
+    }
+
+    .nav-links a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        border-radius: 10px;
+        font-size: .95rem;
+        white-space: normal;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active,
+    .nav-links a.on {
+        background: var(--bg);
+    }
+
+    .nav-links a.on {
+        color: var(--ac);
+    }
+}
+
+/* Móviles pequeños */
+@media (max-width: 380px) {
+    .brand-text {
+        font-size: .78rem;
+    }
+
+    .nav-actions {
+        gap: 0;
+    }
+
+    .lang-btn {
+        font-size: .72rem;
+    }
+
+    .hamburger-btn {
+        width: 40px;
+        height: 40px;
+    }
+}
+

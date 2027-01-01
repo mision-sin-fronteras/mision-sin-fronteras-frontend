@@ -30,6 +30,7 @@ export class AppComponent {
     private readonly document = inject(DOCUMENT);
 
     readonly temaOscuro = signal(false);
+    readonly menuAbierto = signal(false);
 
     readonly links: EnlaceMenu[] = [
         { path: '/biblia', key: 'bible' },
@@ -48,6 +49,10 @@ export class AppComponent {
         } catch {
             this.temaOscuro.set(false);
         }
+        effect(() => {
+    this.url();
+    this.menuAbierto.set(false);
+});
 
         effect(() => {
             const tema = this.temaOscuro() ? 'dark' : 'light';
@@ -107,4 +112,11 @@ export class AppComponent {
             this.temporizador = null;
         }
     }
+    toggleMenu(): void {
+    this.menuAbierto.update(abierto => !abierto);
+}
+
+cerrarMenu(): void {
+    this.menuAbierto.set(false);
+}
 }
