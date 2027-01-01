@@ -526,3 +526,16 @@
     outline: 2px solid var(--ac);
     outline-offset: 3px;
 }
+.acciones .color.quitar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    line-height: 1;
+    font-size: 16px;
+    text-align: center;
+    box-sizing: border-box;
+}
