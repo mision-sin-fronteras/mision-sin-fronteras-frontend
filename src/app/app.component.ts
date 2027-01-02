@@ -119,4 +119,11 @@ export class AppComponent {
 cerrarMenu(): void {
     this.menuAbierto.set(false);
 }
+cambiarIdioma(): void {
+    this.router.navigate(['/welcome'], {
+        state: {
+            cambiarIdioma: true
+        }
+    });
+}
 }

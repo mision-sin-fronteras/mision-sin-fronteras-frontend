@@ -63,9 +63,12 @@
             </span>
         </button>
 
-        <a class="lang-btn" routerLink="/welcome">
-            🌐 {{ session.idioma()?.nombreNativo || session.idioma()?.nombre }}
-        </a>
+        <button
+    type="button"
+    class="lang-btn"
+    (click)="cambiarIdioma()">
+    🌐 {{ session.idioma()?.nombreNativo || session.idioma()?.nombre }}
+</button>
     </div>
 
     <!-- Hamburguesa: solo móvil -->
